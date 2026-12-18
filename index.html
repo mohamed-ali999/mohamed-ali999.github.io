@@ -1054,8 +1054,16 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
 
     <div class="adminsec" data-asec="log">
       <div class="acard">
-        <div class="acard-h">سجل العمليات</div>
-        <div class="acard-b"><div id="adminLog"></div></div>
+        <div class="acard-h">سجل العمليات<span>الأحدث فوق</span></div>
+        <div class="acard-b">
+          <input id="adminLogQ" class="field" type="search" placeholder="دوّر في السجل… (اسم، أمر، غرفة)" autocomplete="off">
+          <div class="row" style="gap:6px;margin:8px 0;flex-wrap:wrap">
+            <button class="btn tiny ghost" id="adminLogAll" type="button">الكل</button>
+            <button class="btn tiny ghost" id="adminLogDel" type="button">مسح الرسايل</button>
+            <button class="btn tiny ghost" id="adminLogAdm" type="button">أوامر الإدارة</button>
+          </div>
+          <div id="adminLog" style="max-height:52vh;overflow:auto"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -1426,7 +1434,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
   </div>
 </div>
 
-<script type="module" src="core.adf15bd7.js"></script>
+<script type="module" src="core.a58a8cd9.js"></script>
 <script>
 (function(){
  function hdrh(){try{var h=document.querySelector('#appScreen .topbar')||document.querySelector('.topbar');var v=(h&&h.offsetHeight)||0;document.documentElement.style.setProperty('--hdrh',(v?Math.round(v):0)+'px')}catch(e){}}
