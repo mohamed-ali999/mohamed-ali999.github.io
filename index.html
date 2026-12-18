@@ -58,7 +58,7 @@ try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){if(e.
 <title>شات قروب العواطلية</title>
 
 
-<style>html{background:#0f0a1f}html[data-theme="light"]{background:#f7f6fb}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}#bootSplash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0f0a1f;color:#fff}html[data-theme="light"] #bootSplash{background:#f7f6fb;color:#1a1330}body.booting #authScreen,body.booting #appScreen{visibility:hidden!important}body:not(.booting) #bootSplash{display:none}.bs-logo-img{width:58px;height:58px;border-radius:16px;object-fit:contain}.bs-name{font-size:15px;font-weight:900}.bs-spin{width:26px;height:26px;border-radius:50%;border:3px solid rgba(139,92,246,.25);border-top-color:#8b5cf6;animation:bsSpin .8s linear infinite}@keyframes bsSpin{to{transform:rotate(360deg)}}#bootFail{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;background:#0f0a1f;color:#fff;font:14px/1.7 system-ui,Tahoma,sans-serif;text-align:center;padding:24px}</style><link rel="stylesheet" href="app.199c28d7.css?v=199c28d7" onerror="var f=document.getElementById('bootFail');if(f){f.style.display='flex';f.textContent='مش قادر أحمّل ملفات الموقع — اتأكد من النت وجرّب تحديث الصفحة.'}">
+<style>html{background:#0f0a1f}html[data-theme="light"]{background:#f7f6fb}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}#bootSplash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0f0a1f;color:#fff}html[data-theme="light"] #bootSplash{background:#f7f6fb;color:#1a1330}body.booting #authScreen,body.booting #appScreen{visibility:hidden!important}body:not(.booting) #bootSplash{display:none}.bs-logo-img{width:58px;height:58px;border-radius:16px;object-fit:contain}.bs-name{font-size:15px;font-weight:900}.bs-spin{width:26px;height:26px;border-radius:50%;border:3px solid rgba(139,92,246,.25);border-top-color:#8b5cf6;animation:bsSpin .8s linear infinite}@keyframes bsSpin{to{transform:rotate(360deg)}}#bootFail{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;background:#0f0a1f;color:#fff;font:14px/1.7 system-ui,Tahoma,sans-serif;text-align:center;padding:24px}</style><link rel="stylesheet" href="app.32f553f9.css?v=32f553f9" onerror="var f=document.getElementById('bootFail');if(f){f.style.display='flex';f.textContent='مش قادر أحمّل ملفات الموقع — اتأكد من النت وجرّب تحديث الصفحة.'}">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1270,6 +1270,18 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
       </div>
     </div>
 
+    <div class="acard" id="setColorsCard">
+      <div class="acard-h">ألوان اسمك وكتابتك<span>بتظهر لكل الأعضاء</span></div>
+      <div class="acard-b">
+        <div class="row" style="gap:12px;flex-wrap:wrap;align-items:center">
+          <label class="hint" style="display:flex;align-items:center;gap:6px">لون الاسم <input type="color" id="colName" style="width:46px;height:32px;border:0;background:none;padding:0"></label>
+          <label class="hint" style="display:flex;align-items:center;gap:6px">لون الكتابة <input type="color" id="colText" style="width:46px;height:32px;border:0;background:none;padding:0"></label>
+          <button class="btn small ghost" id="colReset" type="button">رجّع الافتراضي</button>
+        </div>
+        <div class="err" id="colOk"></div>
+      </div>
+    </div>
+
     <div class="acard" id="setFrameCard" style="display:none">
       <div class="acard-h">إطار الصورة<span>ميزة صاحبة الموقع</span></div>
       <div class="acard-b">
@@ -1442,7 +1454,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
   </div>
 </div>
 
-<script type="module" src="core.546fe01d.js?v=546fe01d"></script>
+<script type="module" src="core.64d819bf.js?v=64d819bf"></script>
 <script>
 (function(){
  function hdrh(){try{var h=document.querySelector('#appScreen .topbar')||document.querySelector('.topbar');var v=(h&&h.offsetHeight)||0;document.documentElement.style.setProperty('--hdrh',(v?Math.round(v):0)+'px')}catch(e){}}
