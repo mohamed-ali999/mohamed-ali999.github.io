@@ -74,7 +74,7 @@ try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){if(e.
 <body class="pre booting">
 <script>
 (function(){try{
- var CUR="2e470026";
+ var CUR="6f8fe24b";
  fetch("/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
   if(!j||!j.v||j.v===CUR)return;
   try{var u=new URL(location.href);u.searchParams.set("u",Date.now());location.replace(u.toString())}catch(e){location.reload()}
@@ -1443,7 +1443,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
   </div>
 </div>
 
-<script type="module" src="core.2e470026.js?v=2e470026"></script>
+<script type="module" src="core.6f8fe24b.js?v=6f8fe24b"></script>
 <script>
 (function(){
  function hdrh(){try{var h=document.querySelector('#appScreen .topbar')||document.querySelector('.topbar');var v=(h&&h.offsetHeight)||0;document.documentElement.style.setProperty('--hdrh',(v?Math.round(v):0)+'px')}catch(e){}}
