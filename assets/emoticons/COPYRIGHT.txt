@@ -1,0 +1,34 @@
+Kolobok emoticons — copyright and license
+=========================================
+
+Source:        https://en.kolobok.us/  (author's site: Ivan "Aiwan" Mantsurov)
+Download page: https://en.kolobok.us/download.php
+Archive used:  kolobok_mini.zip (view.5) and kolobok_big.zip (view.4)
+
+The files in this folder are the ORIGINAL artworks, copied unchanged:
+no cropping, no resizing, no re-compression and no format conversion.
+
+License statements published by the author on the download page
+(quoted verbatim, https://en.kolobok.us/download.php?view.1):
+
+  "You should ASK FOR AUTHOR PERMISSION before using artworks of mine or of
+   our site's artists at your own private gallery. Works of every author must
+   be placed at separate section named accordingly with author's name. Also
+   you should point to this website like to a source (if the author does not
+   want to point his own)."
+
+Download confirmation on every archive link:
+
+  "All the artworks and programs for private use only. Every of our archives
+   contain the license agreement. Downloading any file means that you
+   automatically agree to the terms of license agreement."
+
+The .txt copyright files shipped inside the official archives are empty
+(0 bytes), so this notice reproduces the published terms instead.
+
+Permission request was sent to the author in parallel with this upload.
+If the author declines, this folder and its entry in emoticons.json are
+removed.
+
+Attribution shown on the site footer:
+  Kolobok emoticons © their authors — kolobok.us
