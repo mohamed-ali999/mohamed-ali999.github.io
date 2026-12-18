@@ -1,0 +1,226 @@
+{
+"arcade": {
+"txt_min": 7.23,
+"txt_p95": 7.23,
+"txt_med": 19.38,
+"t_min": 17.4,
+"t_med": 19.38,
+"bgmed": 0.0
+},
+"bloodmoon": {
+"txt_min": 11.24,
+"txt_p95": 11.24,
+"txt_med": 19.38,
+"t_min": 19.38,
+"t_med": 19.38,
+"bgmed": 0.0
+},
+"bluegaming": {
+"txt_min": 8.02,
+"txt_p95": 8.02,
+"txt_med": 19.38,
+"t_min": 19.38,
+"t_med": 19.38,
+"bgmed": 0.0
+},
+"cloudmoon": {
+"txt_min": 5.11,
+"txt_p95": 5.11,
+"txt_med": 19.38,
+"t_min": 2.31,
+"t_med": 18.74,
+"bgmed": 0.0
+},
+"coffeegold": {
+"txt_min": 8.07,
+"txt_p95": 8.07,
+"txt_med": 19.38,
+"t_min": 10.67,
+"t_med": 16.07,
+"bgmed": 0.0
+},
+"crescent": {
+"txt_min": 2.15,
+"txt_p95": 2.15,
+"txt_med": 19.38,
+"t_min": 1.31,
+"t_med": 19.38,
+"bgmed": 0.0
+},
+"crowngarland": {
+"txt_min": 7.9,
+"txt_p95": 7.9,
+"txt_med": 19.38,
+"t_min": 19.38,
+"t_med": 19.38,
+"bgmed": 0.0
+},
+"cybercrown": {
+"txt_min": 10.45,
+"txt_p95": 10.45,
+"txt_med": 19.38,
+"t_min": 19.38,
+"t_med": 19.38,
+"bgmed": 0.0
+},
+"embercrown": {
+"txt_min": 6.61,
+"txt_p95": 6.61,
+"txt_med": 19.38,
+"t_min": 19.38,
+"t_med": 19.38,
+"bgmed": 0.0
+},
+"goldarmor": {
+"txt_min": 14.71,
+"txt_p95": 14.71,
+"txt_med": 19.38,
+"t_min": 15.23,
+"t_med": 19.36,
+"bgmed": 0.0
+},
+"goldstar": {
+"txt_min": 4.08,
+"txt_p95": 4.08,
+"txt_med": 19.38,
+"t_min": 15.9,
+"t_med": 17.56,
+"bgmed": 0.0
+},
+"icecrystal": {
+"txt_min": 1.37,
+"txt_p95": 1.37,
+"txt_med": 19.38,
+"t_min": 1.15,
+"t_med": 1.35,
+"bgmed": 0.0
+},
+"kittencream": {
+"txt_min": 1.44,
+"txt_p95": 1.44,
+"txt_med": 19.38,
+"t_min": 1.67,
+"t_med": 1.68,
+"bgmed": 0.0
+},
+"kittenpink": {
+"txt_min": 12.57,
+"txt_p95": 12.57,
+"txt_med": 19.38,
+"t_min": 19.38,
+"t_med": 19.38,
+"bgmed": 0.0
+},
+"neonstar": {
+"txt_min": 4.58,
+"txt_p95": 4.58,
+"txt_med": 19.38,
+"t_min": 3.13,
+"t_med": 19.36,
+"bgmed": 0.0
+},
+"neonwave": {
+"txt_min": 8.83,
+"txt_p95": 8.83,
+"txt_med": 19.38,
+"t_min": 14.59,
+"t_med": 17.96,
+"bgmed": 0.0
+},
+"orchids": {
+"txt_min": 1.57,
+"txt_p95": 1.57,
+"txt_med": 19.38,
+"t_min": 1.62,
+"t_med": 1.75,
+"bgmed": 0.0
+},
+"palestinedove": {
+"txt_min": 1.54,
+"txt_p95": 1.54,
+"txt_med": 19.38,
+"t_min": 1.29,
+"t_med": 7.09,
+"bgmed": 0.0
+},
+"palestinegold": {
+"txt_min": 11.32,
+"txt_p95": 11.32,
+"txt_med": 19.38,
+"t_min": 17.4,
+"t_med": 19.38,
+"bgmed": 0.0
+},
+"purplecode": {
+"txt_min": 1.6,
+"txt_p95": 1.6,
+"txt_med": 19.38,
+"t_min": 19.38,
+"t_med": 19.38,
+"bgmed": 0.0
+},
+"quill": {
+"txt_min": 1.28,
+"txt_p95": 1.28,
+"txt_med": 1.86,
+"t_min": 1.79,
+"t_med": 1.86,
+"bgmed": 0.51
+},
+"royalcat": {
+"txt_min": 6.77,
+"txt_p95": 6.77,
+"txt_med": 19.38,
+"t_min": 1.09,
+"t_med": 12.33,
+"bgmed": 0.0
+},
+"silverrose": {
+"txt_min": 15.65,
+"txt_p95": 15.65,
+"txt_med": 19.38,
+"t_min": 19.3,
+"t_med": 19.73,
+"bgmed": 0.0
+},
+"vinylwave": {
+"txt_min": 6.52,
+"txt_p95": 6.52,
+"txt_med": 19.38,
+"t_min": 14.39,
+"t_med": 19.38,
+"bgmed": 0.0
+},
+"violetking": {
+"txt_min": 2.25,
+"txt_p95": 2.25,
+"txt_med": 19.38,
+"t_min": 17.4,
+"t_med": 19.38,
+"bgmed": 0.0
+},
+"vipcrown": {
+"txt_min": 1.41,
+"txt_p95": 1.41,
+"txt_med": 19.38,
+"t_min": 19.38,
+"t_med": 19.38,
+"bgmed": 0.0
+},
+"waterheart": {
+"txt_min": 19.38,
+"txt_p95": 19.38,
+"txt_med": 19.38,
+"t_min": 19.38,
+"t_med": 19.38,
+"bgmed": 0.0
+},
+"waxscroll": {
+"txt_min": 19.38,
+"txt_p95": 19.38,
+"txt_med": 19.38,
+"t_min": 19.38,
+"t_med": 19.38,
+"bgmed": 0.0
+}
+}
