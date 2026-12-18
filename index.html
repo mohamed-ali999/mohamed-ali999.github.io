@@ -735,6 +735,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
       <button data-atab="look">المظهر</button>
       <button data-atab="shop">الهدايا والنقط</button>
       <button data-atab="bot">البوت والردود</button>
+      <button data-atab="notifs">إشعارات</button>
       <button data-atab="stickers">الملصقات</button>
       <button data-atab="log">السجل</button>
     </div>
@@ -1046,6 +1047,18 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
       </div>
     </div>
 
+    <div class="adminsec" data-asec="notifs">
+      <div class="acard">
+        <div class="acard-h">إشعار من السيستم<span>يوصل لكل المستخدمين</span></div>
+        <div class="acard-b">
+          <textarea id="admBcText" class="field" rows="3" maxlength="200" placeholder="اكتب نص الإشعار… (لحد ٢٠٠ حرف)"></textarea>
+          <div class="row" style="margin-top:8px;gap:6px;align-items:center">
+            <button class="btn small" id="admBcSend" type="button">إرسال للكل</button>
+            <span class="hint" id="admBcHint"></span>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="adminsec" data-asec="stickers">
       <div class="acard">
         <div class="acard-h">ملصقات الموقع<span>تقدر تمسح أي ملصق وتضيف جديد</span></div>
@@ -1466,7 +1479,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
   </div>
 </div>
 
-<script type="module" src="core.5d2cd9aa.js?v=5d2cd9aa"></script>
+<script type="module" src="core.c4828936.js?v=c4828936"></script>
 <script>
 (function(){
  function hdrh(){try{var h=document.querySelector('#appScreen .topbar')||document.querySelector('.topbar');var v=(h&&h.offsetHeight)||0;document.documentElement.style.setProperty('--hdrh',(v?Math.round(v):0)+'px')}catch(e){}}
