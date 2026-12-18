@@ -58,7 +58,7 @@ try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){if(e.
 <title>شات قروب العواطلية</title>
 
 
-<style>html{background:#0f0a1f}html[data-theme="light"]{background:#f7f6fb}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}#bootSplash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0f0a1f;color:#fff}html[data-theme="light"] #bootSplash{background:#f7f6fb;color:#1a1330}body.booting #authScreen,body.booting #appScreen{visibility:hidden!important}body:not(.booting) #bootSplash{display:none}.bs-logo-img{width:58px;height:58px;border-radius:16px;object-fit:contain}.bs-name{font-size:15px;font-weight:900}.bs-spin{width:26px;height:26px;border-radius:50%;border:3px solid rgba(139,92,246,.25);border-top-color:#8b5cf6;animation:bsSpin .8s linear infinite}@keyframes bsSpin{to{transform:rotate(360deg)}}#bootFail{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;background:#0f0a1f;color:#fff;font:14px/1.7 system-ui,Tahoma,sans-serif;text-align:center;padding:24px}</style><link rel="stylesheet" href="app.6a9db106.css?v=6a9db106" onerror="var f=document.getElementById('bootFail');if(f){f.style.display='flex';f.textContent='مش قادر أحمّل ملفات الموقع — اتأكد من النت وجرّب تحديث الصفحة.'}">
+<style>html{background:#0f0a1f}html[data-theme="light"]{background:#f7f6fb}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}#bootSplash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0f0a1f;color:#fff}html[data-theme="light"] #bootSplash{background:#f7f6fb;color:#1a1330}body.booting #authScreen,body.booting #appScreen{visibility:hidden!important}body:not(.booting) #bootSplash{display:none}.bs-logo-img{width:58px;height:58px;border-radius:16px;object-fit:contain}.bs-name{font-size:15px;font-weight:900}.bs-spin{width:26px;height:26px;border-radius:50%;border:3px solid rgba(139,92,246,.25);border-top-color:#8b5cf6;animation:bsSpin .8s linear infinite}@keyframes bsSpin{to{transform:rotate(360deg)}}#bootFail{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;background:#0f0a1f;color:#fff;font:14px/1.7 system-ui,Tahoma,sans-serif;text-align:center;padding:24px}</style><link rel="stylesheet" href="app.26f9dcae.css?v=26f9dcae" onerror="var f=document.getElementById('bootFail');if(f){f.style.display='flex';f.textContent='مش قادر أحمّل ملفات الموقع — اتأكد من النت وجرّب تحديث الصفحة.'}">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -324,9 +324,11 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
     <div class="phead"><h3>الملصقات</h3><button class="x" id="stkRec" title="ستيكر صوتي" aria-label="ستيكر صوتي"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button><button class="x" data-close="sheetStickers">✕</button></div>
     <div class="tabbar" id="stickerTabs">
       <button data-stab="mine" class="on" aria-label="ملصقات الموقع" title="ملصقات الموقع"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.4 4 5.3 4 8.5s-1.4 6.1-4 8.5c-2.6-2.4-4-5.3-4-8.5s1.4-6.1 4-8.5z"/></svg></button>
+      <button data-stab="kolobok" aria-label="سمايلات كلاسيك" title="سمايلات كلاسيك"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/></svg></button>
       <button data-stab="users" aria-label="ملصقات الأعضاء" title="ملصقات الأعضاء"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.6-3.6 3.5-5.6 7.2-5.6s6.6 2 7.2 5.6"/></svg></button>
     </div>
     <div class="adminsec on" data-ssec="mine"><div class="stkgrid" id="stickerGrid"></div></div>
+    <div class="adminsec" data-ssec="kolobok"><div id="kolobokPane"></div></div>
     <div class="adminsec" data-ssec="users">
       <div class="row" style="margin-bottom:8px">
         <button class="btn small" id="stkAddBtn">+ إضافة ملصق</button>
@@ -1161,7 +1163,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
       <button class="toolbtn" id="moreProg"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>مستواي</button>
       <button class="toolbtn hidden" id="langBtn"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.8 2.6 14.2 0 17M12 3.5c-2.6 2.8-2.6 14.2 0 17"/></svg></span>English</button>
       <button class="toolbtn" id="moreSettings"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></span>الإعدادات</button>
-      <button class="toolbtn" id="moreLogout"><span>⎋</span>خروج</button><div style="padding:10px 4px 2px;text-align:center;font-size:11px;opacity:.65;line-height:1.6">صور الهدايا: Noto Animated Emoji © Google، رخصة CC BY 4.0 · الأصوات: Kenney (CC0)
+      <button class="toolbtn" id="moreLogout"><span>⎋</span>خروج</button><div style="padding:10px 4px 2px;text-align:center;font-size:11px;opacity:.65;line-height:1.6">صور الهدايا: Noto Animated Emoji © Google، رخصة CC BY 4.0 · الأصوات: Kenney (CC0) · سمايلات: Kolobok emoticons © their authors — <a href="https://en.kolobok.us/" target="_blank" rel="noopener">kolobok.us</a>
     </div>
     <div class="sechead">حسابي</div>
     <div class="kv"><span>الاسم</span><span id="moreName">—</span></div>
@@ -1456,7 +1458,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
   </div>
 </div>
 
-<script type="module" src="core.91691a21.js?v=91691a21"></script>
+<script type="module" src="core.065e430a.js?v=065e430a"></script>
 <script>
 (function(){
  function hdrh(){try{var h=document.querySelector('#appScreen .topbar')||document.querySelector('.topbar');var v=(h&&h.offsetHeight)||0;document.documentElement.style.setProperty('--hdrh',(v?Math.round(v):0)+'px')}catch(e){}}
