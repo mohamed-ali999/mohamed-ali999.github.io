@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معاينة تصاميم الرسالة المميزة</title>
+<link rel="stylesheet" href="app.66f887a9.css?v=66f887a9">
+<style>
+  body{margin:0;background:#0b0710;color:#e9e2ff;font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+  .pvwrap{max-width:390px;margin:0 auto;padding:10px 8px 30px}
+  h2{font-size:14px;margin:16px 4px 6px;color:#c9b6ff;font-weight:700}
+  #msgList{display:block}
+  #msgList .m{margin:8px 0}
+  .pvtools{display:flex;gap:8px;justify-content:center;margin:8px 0 0}
+  .pvtools a{font-size:12px;color:#a78bfa;text-decoration:none;border:1px solid #3b2a5e;padding:4px 10px;border-radius:99px}
+</style>
+</head>
+<body>
+<div class="pvwrap">
+  <div class="pvtools"><a href="?t=dark">غامق</a><a href="?t=light">فاتح</a></div>
+  <div id="msgList"></div>
+</div>
+<script>
+var D=[["chain","سلسلة ذهبية"],["laurel","غار ذهبي"],["velvet","مخمل ملكي"]];
+var TEXTS=[
+  ["أهلاً","قصيرة"],
+  ["الف مبروك يا صاحبي على الرتبة الجديدة، تستاهل كل خير","متوسطة"],
+  ["النهاردة كسبنا الجولة بفضل الفريق كله، وكل واحد فينا عمل اللي عليه. بكرة نرجع نتدرب على نفس الخطة الساعة تسعة بالليل، والمشرف يفتح الروم قبلها بربع ساعة. لو حد عنده فكرة أحسن يكتبها هنا.","٣ سطور"]
+];
+function bubble(d,label,txt,tag){
+  var m=document.createElement("div"); m.className="m";
+  var av=document.createElement("div"); av.className="avatar sm"; av.style.background="linear-gradient(135deg,#7c3aed,#22d3ee)";
+  var b=document.createElement("div"); b.className="bub msgFeat feat-art feat-"+d;
+  var who=document.createElement("div"); who.className="who"; who.textContent="محمد علي";
+  var body=document.createElement("div"); body.className="txt"; body.textContent=txt;
+  var meta=document.createElement("div"); meta.className="meta"; var t=document.createElement("span"); t.className="t"; t.textContent="١١:٣٠ م"; meta.appendChild(t);
+  b.appendChild(who); b.appendChild(body); b.appendChild(meta); m.appendChild(av); m.appendChild(b);
+  return m;
+}
+var list=document.getElementById("msgList");
+D.forEach(function(pair){
+  var h=document.createElement("h2"); h.textContent=pair[1]; list.appendChild(h);
+  TEXTS.forEach(function(tx){ list.appendChild(bubble(pair[0],pair[1],tx[0],tx[1])); });
+});
+if(location.search.indexOf("light")>=0) document.documentElement.dataset.theme="light";
+if(location.search.indexOf("light")>=0){document.body.style.background="#f3eefb";document.body.style.color="#241a33";}
+</script>
+</body>
+</html>
