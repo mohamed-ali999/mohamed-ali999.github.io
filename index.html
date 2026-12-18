@@ -58,7 +58,7 @@ try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){if(e.
 <title>شات قروب العواطلية</title>
 
 
-<style>html{background:#0f0a1f}html[data-theme="light"]{background:#f7f6fb}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}#bootSplash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0f0a1f;color:#fff}html[data-theme="light"] #bootSplash{background:#f7f6fb;color:#1a1330}body.booting #authScreen,body.booting #appScreen{visibility:hidden!important}body:not(.booting) #bootSplash{display:none}.bs-logo-img{width:58px;height:58px;border-radius:16px;object-fit:contain}.bs-name{font-size:15px;font-weight:900}.bs-spin{width:26px;height:26px;border-radius:50%;border:3px solid rgba(139,92,246,.25);border-top-color:#8b5cf6;animation:bsSpin .8s linear infinite}@keyframes bsSpin{to{transform:rotate(360deg)}}#bootFail{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;background:#0f0a1f;color:#fff;font:14px/1.7 system-ui,Tahoma,sans-serif;text-align:center;padding:24px}</style><link rel="stylesheet" href="app.969ea3ee.css?v=969ea3ee" onerror="var f=document.getElementById('bootFail');if(f){f.style.display='flex';f.textContent='مش قادر أحمّل ملفات الموقع — اتأكد من النت وجرّب تحديث الصفحة.'}">
+<style>html{background:#0f0a1f}html[data-theme="light"]{background:#f7f6fb}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}#bootSplash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0f0a1f;color:#fff}html[data-theme="light"] #bootSplash{background:#f7f6fb;color:#1a1330}body.booting #authScreen,body.booting #appScreen{visibility:hidden!important}body:not(.booting) #bootSplash{display:none}.bs-logo-img{width:58px;height:58px;border-radius:16px;object-fit:contain}.bs-name{font-size:15px;font-weight:900}.bs-spin{width:26px;height:26px;border-radius:50%;border:3px solid rgba(139,92,246,.25);border-top-color:#8b5cf6;animation:bsSpin .8s linear infinite}@keyframes bsSpin{to{transform:rotate(360deg)}}#bootFail{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;background:#0f0a1f;color:#fff;font:14px/1.7 system-ui,Tahoma,sans-serif;text-align:center;padding:24px}</style><link rel="stylesheet" href="app.cf6937f9.css?v=cf6937f9" onerror="var f=document.getElementById('bootFail');if(f){f.style.display='flex';f.textContent='مش قادر أحمّل ملفات الموقع — اتأكد من النت وجرّب تحديث الصفحة.'}">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1120,15 +1120,15 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
 <div class="sheet" id="sheetDM" style="align-items:stretch">
   <div class="panel dm-panel" id="dmPanel">
     <div class="dm-head">
-      <div class="dm-hr">
-        <div class="avatar sm dm-av" id="dmAvatar">؟</div>
-        <span id="dmTitle">محادثة</span>
-      </div>
       <div class="dm-hl">
-        <button class="dm-hbtn" id="dmClose" type="button" aria-label="إغلاق">✕</button>
-        <button class="dm-hbtn" id="dmMenuBtn" type="button" aria-label="إعدادات"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></button>
-        <button class="dm-hbtn" id="dmMin" type="button" aria-label="تصغير">–</button>
-        <button class="dm-hbtn" id="dmExpand" type="button" aria-label="تكبير">⛶</button>
+        <button class="dm-hbtn" id="dmBack" type="button" aria-label="رجوع"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        <span class="dm-sep"></span>
+        <button class="dm-hbtn" id="dmPeople" type="button" aria-label="أشخاص"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.4-3.4 3-5.3 6-5.3s5.6 1.9 6 5.3z"/><circle cx="17" cy="8.6" r="2.5"/><path d="M15.2 19c.2-2.4 1.5-4 3.6-4 1.9 0 3.1 1.3 3.4 4z"/></svg></button>
+      </div>
+      <div class="dm-hr"><span id="dmTitle">خاص</span></div>
+      <div class="dm-hl">
+        <button class="dm-hbtn" id="dmMenuBtn" type="button" aria-label="إعدادات"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></button>
+        <button class="dm-hbtn" id="dmMoreBtn" type="button" aria-label="قائمة">⋮</button>
       </div>
     </div>
     <div class="dm-menu hidden" id="dmMenu">
@@ -1138,13 +1138,13 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
     </div>
     <div id="dmList" style="flex:1;overflow:auto;display:flex;flex-direction:column;gap:7px;padding:6px"></div>
     <form id="dmForm" class="dm-form">
-      <button class="dm-ibtn" type="button" id="dmImage" aria-label="أرفق"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-      <button class="dm-ibtn" type="button" id="dmVoice" aria-label="صوت"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
-      <div class="dm-inwrap">
-        <input id="dmInput" placeholder="اكتب هنا..." maxlength="500" enterkeyhint="send" autocomplete="off">
-        <button class="dm-emoji" type="button" id="dmEmoji" aria-label="إيموشن">☺</button>
-      </div>
       <button class="dm-send" type="submit" aria-label="إرسال"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3.4 20.4l17.4-8.4L3.4 3.6 3.3 10l12 2-12 2z"/></svg></button>
+      <div class="dm-inwrap">
+        <button class="dm-emoji" type="button" id="dmEmoji" aria-label="إيموشن">☺</button>
+        <input id="dmInput" placeholder="اكتب هنا..." maxlength="500" enterkeyhint="send" autocomplete="off">
+      </div>
+      <button class="dm-ibtn" type="button" id="dmVoice" aria-label="صوت"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
+      <button class="dm-ibtn" type="button" id="dmImage" aria-label="أرفق"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
     </form>
   </div>
 </div>
@@ -1479,7 +1479,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
   </div>
 </div>
 
-<script type="module" src="core.ff0b106e.js?v=ff0b106e"></script>
+<script type="module" src="core.44fae864.js?v=44fae864"></script>
 <script>
 (function(){
  function hdrh(){try{var h=document.querySelector('#appScreen .topbar')||document.querySelector('.topbar');var v=(h&&h.offsetHeight)||0;document.documentElement.style.setProperty('--hdrh',(v?Math.round(v):0)+'px')}catch(e){}}
@@ -1817,28 +1817,6 @@ try{
 }catch(e){try{console.warn("[snake] init failed",e&&e.message)}catch(_){}}
 })();
 </script>
-<div id="bootFail"></div>
-<div id="compatHidden" style="display:none" aria-hidden="true">
-  <div class="tabbar" id="dmTabs"></div>
-  <div id="dmSarih"></div>
-  <div id="dmSent"></div>
-  <div id="stickerGrid"></div>
-  <button class="x" id="stkRec" type="button"></button>
-</div>
-
-<div id="compatHidden2" style="display:none" aria-hidden="true">
-<div id="dmClear"></div>
-<div id="notifList"></div>
-<div id="notifSheet"></div>
-<div id="membersCount"></div>
-<div id="onlineNow"></div>
-<div id="pointsBoard"></div>
-<div id="membersNow"></div>
-<div id="userMenuSheet"></div>
-<div id="welcomeBox"></div>
-<div id="storyAdd"></div>
-<div id="giftFxStage"></div>
-</div>
-</body>
+<div id="bootFail"></div></body>
 </html>
 
