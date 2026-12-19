@@ -16,7 +16,11 @@
     {id:"fr13",n:"إطار ١٣",c:5,cur:"gold"},
     {id:"fr14",n:"إطار ١٤",c:7,cur:"gold"},
     {id:"fr15",n:"إطار ١٥",c:1500,cur:"coins"},
-    {id:"fr16",n:"إطار ١٦",c:6,cur:"gold"}
+    {id:"fr16",n:"إطار ١٦",c:6,cur:"gold"},
+    {id:"frorig1",n:"نبض النيون",c:12,cur:"gold",s:"frorig-1"},
+    {id:"frorig2",n:"تاج العواطلية",c:60,cur:"gold",s:"frorig-2"},
+    {id:"frorig3",n:"نجمة أندلسية",c:14,cur:"gold",s:"frorig-3"},
+    {id:"frorig4",n:"مدار الجواهر",c:18,cur:"gold",s:"frorig-4"}
   ];
   var X=[
     {id:"ef144",n:"مؤثر ١٤٤",c:6,cur:"gold",v:"effect-144"},
@@ -27,17 +31,20 @@
     {id:"ef149",n:"مؤثر ١٤٩",c:9,cur:"gold",v:"effect-149"},
     {id:"ef152",n:"مؤثر ١٥٢",c:5,cur:"gold",v:"effect-152"},
     {id:"ef153",n:"مؤثر ١٥٣",c:9,cur:"gold",v:"effect-153"},
-    {id:"ef154",n:"مؤثر ١٥٤",c:4,cur:"gold",v:"effect-154"}
+    {id:"ef154",n:"مؤثر ١٥٤",c:4,cur:"gold",v:"effect-154"},
+    {id:"eforig1",n:"شفق",c:15,cur:"gold",v:"eforig-1"},
+    {id:"eforig2",n:"مطر النجوم",c:20,cur:"gold",v:"eforig-2"},
+    {id:"eforig3",n:"إطار النور",c:12,cur:"gold",v:"eforig-3"}
   ];
   window.STORE_FRAMES=F.map(function(o){return {id:o.id,name:o.n,cost:o.c,cur:o.cur,anim:1}});
   window.STORE_FX=X.map(function(o){return {id:o.id,name:o.n,cost:o.c,cur:o.cur,anim:1}});
   var css="";
   css+=".av[class*='frame-fr'],.avatar[class*='frame-fr']{position:relative!important;overflow:visible!important}";
   css+=".av[class*='frame-fr']::after,.avatar[class*='frame-fr']::after{content:'';position:absolute;top:-14%;bottom:-14%;left:-14%;right:-14%;background-size:contain;background-repeat:no-repeat;background-position:center;pointer-events:none;z-index:3}";
-  F.forEach(function(o){var i=o.id.slice(2);css+=".av.frame-"+o.id+"::after,.avatar.frame-"+o.id+"::after{background-image:url('assets/frames/frame-"+i+".webp')}"});
+  F.forEach(function(o){var i=o.s||("frame-"+o.id.slice(2));css+=".av.frame-"+o.id+"::after,.avatar.frame-"+o.id+"::after{background-image:url('assets/frames/frame-"+i+".webp')}"});
   css+="#shopBody .shoppv{position:relative}";
   css+="#shopBody .shoppv::before{content:'';position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;pointer-events:none;z-index:4;opacity:.78;border-radius:14px}";
-  X.forEach(function(o){css+="#shopBody .shoppv:has(.avatar.fx-"+o.id+")::before{background-image:url('assets/fx/prev-"+o.v.replace('effect-','')+".webp')}"});
+  X.forEach(function(o){css+="#shopBody .shoppv:has(.avatar.fx-"+o.id+")::before{background-image:url('assets/fx/"+(o.pv||("prev-"+o.v.replace('effect-','')))+".webp')}"});
   css+="#shopBody .shoppv .avatar{width:64px!important;height:64px!important}";
   css+="#shopBody .shoppv{background:#0d0a24!important;border-radius:14px}";
   css+="#shopBody .shoppv{overflow:hidden!important}";
