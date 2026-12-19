@@ -1723,5 +1723,5 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 /* إطار البريميوم: يسيب مساحة الأفاتار وميلفّ محتواه */
 html[data-theme] #msgList .m .bub.msgFeat.feat-art{width:auto!important;flex:0 1 auto!important;min-width:180px!important;max-width:calc(100% - 40px)!important}
 /* رسايلي أنا: رجّع الفقاعة بدل البانل */
-#msgList .m.mine{background:transparent!important}
-#msgList .m.mine>.bub:not(.msgFeat){background:var(--bub-mine,#8b5cf6)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:14px 14px 4px 14px!important;padding:6px 10px 5px!important;box-shadow:0 6px 18px rgba(139,92,246,.25)!important}
+#msgList .m.mine.mine{background:transparent!important}
+#msgList .m.mine.mine .bub:not(.msgFeat){background:var(--bub-mine,#8b5cf6)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:14px 14px 4px 14px!important;padding:6px 10px 5px!important;box-shadow:0 6px 18px rgba(139,92,246,.25)!important}
