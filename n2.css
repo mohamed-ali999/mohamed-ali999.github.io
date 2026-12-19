@@ -1557,3 +1557,27 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 #shopTabs{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:3px}
 #shopTabs::-webkit-scrollbar{display:none}
 #shopTabs button{flex:0 0 auto;white-space:nowrap}
+
+/* ===== نيم بليت: إطار ملوّن + توهج ناعم ===== */
+.bub.plate-pl1{--pc:#a78bfa}
+.bub.plate-pl2{--pc:#ec4899}
+.bub.plate-pl3{--pc:#22d3ee}
+.bub.plate-pl4{--pc:#f6c453}
+.bub.plate-pl5{--pc:#ef4444}
+.bub.plate-pl6{--pc:#fde68a}
+.bub[class*="plate-pl"]{border:1.5px solid var(--pc)!important;animation:plateGlow 3.6s ease-in-out infinite}
+.bub[class*="plate-pl"] .who{font-weight:800}
+@keyframes plateGlow{0%,100%{box-shadow:0 0 0 0 rgba(0,0,0,0),0 6px 16px -13px var(--pc)}50%{box-shadow:0 0 0 2px var(--pc),0 8px 24px -10px var(--pc)}}
+/* أسماء القايمة بلون النيم بليت */
+.listitem.plate-pl1 b{color:#a78bfa}
+.listitem.plate-pl2 b{color:#ec4899}
+.listitem.plate-pl3 b{color:#22d3ee}
+.listitem.plate-pl4 b{color:#f6c453}
+.listitem.plate-pl5 b{color:#ef4444}
+.listitem.plate-pl6 b{color:#fde68a}
+/* شارات متحركة في قايمة الأسماء */
+@keyframes badgePulse{0%,100%{transform:scale(1);filter:none}50%{transform:scale(1.14);filter:drop-shadow(0 0 4px currentColor)}}
+.listitem .namebadgeico{display:inline-block;vertical-align:-2px;animation:badgePulse 2.8s ease-in-out infinite}
+.listitem .premname{background-size:200% 100%;animation:premShine 4s linear infinite}
+@keyframes premShine{0%{background-position:0 0}100%{background-position:200% 0}}
+@media (prefers-reduced-motion:reduce){.bub[class*="plate-pl"],.listitem .namebadgeico,.listitem .premname{animation:none}}
