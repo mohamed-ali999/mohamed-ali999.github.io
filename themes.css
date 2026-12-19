@@ -184,3 +184,7 @@ html[data-th]{scrollbar-color:var(--th-line) var(--th-bg)}
 html[data-th]::-webkit-scrollbar{width:10px;height:10px}
 html[data-th]::-webkit-scrollbar-thumb{background:var(--th-line);border-radius:8px}
 html[data-th]::-webkit-scrollbar-track{background:var(--th-bg)}
+
+/* the app is a fixed-height layout: hide the page scrollbar strip at the desktop edges */
+html[data-th]{scrollbar-width:none}
+html[data-th]::-webkit-scrollbar{width:0;height:0}
