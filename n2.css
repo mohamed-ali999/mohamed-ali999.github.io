@@ -1707,3 +1707,11 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 #shopBody .shoppv:has(.avatar.fx-eforig1)::before{background-image:linear-gradient(115deg,rgba(34,211,238,.85),rgba(168,85,247,.85),rgba(244,114,182,.8))!important;background-size:200% 200%!important;filter:none!important;opacity:.92!important;animation:tileAurora 5s ease-in-out infinite alternate}
 #shopBody .shoppv:has(.avatar.fx-ef152)::before{background-image:radial-gradient(circle at 30% 30%,rgba(56,189,248,.95),transparent 62%),radial-gradient(circle at 72% 72%,rgba(167,139,250,.9),transparent 62%),radial-gradient(circle at 50% 50%,rgba(244,114,182,.35),transparent 70%)!important;background-size:200% 200%!important;filter:none!important;opacity:.95!important;animation:tileAurora 4s ease-in-out infinite alternate}
 #shopBody .shoppv:has(.avatar.fx-ef149)::before{filter:brightness(4.5) contrast(1.35) saturate(1.4)!important}
+/* حذف صاحب الرسالة لرسالته */
+#msgList .m{position:relative}
+#msgList .m>.owndel{position:absolute;inset-inline-start:-30px;top:6px;width:23px;height:23px;border-radius:50%;border:1px solid rgba(239,68,68,.55);background:rgba(239,68,68,.14);color:#fca5a5;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3}
+#msgList .m>.owndel:hover{background:rgba(239,68,68,.3);color:#fff}
+@media(max-width:380px){#msgList{padding-bottom:88px}}
+/* فقاعات البريميوم: تلفّ محتواها بدل صندوق طويل فاضي */
+.bub.msgFeat.feat-art{min-height:62px!important}
+.bub.msgFeat.feat-art>.txt{min-height:32px!important;padding-bottom:16px!important}
