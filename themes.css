@@ -67,3 +67,4 @@ html[data-th] .titlechip{background:var(--th-bub)!important;color:var(--th-acc2)
 html[data-th] .achchip{background:var(--th-bub)!important;color:var(--th-txt)!important;border:1px solid var(--th-line)!important}
 html[data-th] .dm-head{background:var(--th-bar)!important;color:var(--th-txt)!important}
 html[data-th] .replyref{background:var(--th-bub)!important;border-left:3px solid var(--th-acc)!important;color:var(--th-dim)!important}
+html[data-th] .profcoverwrap{background-image:linear-gradient(135deg,var(--th-bub2),var(--th-bub))!important}
