@@ -1601,3 +1601,11 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
   animation:plateTxtGlow 3.4s ease-in-out infinite}
 @keyframes plateTxtGlow{0%,100%{box-shadow:0 0 0 1px var(--pc),0 6px 16px -14px var(--pc)}50%{box-shadow:0 0 0 2px var(--pc),0 10px 24px -10px var(--pc)}}
 @media (prefers-reduced-motion:reduce){#msgList .m .bub[class*="plate-pl"] .txt{animation:none}}
+
+/* تابات المتجر: متتقصّش ولا تعمل ellipsis */
+#shopTabs{display:flex;flex-wrap:nowrap;overflow-x:auto}
+#shopTabs button{flex:0 0 auto;min-width:max-content;text-overflow:clip;overflow:visible;white-space:nowrap}
+/* معاينة النيم بليت في المتجر: الاسم فوق الفقاعة مش فوق بعضه */
+.shoppv .bub.platepv{display:flex;flex-direction:column;gap:2px;padding:8px 6px!important;align-items:stretch}
+.shoppv .bub.platepv .who{position:static!important;display:block;font-size:10.5px;line-height:1.2;margin-bottom:1px;inset:auto!important}
+.shoppv .bub.platepv .txt{font-size:11px;line-height:1.35;padding:3px 6px!important}
