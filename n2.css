@@ -1591,3 +1591,13 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
   .msgFeat:not(.feat-art)>.txt{font-size:13.5px}
   .msgFeat[class*="feat-"]:has(>.who){margin-block-start:40px!important}
 }
+
+/* النيم بليت على الفقاعة الحقيقية: الفقاعة المرئية هي .txt مش .bub */
+#msgList .m .bub[class*="plate-pl"] .txt{
+  display:inline-block!important;max-width:100%;
+  border:1.5px solid var(--pc)!important;
+  box-shadow:0 0 0 1px var(--pc),0 8px 22px -12px var(--pc)!important;
+  padding:3px 10px!important;border-radius:11px!important;
+  animation:plateTxtGlow 3.4s ease-in-out infinite}
+@keyframes plateTxtGlow{0%,100%{box-shadow:0 0 0 1px var(--pc),0 6px 16px -14px var(--pc)}50%{box-shadow:0 0 0 2px var(--pc),0 10px 24px -10px var(--pc)}}
+@media (prefers-reduced-motion:reduce){#msgList .m .bub[class*="plate-pl"] .txt{animation:none}}
