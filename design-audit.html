@@ -28,7 +28,7 @@ function bubble(d,txt,cls){
   var m=document.createElement("div"); m.className="m";
   var av=document.createElement("div"); av.className="avatar sm";
   av.style.cssText="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#22d3ee)";
-  var b=document.createElement("div"); b.className="bub msgFeat feat-art feat-"+d.id; b.dataset.did=d.id; b.dataset.len=cls;
+  var b=document.createElement("div"); b.className="bub msgFeat "+(d.art?"feat-art ":"")+"feat-"+d.id; b.dataset.did=d.id; b.dataset.len=cls;
   var who=document.createElement("div"); who.className="who"; who.textContent="محمد علي";
   var body=document.createElement("div"); body.className="txt"; body.textContent=txt;
   var meta=document.createElement("div"); meta.className="meta"; var t=document.createElement("span"); t.className="t"; t.textContent="١١:٣٠ م"; meta.appendChild(t);
@@ -37,7 +37,7 @@ function bubble(d,txt,cls){
   return m;
 }
 var list=document.getElementById("msgList");
-D.forEach(function(d){
+D.filter(function(x){return x.art}).forEach(function(d){
   var h=document.createElement("h3"); h.textContent=d.label+'  ·  '+d.id; list.appendChild(h);
   TEXTS.forEach(function(tx){ list.appendChild(bubble(d,tx[0],tx[1])); });
 });
