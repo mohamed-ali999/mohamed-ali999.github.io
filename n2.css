@@ -1530,3 +1530,8 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 #sheetProfile .profcover,#sheetProfile #profAvatar{position:relative!important;z-index:1!important}
 #sheetProfile .panel>#fxVid{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:.72!important;pointer-events:none!important;z-index:2!important;border-radius:inherit!important}
 #sheetProfile #profEditBtn{opacity:1!important;color:#fff!important}
+/* profile card v3b */
+#sheetProfile .profhero{margin-top:-151px!important}
+#sheetProfile #picBtn{display:none!important}
+#sheetProfile #profAvatar{border-radius:50%!important;overflow:visible!important}
+#sheetProfile #profXpLabel{display:none!important}
