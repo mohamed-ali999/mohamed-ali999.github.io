@@ -83,3 +83,10 @@ html[data-th="sky"] #msgList .bub{box-shadow:0 0 0 1px rgba(15,33,56,.16),0 6px 
 html[data-th] .profhero{background-image:none!important;background-color:transparent!important}
 html[data-th] .profhero::before,html[data-th] .profhero::after,html[data-th] .profcoverwrap::before,html[data-th] .profcoverwrap::after,html[data-th] .profcover::before,html[data-th] .profcover::after{background:none!important;background-image:none!important;opacity:0!important}
 html[data-th] .profcoverwrap.nophoto{background-color:var(--th-bub2)!important;background-image:radial-gradient(120% 100% at 15% 0%,var(--th-glow) 0%,transparent 60%),linear-gradient(160deg,var(--th-bar2),var(--th-bub2))!important}
+/* levels / progress sheet + rooms pane */
+html[data-th] #progBody .pgcard,html[data-th] #progBody .pglvl,html[data-th] #progBody .pginfo{background-color:var(--th-bub2)!important;background-image:linear-gradient(160deg,var(--th-bar2),var(--th-bub2))!important;border:1px solid var(--th-line)!important;color:var(--th-txt)!important}
+html[data-th] #progBody .pgcard *,html[data-th] #progBody .pglvl *,html[data-th] #progBody .pginfo *{color:var(--th-txt)!important}
+html[data-th] #progBody .pgcard button,html[data-th] #progBody .pgcard .btn{background:var(--th-acc)!important;color:var(--th-bg)!important;border:0!important}
+html[data-th] #progBody .pgbar,html[data-th] #progBody .pgbar *{background:var(--th-line)!important}
+html[data-th] #progBody .pgbar i{background:linear-gradient(90deg,var(--th-acc),var(--th-acc2))!important}
+html[data-th] .roomsPane,html[data-th] #roomsPane{background:var(--th-bar2)!important;color:var(--th-txt)!important}
