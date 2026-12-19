@@ -1625,3 +1625,7 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 .shoppv .bub.platepv{padding:20px 8px 10px!important;min-height:72px;justify-content:flex-start}
 .shoppv .bub.platepv .who{font-size:10px!important;line-height:1.35!important;margin:0 0 6px!important;white-space:nowrap;overflow:visible}
 .shoppv .bub.platepv .txt{margin-top:2px}
+/* معاينة النيم بليت: الفقاعة تفضل جوه الكارت والاسم يبان كامل */
+.shoppv{display:flex!important;align-items:flex-start!important;justify-content:center;min-height:82px;overflow:visible!important}
+.shoppv .bub.platepv{position:relative!important;top:0!important;margin:0!important;height:auto!important}
+.shopcard{overflow:visible!important}
