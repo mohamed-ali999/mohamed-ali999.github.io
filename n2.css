@@ -1629,3 +1629,18 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 .shoppv{display:flex!important;align-items:flex-start!important;justify-content:center;min-height:82px;overflow:visible!important}
 .shoppv .bub.platepv{position:relative!important;top:0!important;margin:0!important;height:auto!important}
 .shopcard{overflow:visible!important}
+
+/* ===== كارت البروفايل: الخلفية تمتد لآخر الكارت، والأرقام على خلفية صلبة ===== */
+#sheetProfile .panel.glass{background-image:var(--pbg2,none)!important;background-size:100% 100%!important;background-position:top center!important;background-repeat:no-repeat!important;background-attachment:local!important;background-color:#0b0714;padding-top:6px!important;scroll-padding-top:6px}
+#sheetProfile .adminsec{background-image:none!important}
+#sheetProfile .adminsec .ptile{background:#fff!important;border-color:#e9e6f2!important;box-shadow:0 2px 8px rgba(16,12,32,.06)!important}
+#sheetProfile .adminsec .ptile b{color:#1b1230!important}
+#sheetProfile .adminsec .ptile span{color:#6b6478!important}
+/* حجز مساحة الصور قبل ما تحمّل عشان الشيت ما ينطّش */
+#sheetProfile .profcoverwrap{aspect-ratio:16/9;min-height:168px;max-height:232px;overflow:hidden;contain:layout paint}
+#sheetProfile .profhero{min-height:296px;contain:layout}
+#sheetProfile .profhero img{aspect-ratio:1/1;object-fit:cover}
+.sheet>.panel{animation:none}
+.sheet.open>.panel{animation:sheetUp .22s ease-out both}
+@keyframes sheetUp{from{transform:translateY(14px);opacity:.65}to{transform:translateY(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet.open>.panel{animation:none}}
