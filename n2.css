@@ -1684,3 +1684,6 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 #shopBody .shoppv .avatar.fx-x1{box-shadow:0 0 18px 3px rgba(139,92,246,.9)!important}
 #shopBody .shoppv .avatar.fx-x2{border:1px solid rgba(34,211,238,.95)!important;box-shadow:0 0 16px 3px rgba(34,211,238,.65)!important}
 #shopBody .shoppv .avatar.fx-x3{background-image:linear-gradient(120deg,rgba(255,255,255,.6),transparent 40%,rgba(255,255,255,.5))!important}
+/* مؤثرات الصور: تشتغل بصورتها على السطح الغامق من غير دايرة رمادية */
+#shopBody .shoppv:has(.avatar[class*="fx-ef"]) .avatar{background-color:transparent!important}
+#shopBody .shoppv:has(.avatar[class*="fx-ef"])::before{opacity:1!important;filter:brightness(1.12) contrast(1.06)}
