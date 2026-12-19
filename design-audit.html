@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فحص الرسايل المميزة</title>
+<link rel="stylesheet" href="app.0ec6b376.css?v=0ec6b376">
+<style>
+ body{margin:0;background:#0b0710;color:#e9e2ff;font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+ .pvwrap{max-width:390px;margin:0 auto;padding:8px 6px 40px}
+ #msgList{display:block}
+ #msgList .m{margin:10px 0}
+ h3{font-size:12px;margin:14px 4px 4px;color:#c9b6ff}
+ .tag{font-size:10px;opacity:.7;margin-inline-start:6px}
+</style>
+</head>
+<body>
+<div class="pvwrap"><div id="msgList"></div></div>
+<script>
+var D=[{"id": "crown", "label": "تاج", "art": ""}, {"id": "rose", "label": "وردة", "art": ""}, {"id": "fly", "label": "فراشة", "art": ""}, {"id": "cat", "label": "قطة", "art": ""}, {"id": "flame", "label": "لهب", "art": ""}, {"id": "paper", "label": "ورقة قديمة", "art": ""}, {"id": "hearts", "label": "قلوب", "art": ""}, {"id": "star", "label": "نجمة", "art": ""}, {"id": "moon", "label": "قمر", "art": ""}, {"id": "tree", "label": "شجرة", "art": ""}, {"id": "bolt", "label": "صاعقة", "art": ""}, {"id": "royal", "label": "ملكي", "art": ""}, {"id": "laurel", "label": "غار ذهبي", "art": "assets/featured/laurel.webp"}, {"id": "chain", "label": "سلسلة ذهبية", "art": "assets/featured/chain.webp"}, {"id": "velvet", "label": "مخمل ملكي", "art": "assets/featured/velvet.webp"}, {"id": "cybercrown", "label": "تاج سايبر", "art": "assets/featured/cybercrown.webp"}, {"id": "bloodmoon", "label": "قمر بركاني", "art": "assets/featured/bloodmoon.webp"}, {"id": "quill", "label": "رق وريشة", "art": "assets/featured/quill.webp"}, {"id": "waterheart", "label": "قلب مائي", "art": "assets/featured/waterheart.webp"}, {"id": "neonstar", "label": "نجمة نيون", "art": "assets/featured/neonstar.webp"}, {"id": "goldarmor", "label": "تاج ذهبي", "art": "assets/featured/goldarmor.webp"}, {"id": "palestinedove", "label": "فلسطين والحمامة", "art": "assets/featured/palestinedove.webp"}, {"id": "cloudmoon", "label": "قمر وغيوم", "art": "assets/featured/cloudmoon.webp"}, {"id": "arcade", "label": "يد ألعاب كلاسيكية", "art": "assets/featured/arcade.webp"}, {"id": "kittenpink", "label": "قطة وقلوب", "art": "assets/featured/kittenpink.webp"}, {"id": "coffeegold", "label": "قهوة وذهب", "art": "assets/featured/coffeegold.webp"}, {"id": "icecrystal", "label": "كريستال ثلجي", "art": "assets/featured/icecrystal.webp"}, {"id": "neonwave", "label": "موجة نيون", "art": "assets/featured/neonwave.webp"}, {"id": "vipcrown", "label": "تاج VIP", "art": "assets/featured/vipcrown.webp"}, {"id": "violetking", "label": "تاج بنفسجي", "art": "assets/featured/violetking.webp"}, {"id": "goldstar", "label": "نجمة ذهبية", "art": "assets/featured/goldstar.webp"}, {"id": "waxscroll", "label": "لفافة بختم شمع", "art": "assets/featured/waxscroll.webp"}, {"id": "vinylwave", "label": "أسطوانة وموجة صوت", "art": "assets/featured/vinylwave.webp"}, {"id": "crescent", "label": "هلال وليلة نجوم", "art": "assets/featured/crescent.webp"}, {"id": "embercrown", "label": "لهب وصخور", "art": "assets/featured/embercrown.webp"}, {"id": "silverrose", "label": "وردة فضية", "art": "assets/featured/silverrose.webp"}, {"id": "bluegaming", "label": "ألعاب نيون أزرق", "art": "assets/featured/bluegaming.webp"}, {"id": "purplecode", "label": "برمجة بنفسجي", "art": "assets/featured/purplecode.webp"}, {"id": "kittencream", "label": "قطة كريمي", "art": "assets/featured/kittencream.webp"}, {"id": "crowngarland", "label": "تاج وإكليل", "art": "assets/featured/crowngarland.webp"}, {"id": "orchids", "label": "زهور أوركيد", "art": "assets/featured/orchids.webp"}, {"id": "royalcat", "label": "قطة ملكية بنفسجي", "art": "assets/featured/royalcat.webp"}, {"id": "palestinegold", "label": "فلسطين والقدس", "art": "assets/featured/palestinegold.webp"}];
+var TEXTS=[
+ ["أهلاً","s"],
+ ["ألف مبروك يا صاحبي على الرتبة الجديدة، تستاهل كل خير","m"],
+ ["النهاردة كسبنا الجولة بفضل الفريق كله، وكل واحد فينا عمل اللي عليه. بكرة نرجع نتدرب على نفس الخطة الساعة تسعة بالليل، والمشرف يفتح الروم قبلها بربع ساعة.","l"]
+];
+function bubble(d,txt,cls){
+  var m=document.createElement("div"); m.className="m";
+  var av=document.createElement("div"); av.className="avatar sm";
+  av.style.cssText="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#22d3ee)";
+  var b=document.createElement("div"); b.className="bub msgFeat feat-art feat-"+d.id; b.dataset.did=d.id; b.dataset.len=cls;
+  var who=document.createElement("div"); who.className="who"; who.textContent="محمد علي";
+  var body=document.createElement("div"); body.className="txt"; body.textContent=txt;
+  var meta=document.createElement("div"); meta.className="meta"; var t=document.createElement("span"); t.className="t"; t.textContent="١١:٣٠ م"; meta.appendChild(t);
+  b.appendChild(who); b.appendChild(body); b.appendChild(meta); m.appendChild(av); m.appendChild(b);
+  if(!d.art){ b.style.border="2px solid #f6c453"; b.style.background="linear-gradient(135deg,#7a5b12,#463206)"; b.style.padding="10px 12px"; b.style.borderRadius="16px"; }
+  return m;
+}
+var list=document.getElementById("msgList");
+D.forEach(function(d){
+  var h=document.createElement("h3"); h.textContent=d.label+'  ·  '+d.id; list.appendChild(h);
+  TEXTS.forEach(function(tx){ list.appendChild(bubble(d,tx[0],tx[1])); });
+});
+
+var GEO={};
+function loadGeo(url){
+  if(GEO[url]) return Promise.resolve(GEO[url]);
+  return new Promise(function(res,rej){
+    var im=new Image(); im.crossOrigin="anonymous";
+    im.onload=function(){
+      var w=im.naturalWidth,h=im.naturalHeight;
+      var c=document.createElement("canvas"); c.width=w; c.height=h;
+      var g=c.getContext("2d"); g.drawImage(im,0,0);
+      var d=g.getImageData(0,0,w,h).data;
+      var seen=new Uint8Array(w*h), q=[], sx=w>>1, sy=h>>1;
+      function al(x,y){return d[((y*w)+x)*4+3];}
+      function push(x,y){ if(x<0||y<0||x>=w||y>=h)return; var k=y*w+x; if(seen[k])return; if(al(x,y)>20)return; seen[k]=1; q.push(x,y); }
+      if(al(sx,sy)>20){ for(var yy=0;yy<h&&!q.length;yy++)for(var xx=0;xx<w;xx++){ if(al(xx,yy)<=20){push(xx,yy);break;} } }
+      else push(sx,sy);
+      var minx=w,maxx=0,miny=h,maxy=0,n=0;
+      while(q.length){ var y=q.pop(), x=q.pop(); n++; if(x<minx)minx=x; if(x>maxx)maxx=x; if(y<miny)miny=y; if(y>maxy)maxy=y;
+        push(x+1,y); push(x-1,y); push(x,y+1); push(x,y-1); }
+      var geo={w:w,h:h,L:minx/w,R:(w-1-maxx)/w,T:miny/h,B:(h-1-maxy)/h,n:n};
+      GEO[url]=geo; res(geo);
+    };
+    im.onerror=function(){ res(null); };
+    im.src=url;
+  });
+}
+window.__audit=async function(){
+  var out=[];
+  var bubs=[].slice.call(document.querySelectorAll("#msgList .bub"));
+  for(var i=0;i<bubs.length;i++){
+    var b=bubs[i], id=b.dataset.did, len=b.dataset.len;
+    var cs=getComputedStyle(b);
+    var frame=(cs.getPropertyValue("--art-frame")||"").replace(/^url\(["']?/,"").replace(/["']?\)$/,"").trim();
+    var br=b.getBoundingClientRect();
+    var txt=b.querySelector(".txt"), mt=b.querySelector(".meta"), who=b.querySelector(".who");
+    var tr=txt?txt.getBoundingClientRect():null, mr=mt?mt.getBoundingClientRect():null, wr=who?who.getBoundingClientRect():null;
+    var rec={id:id,len:len,W:Math.round(br.width),H:Math.round(br.height),frame:!!frame,art:frame||null};
+    if(frame){
+      var geo=await loadGeo(frame);
+      if(geo){
+        var cl=br.left+geo.L*br.width, cr=br.right-geo.R*br.width, ct=br.top+geo.T*br.height, cb=br.bottom-geo.B*br.height;
+        rec.clear={l:Math.round(cl-br.left),r:Math.round(br.right-cr),t:Math.round(ct-br.top),b:Math.round(br.bottom-cb)};
+        rec.m={l:Math.round(tr.left-cl),r:Math.round(cr-tr.right),t:Math.round(tr.top-ct),b:Math.round(cb-tr.bottom)};
+        rec.time={l:Math.round(mr.left-cl),b:Math.round(cb-mr.bottom),inside:mr.left>=cl-1&&mr.right<=cr+1&&mr.top>=ct-1&&mr.bottom<=cb+1};
+        rec.name={gap:Math.round(br.top-wr.bottom)};
+        var mn=Math.min(rec.m.l,rec.m.r,rec.m.t,rec.m.b);
+        rec.ok = mn>=2 && rec.time.inside && rec.name.gap>=-1;
+        rec.worst=mn;
+      }
+    } else { rec.ok = null; }
+    rec.scrollTop=window.scrollY;
+    out.push(rec);
+  }
+  return JSON.stringify(out);
+};
+</script>
+</body>
+</html>
