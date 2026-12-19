@@ -70,8 +70,8 @@
       var c=document.createElement('button'); c.type='button';
       var on=H.getAttribute('data-th')===th.id;
       c.style.cssText='position:relative;height:118px;padding:0;border-radius:14px;overflow:hidden;border:2px solid '+(on?'var(--th-acc,#d4af37)':'var(--th-line,#2b2340)')+';background:var(--th-bg,#0b0910);cursor:pointer';
-      if(th.id==='redgold'){ var im=document.createElement('img'); im.src='assets/themes/redgold.webp'; im.alt=''; im.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9'; c.appendChild(im); }
       c.appendChild(previewStyle(th.id));
+      if(th.id==='redgold'){ var im=document.createElement('img'); im.src='assets/themes/redgold.webp'; im.alt=''; im.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.95;z-index:2'; c.appendChild(im); }
       var lb=document.createElement('span');
       lb.textContent=th.name;
       lb.style.cssText='position:absolute;left:0;right:0;bottom:0;padding:6px 8px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;font-size:12.5px;font-weight:800;text-align:right;z-index:3';
