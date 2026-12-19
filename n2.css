@@ -1673,3 +1673,5 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 /* صفوف السيستم: هامش يسار يخلي زر الحذف بره الشريط */
 #msgList .sys{margin-left:26px!important}
 #msgList .sys .sysdel{left:-24px!important}
+#msgList .sys{margin-left:32px!important}
+#msgList .sys .sysdel{left:-28px!important}
