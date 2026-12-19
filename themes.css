@@ -170,3 +170,11 @@ html[data-th] #msgList::-webkit-scrollbar-track,html[data-th] #roomsList::-webki
 
 /* source fix: legacy preset vars follow the seven-theme (beats inline --bg2 from the preset engine) */
 html[data-th]{--bg:var(--th-bg)!important;--bg2:var(--th-bub2)!important;--bg3:var(--th-bub)!important;--line:var(--th-line)!important;--txt:var(--th-txt)!important;--txt2:var(--th-dim)!important;--acc:var(--th-acc)!important;--acc2:var(--th-acc2)!important}
+
+/* DM thread: header icons, send button and composer follow theme (were white-on-white / fixed purple) */
+html[data-th] #dmPanel{background:var(--th-bub)!important;color:var(--th-txt)!important;border-color:var(--th-line)!important}
+html[data-th] #dmPeople,html[data-th] #dmMenuBtn,html[data-th] #dmMax,html[data-th] #dmBack{color:var(--th-txt)!important}
+html[data-th] #dmMinus{background:var(--th-bub2)!important;color:var(--th-txt)!important}
+html[data-th] .dm-send{background:var(--th-acc)!important;color:var(--th-bg)!important}
+html[data-th] #dmEmoji,html[data-th] #dmVoice,html[data-th] #dmImage{color:var(--th-acc)!important}
+html[data-th] #dmInput{color:var(--th-txt)!important}
