@@ -1715,3 +1715,5 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 /* فقاعات البريميوم: تلفّ محتواها بدل صندوق طويل فاضي */
 .bub.msgFeat.feat-art{min-height:62px!important}
 .bub.msgFeat.feat-art>.txt{min-height:32px!important;padding-bottom:16px!important}
+/* زرار حذف الرسالة: جوه الهامش الشمال مش خارجه */
+#msgList .m>.owndel{inset-inline-start:auto!important;left:3px!important;top:50%!important;transform:translateY(-50%)!important}
