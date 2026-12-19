@@ -1644,3 +1644,8 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 .sheet.open>.panel{animation:sheetUp .22s ease-out both}
 @keyframes sheetUp{from{transform:translateY(14px);opacity:.65}to{transform:translateY(0);opacity:1}}
 @media (prefers-reduced-motion:reduce){.sheet.open>.panel{animation:none}}
+
+/* ===== زر حذف الرسالة: بره الفقاعة في هامش ثابت، مش فوق الكلام ===== */
+#msgList .m,#msgList .sys{position:relative!important;padding-left:32px!important}
+#msgList .sys .sysdel,#msgList .m .sysdel{position:absolute!important;left:4px!important;right:auto!important;inset-inline-start:auto!important;top:4px!important;width:20px!important;height:20px!important;line-height:20px!important;font-size:11px!important;z-index:3;margin:0!important;transform:none!important}
+#msgList .sys .sysdel:active,#msgList .m .sysdel:active{transform:scale(.94)!important}
