@@ -1547,3 +1547,7 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 .umesc-item{min-height:48px;contain:layout}
 .umesc-ico{width:26px;height:22px;line-height:22px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 26px;font-size:16px}
 .umesc-tx{min-height:32px}
+
+/* زر حذف شريط النظام: على شمال الشريط */
+.sys{position:relative}
+.sysdel{inset-inline-start:auto;inset-inline-end:-6px;top:-6px}
