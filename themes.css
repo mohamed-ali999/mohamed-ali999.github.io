@@ -167,3 +167,6 @@ html[data-th] #msgList,html[data-th] #roomsList,html[data-th] #visitorsList{scro
 html[data-th] #msgList::-webkit-scrollbar,html[data-th] #roomsList::-webkit-scrollbar,html[data-th] #visitorsList::-webkit-scrollbar{width:6px;height:6px}
 html[data-th] #msgList::-webkit-scrollbar-thumb,html[data-th] #roomsList::-webkit-scrollbar-thumb,html[data-th] #visitorsList::-webkit-scrollbar-thumb{background:var(--th-line);border-radius:6px}
 html[data-th] #msgList::-webkit-scrollbar-track,html[data-th] #roomsList::-webkit-scrollbar-track,html[data-th] #visitorsList::-webkit-scrollbar-track{background:transparent}
+
+/* source fix: legacy preset vars follow the seven-theme (beats inline --bg2 from the preset engine) */
+html[data-th]{--bg:var(--th-bg)!important;--bg2:var(--th-bub2)!important;--bg3:var(--th-bub)!important;--line:var(--th-line)!important;--txt:var(--th-txt)!important;--txt2:var(--th-dim)!important;--acc:var(--th-acc)!important;--acc2:var(--th-acc2)!important}
