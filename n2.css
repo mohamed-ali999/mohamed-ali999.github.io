@@ -1539,3 +1539,11 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 /* رسايل الغرفة: النص يبدأ من اليمين */
 .bub>.txt{direction:rtl;text-align:right}
 .bub .replyref{direction:rtl;text-align:right}
+
+/* مينيو الأفاتار: فتحة واحدة ناعمة بدون قفزة */
+.umesc-card{transform:translateY(16px);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.umesc.on .umesc-card{transform:none}
+.umesc-head{min-height:58px}
+.umesc-item{min-height:48px;contain:layout}
+.umesc-ico{width:26px;height:22px;line-height:22px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 26px;font-size:16px}
+.umesc-tx{min-height:32px}
