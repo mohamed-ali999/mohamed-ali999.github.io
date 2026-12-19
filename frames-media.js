@@ -37,7 +37,7 @@
   F.forEach(function(o){var i=o.id.slice(2);css+=".av.frame-"+o.id+"::after,.avatar.frame-"+o.id+"::after{background-image:url('assets/frames/frame-"+i+".webp')}"});
   css+="#shopBody .shoppv .avatar[class*='fx-ef']{position:relative!important;overflow:visible!important}";
   css+="#shopBody .shoppv .avatar[class*='fx-ef']::before{content:'';position:absolute;inset:-22%;background-size:100% 100%;background-repeat:no-repeat;background-position:center;pointer-events:none;z-index:4;opacity:.95}";
-  X.forEach(function(o){css+="#shopBody .shoppv .avatar.fx-"+o.id+"::before{background-image:url('assets/fx/"+o.v+".webp')}"});
+  X.forEach(function(o){css+="#shopBody .shoppv .avatar.fx-"+o.id+"::before{background-image:url('assets/fx/prev-"+o.v.replace('effect-','')+".webp')}"});
   css+="#shopBody .shoppv .avatar{width:64px!important;height:64px!important}";
   css+="#shopBody .shoppv{background:#120f1e!important;border-radius:14px}";
   css+="#sheetProfile .panel{position:relative;overflow:hidden}";
