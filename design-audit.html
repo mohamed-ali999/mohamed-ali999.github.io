@@ -44,22 +44,21 @@ D.forEach(function(d){
 var GEO={};
 function loadGeo(url){
   if(GEO[url]) return Promise.resolve(GEO[url]);
-  return new Promise(function(res,rej){
+  return new Promise(function(res){
     var im=new Image(); im.crossOrigin="anonymous";
     im.onload=function(){
       var w=im.naturalWidth,h=im.naturalHeight;
       var c=document.createElement("canvas"); c.width=w; c.height=h;
       var g=c.getContext("2d"); g.drawImage(im,0,0);
       var d=g.getImageData(0,0,w,h).data;
-      var seen=new Uint8Array(w*h), q=[], sx=w>>1, sy=h>>1;
-      function al(x,y){return d[((y*w)+x)*4+3];}
-      function push(x,y){ if(x<0||y<0||x>=w||y>=h)return; var k=y*w+x; if(seen[k])return; if(al(x,y)>20)return; seen[k]=1; q.push(x,y); }
-      if(al(sx,sy)>20){ for(var yy=0;yy<h&&!q.length;yy++)for(var xx=0;xx<w;xx++){ if(al(xx,yy)<=20){push(xx,yy);break;} } }
-      else push(sx,sy);
-      var minx=w,maxx=0,miny=h,maxy=0,n=0;
-      while(q.length){ var y=q.pop(), x=q.pop(); n++; if(x<minx)minx=x; if(x>maxx)maxx=x; if(y<miny)miny=y; if(y>maxy)maxy=y;
-        push(x+1,y); push(x-1,y); push(x,y+1); push(x,y-1); }
-      var geo={w:w,h:h,L:minx/w,R:(w-1-maxx)/w,T:miny/h,B:(h-1-maxy)/h,n:n};
+      function al(x,y){ if(x<0||y<0||x>=w||y>=h) return 0; return d[((y*w)+x)*4+3]; }
+      var cx=w>>1, cy=h>>1;
+      // walk out from the centre along the centre row/column while pixels are clear
+      var x=cx; while(x>0 && al(x,cy)<40) x--; var L=x+1;
+      x=cx; while(x<w-1 && al(x,cy)<40) x++; var R=w-1-x;
+      var y=cy; while(y>0 && al(cx,y)<40) y--; var T=y+1;
+      y=cy; while(y<h-1 && al(cx,y)<40) y++; var B=h-1-y;
+      var geo={w:w,h:h,L:L/w,R:R/w,T:T/h,B:B/h};
       GEO[url]=geo; res(geo);
     };
     im.onerror=function(){ res(null); };
