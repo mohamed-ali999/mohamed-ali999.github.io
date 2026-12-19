@@ -111,3 +111,13 @@ html[data-th] #sheetStickers .panel,html[data-th] #sheetStickers .sheetbody{back
 html[data-th] #sheetStickers .kbauth.on,html[data-th] #sheetStickers .on{background:var(--th-bub2)!important;color:var(--th-txt)!important}
 html[data-th] #sheetStickers .kbauth,html[data-th] #sheetStickers .ebtn,html[data-th] #sheetStickers .em{background:var(--th-bub)!important;color:var(--th-txt)!important}
 html[data-th] #sheetStickers .tabbar{background:var(--th-bar2)!important;border-color:var(--th-line)!important}
+
+/* phone-width pass (390): tap targets + member-card row wrap */
+@media (max-width:480px){
+  #micCollapse,#btnHand,#micSettingsBtn,#likebtn,#roomsPaneClose,#dmMinus,#dmEmoji{min-width:34px!important;min-height:34px!important}
+  #sheetRoomSet .x,#sheetMore .x{min-width:36px!important;min-height:36px!important}
+  .panetabs button,.paneBtn{min-height:34px!important}
+  .sw{min-height:30px!important}
+  #sheetMemberCard .row{flex-wrap:wrap!important;gap:8px!important}
+  #sheetMemberCard .row>*{flex:1 1 auto!important;min-width:0!important}
+}
