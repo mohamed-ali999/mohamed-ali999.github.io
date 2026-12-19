@@ -1708,3 +1708,8 @@ html[data-theme="th1"] .micseats .seat{background:rgba(24,10,42,.55)!important}
 html[data-theme="th1"] .micseats .seat *{color:#e9ddff!important;stroke:currentColor}
 html[data-theme="th1"] .bottomnav{background:rgba(22,9,38,.78)!important}
 html[data-theme="th1"] .bottomnav *{color:#efe6ff}
+/* ثيم: البار العلوي ودواير المايك */
+html[data-theme="th1"] header.topbar.clean,html[data-theme="th1"] .topbar{background:rgba(20,8,36,.82)!important;background-image:none!important;backdrop-filter:blur(12px);border-bottom:1px solid rgba(167,139,250,.5)!important;color:#efe6ff!important}
+html[data-theme="th1"] .topbar .tb-title b,html[data-theme="th1"] .topbar .tb-title span{color:#efe6ff!important}
+html[data-theme="th1"] .micseats .seat .mic-ico{background:radial-gradient(circle at 50% 35%,rgba(76,32,120,.9),rgba(24,10,42,.95))!important;border:1.5px solid rgba(167,139,250,.65)!important;box-shadow:0 0 0 1px rgba(167,139,250,.25),0 8px 20px -10px #a78bfa!important;color:#e9ddff!important}
+html[data-theme="th1"] .micseats .seat.filled .mic-ico{background:radial-gradient(circle at 50% 35%,#7c3aed,#4c1d95)!important;border-color:rgba(196,168,255,.8)!important}
