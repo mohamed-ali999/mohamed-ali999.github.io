@@ -1612,3 +1612,12 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 .shoppv{overflow:visible!important}
 .shoppv .bub.platepv{padding:16px 7px 9px!important;overflow:visible!important;min-height:64px;justify-content:flex-start}
 .shoppv .bub.platepv .who{margin-bottom:3px;white-space:nowrap;overflow:visible}
+
+/* ===== تاج الرتبة لصاحب/صاحبة الموقع — من الرتبة نفسها، مش من المتجر ===== */
+.who.crownmark::after,.listitem b.crownmark::after{
+  content:"";display:inline-block;width:15px;height:15px;margin-inline-start:4px;vertical-align:-3px;
+  background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill='%23f6c453'%20d='M3%2018h18l-1.6-9-4.4%203.2L12%206%208.9%2012.2%204.6%209z'/%3E%3Crect%20fill='%23f6c453'%20x='3'%20y='19'%20width='18'%20height='2'%20rx='1'/%3E%3C/svg%3E") center/contain no-repeat;
+  filter:drop-shadow(0 0 4px rgba(246,196,83,.55));
+  animation:crownFloat 3s ease-in-out infinite}
+@keyframes crownFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-2px) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.who.crownmark::after,.listitem b.crownmark::after{animation:none}}
