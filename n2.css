@@ -1552,3 +1552,8 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 .sys{position:relative}
 .sysdel{inset-inline-start:auto;inset-inline-end:-6px;top:-6px}
 .sys .sysdel{left:-6px!important;right:auto!important;inset-inline-start:auto!important;inset-inline-end:auto!important}
+
+/* شريط تابات المتجر: يتحرك أفقيًا بدل ما يتقص */
+#shopTabs{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:3px}
+#shopTabs::-webkit-scrollbar{display:none}
+#shopTabs button{flex:0 0 auto;white-space:nowrap}
