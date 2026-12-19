@@ -90,3 +90,5 @@ html[data-th] #progBody .pgcard button,html[data-th] #progBody .pgcard .btn{back
 html[data-th] #progBody .pgbar,html[data-th] #progBody .pgbar *{background:var(--th-line)!important}
 html[data-th] #progBody .pgbar i{background:linear-gradient(90deg,var(--th-acc),var(--th-acc2))!important}
 html[data-th] .roomsPane,html[data-th] #roomsPane{background:var(--th-bar2)!important;color:var(--th-txt)!important}
+html[data-th] #progBody svg circle[stroke-dasharray]{stroke:var(--th-acc)!important}
+html[data-th] #progBody svg circle:first-of-type{stroke:var(--th-line)!important}
