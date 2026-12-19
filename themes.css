@@ -41,3 +41,6 @@ html[data-th="sky"] #msgList .m .bub{box-shadow:0 6px 16px rgba(30,64,120,.12)!i
 html[data-th] #msgList .m .bub .txt,html[data-th] #msgList .m .bub .t,html[data-th] #msgList .m .bub .acts button,html[data-th] #msgList .m .bub a{color:var(--th-txt)!important}
 html[data-th] #msgList .m .bub .t{color:var(--th-dim)!important}
 html[data-th] #msgList .m .bub .who{color:var(--th-acc2)!important}
+html[data-th] #msgList .m .bub.msgFeat,html[data-th] #msgList .m.mine.mine .bub.msgFeat{background:var(--th-bub2)!important;border:1px solid var(--th-acc)!important;color:var(--th-txt)!important;box-shadow:0 6px 18px var(--th-glow)!important}
+html[data-th] #msgList .m .bub.msgFeat *{color:var(--th-txt)!important}
+html[data-th] #msgList .m .bub.msgFeat .t,html[data-th] #msgList .m .bub.msgFeat .who{color:var(--th-acc2)!important}

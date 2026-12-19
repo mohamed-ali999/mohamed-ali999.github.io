@@ -27,6 +27,8 @@
     skin(comp,'--th-bar',null);
     skin(mw,'--th-bar2',null);
     skin(ms,'--th-bar2',null);
+    var bm=document.getElementById('btnMe');
+    if(bm){ bm.style.setProperty('background','var(--th-bar2)','important'); bm.style.setProperty('border','1px solid var(--th-acc)','important'); bm.style.setProperty('color','var(--th-txt)','important'); }
     [top,nav].forEach(function(el){ if(!el) return; el.querySelectorAll('*').forEach(function(c){ try{ c.style.setProperty('color','var(--th-txt)','important'); }catch(e){} }); });
   }
   function apply(id){
