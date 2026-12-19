@@ -35,7 +35,6 @@ html[data-th="dawn"],[data-th="dawn"]{--th-bg:#0f0a14;--th-bar:rgba(22,15,26,.94
 html[data-th="matte"],[data-th="matte"]{--th-bg:#101012;--th-bar:rgba(24,24,27,.96);--th-bar2:rgba(32,32,36,.94);--th-line:rgba(161,161,170,.24);--th-acc:#a1a1aa;--th-acc2:#e4e4e7;--th-txt:#f4f4f5;--th-dim:#9c9ca6;--th-bub:#18181b;--th-bub2:#232327;--th-glow:rgba(0,0,0,.5);--th-send:linear-gradient(135deg,#52525b,#a1a1aa);--th-scrim:rgba(10,10,11,.86);--th-tex:repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 2px,transparent 2px 6px),radial-gradient(90% 60% at 50% 0%,#2a2a2e 0%,transparent 60%),linear-gradient(180deg,#161618,#101012)}
 /* 7. سماء */
 html[data-th="sky"],[data-th="sky"]{--th-bg:#eaf4ff;--th-bar:rgba(255,255,255,.94);--th-bar2:rgba(226,240,255,.94);--th-line:rgba(59,130,246,.28);--th-acc:#2563eb;--th-acc2:#1d4ed8;--th-txt:#0f2138;--th-dim:#5b7695;--th-bub:#ffffff;--th-bub2:#dbeafe;--th-glow:rgba(37,99,235,.18);--th-send:linear-gradient(135deg,#1d4ed8,#60a5fa);--th-scrim:rgba(234,244,255,.82);--th-tex:radial-gradient(100% 55% at 80% 0%,#bfdbfe 0%,transparent 60%),radial-gradient(90% 50% at 10% 100%,#c7e2ff 0%,transparent 62%),linear-gradient(180deg,#f4faff,#e6f1ff)}
-html[data-th="sky"] header.topbar{color:#0f2138!important}
 html[data-th="sky"] #msgList .m .bub{box-shadow:0 6px 16px rgba(30,64,120,.12)!important}
 html[data-th] #msgList .m .bub .txt,html[data-th] #msgList .m .bub .t,html[data-th] #msgList .m .bub .acts button,html[data-th] #msgList .m .bub a{color:var(--th-txt)!important}
 html[data-th] #msgList .m .bub .t{color:var(--th-dim)!important}
@@ -69,12 +68,15 @@ html[data-th] .dm-head{background:var(--th-bar)!important;color:var(--th-txt)!im
 html[data-th] .replyref{background:var(--th-bub)!important;border-left:3px solid var(--th-acc)!important;color:var(--th-dim)!important}
 html[data-th] .profcoverwrap{background-image:linear-gradient(135deg,var(--th-bub2),var(--th-bub))!important}
 html[data-th="sky"] .profhero,html[data-th="dawn"] .profhero{background-image:linear-gradient(rgba(0,0,0,.02),rgba(0,0,0,.12))!important}
-html[data-th="sky"] .profname,html[data-th="dawn"] .profname{color:#12203a!important}
 html[data-th="sky"] .profrole,html[data-th="dawn"] .profrole{color:#1d4ed8!important}
-html[data-th="sky"] #profTop,html[data-th="sky"] .profcoverwrap,html[data-th="sky"] .profcover{background-color:#f4faff!important;background-image:linear-gradient(135deg,#dbeafe,#f4faff)!important}
-html[data-th="sky"] #profTop .profhero,html[data-th="sky"] .profhero{background-image:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.06))!important}
-html[data-th="sky"] #profTop,html[data-th="sky"] .profcoverwrap{background-color:#0f2138!important;background-image:linear-gradient(135deg,#0f2138,#1e3a5f)!important}
 html[data-th="sky"] .profhero{background-image:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.42))!important}
-html[data-th="sky"] .profname{color:#ffffff!important}
-html[data-th="sky"] .profrole{color:#9ec3ef!important}
-html[data-th="sky"] .profuser{color:#c3d9f5!important}
+/* generic profile cover + bot bubble + light bubble edge */
+html[data-th] .profcoverwrap,html[data-th] .profcover{background-color:var(--th-bub2)!important;background-image:radial-gradient(120% 100% at 15% 0%,var(--th-glow) 0%,transparent 60%),linear-gradient(160deg,var(--th-bar2),var(--th-bub2))!important}
+html[data-th] .profhero{background-image:linear-gradient(rgba(0,0,0,0) 0%,rgba(0,0,0,.32) 100%)!important}
+html[data-th] .profname{color:var(--th-txt)!important;text-shadow:0 1px 3px rgba(0,0,0,.5)!important}
+html[data-th] .profuser{color:var(--th-dim)!important}
+html[data-th] .profrole{color:var(--th-acc2)!important}
+html[data-th] .profcoverwrap button{background:rgba(0,0,0,.42)!important;color:var(--th-txt)!important;border:1px solid var(--th-acc)!important}
+html[data-th] #msgList .aimsg{background-image:linear-gradient(135deg,var(--th-bub2),var(--th-bub))!important;border:1px solid var(--th-acc)!important}
+html[data-th] #msgList .aimsg .aiico{background:var(--th-acc)!important;color:var(--th-bg)!important}
+html[data-th="sky"] #msgList .bub{box-shadow:0 0 0 1px rgba(15,33,56,.16),0 6px 16px rgba(30,64,120,.10)!important}
