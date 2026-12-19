@@ -1699,3 +1699,12 @@ html[data-theme="th1"] #sendBtn,html[data-theme="th1"] .sendbtn{background:linea
 html[data-theme="th1"] .badge,html[data-theme="th1"] .vipbadge{backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.28)}
 html[data-theme="th1"] .shopcard,html[data-theme="th1"] .listitem,html[data-theme="th1"] .ptile{background:rgba(18,8,32,.72)!important;color:var(--th-ink)!important;border-color:rgba(167,139,250,.35)!important}
 html[data-theme="th1"] .sheet .panel{background:rgba(14,6,26,.96)!important;color:var(--th-ink)!important;border-top:1px solid rgba(167,139,250,.5)}
+/* ثيم: تصحيح قراءة النصوص والأيقونات */
+html[data-theme="th1"] #msgList .m .bub .txt *{color:var(--th-ink)!important}
+html[data-theme="th1"] #msgList .m .bub .txt{color:var(--th-ink)!important}
+html[data-theme="th1"] header.topbar,html[data-theme="th1"] .topbar.clean{background:rgba(22,9,38,.78)!important;backdrop-filter:blur(10px)}
+html[data-theme="th1"] .topbar .tblab,html[data-theme="th1"] .topbar svg,html[data-theme="th1"] .topbar .iconbtn{color:#efe6ff!important}
+html[data-theme="th1"] .micseats .seat{background:rgba(24,10,42,.55)!important}
+html[data-theme="th1"] .micseats .seat *{color:#e9ddff!important;stroke:currentColor}
+html[data-theme="th1"] .bottomnav{background:rgba(22,9,38,.78)!important}
+html[data-theme="th1"] .bottomnav *{color:#efe6ff}
