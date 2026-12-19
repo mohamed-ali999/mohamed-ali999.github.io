@@ -38,3 +38,6 @@ html[data-th="matte"]{--th-bg:#101012;--th-bar:rgba(24,24,27,.96);--th-bar2:rgba
 html[data-th="sky"]{--th-bg:#eaf4ff;--th-bar:rgba(255,255,255,.94);--th-bar2:rgba(226,240,255,.94);--th-line:rgba(59,130,246,.28);--th-acc:#2563eb;--th-acc2:#1d4ed8;--th-txt:#0f2138;--th-dim:#5b7695;--th-bub:#ffffff;--th-bub2:#dbeafe;--th-glow:rgba(37,99,235,.18);--th-send:linear-gradient(135deg,#1d4ed8,#60a5fa);--th-scrim:rgba(234,244,255,.82);--th-tex:radial-gradient(100% 55% at 80% 0%,#bfdbfe 0%,transparent 60%),radial-gradient(90% 50% at 10% 100%,#c7e2ff 0%,transparent 62%),linear-gradient(180deg,#f4faff,#e6f1ff)}
 html[data-th="sky"] header.topbar{color:#0f2138!important}
 html[data-th="sky"] #msgList .m .bub{box-shadow:0 6px 16px rgba(30,64,120,.12)!important}
+html[data-th] #msgList .m .bub .txt,html[data-th] #msgList .m .bub .t,html[data-th] #msgList .m .bub .acts button,html[data-th] #msgList .m .bub a{color:var(--th-txt)!important}
+html[data-th] #msgList .m .bub .t{color:var(--th-dim)!important}
+html[data-th] #msgList .m .bub .who{color:var(--th-acc2)!important}
