@@ -41,7 +41,7 @@
   css+="#shopBody .shoppv .avatar{width:64px!important;height:64px!important}";
   css+="#shopBody .shoppv{background:#120f1e!important;border-radius:14px}";
   css+="#shopBody .shoppv{overflow:hidden!important}";
-  css+="#shopBody .shoppv>span{position:relative!important;z-index:7!important;text-shadow:0 1px 3px rgba(0,0,0,.85)}";
+  css+="#shopBody .shoppv span{position:relative!important;z-index:9!important;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.9)}";
   css+="#shopBody .shoppv .avatar{position:relative!important;z-index:5!important}";
   css+="#sheetProfile .panel{position:relative;overflow:hidden}";
   css+="#sheetProfile .panel>#fxVid{position:absolute;inset:0;width:100%;height:100%;background-size:cover;background-position:center;background-repeat:no-repeat;opacity:.45;pointer-events:none;z-index:2;border-radius:inherit}";
