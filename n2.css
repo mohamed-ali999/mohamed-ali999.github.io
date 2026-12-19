@@ -1520,3 +1520,13 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
   bottom:19px!important;top:auto!important;font-size:11px!important;line-height:1!important;
   opacity:.92!important;margin:0!important;padding:0!important;display:block!important;z-index:2!important;
   text-align:start!important;white-space:nowrap!important}
+/* profile card v3 — cover + centered avatar + single badges + layering */
+#sheetProfile .profcover{height:190px!important;border-radius:20px 20px 0 0!important}
+#sheetProfile .profhero{margin-top:-100px!important;padding:0 12px 12px!important}
+#sheetProfile #profAvatar{width:104px!important;height:104px!important;margin:0 auto 6px!important;border:3px solid rgba(255,255,255,.92)!important;box-shadow:0 10px 26px rgba(0,0,0,.5)!important}
+#sheetProfile .profhero .roleico{display:none!important}
+#sheetProfile #profDmClosed{padding:7px 12px!important;font-size:12px!important;border-radius:12px!important;width:auto!important;flex:0 0 auto!important;white-space:nowrap!important;min-height:0!important;line-height:1.2!important}
+#sheetProfile .profname,#sheetProfile .profuser,#sheetProfile .profrole,#sheetProfile #profBadges,#sheetProfile .profprog,#sheetProfile .profxpl,#sheetProfile .profbar,#sheetProfile .profhero .row{position:relative!important;z-index:3!important}
+#sheetProfile .profcover,#sheetProfile #profAvatar{position:relative!important;z-index:1!important}
+#sheetProfile .panel>#fxVid{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:.72!important;pointer-events:none!important;z-index:2!important;border-radius:inherit!important}
+#sheetProfile #profEditBtn{opacity:1!important;color:#fff!important}
