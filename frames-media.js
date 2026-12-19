@@ -46,7 +46,7 @@
   css+="#shopBody .shoppv::before{content:'';position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;pointer-events:none;z-index:4;opacity:.78;border-radius:14px}";
   X.forEach(function(o){css+="#shopBody .shoppv:has(.avatar.fx-"+o.id+")::before{background-image:url('assets/fx/"+(o.pv||("prev-"+o.v.replace('effect-','')))+".webp')}"});
   css+="#shopBody .shoppv .avatar{width:64px!important;height:64px!important}";
-  css+="#shopBody .shoppv{background:#0d0a24!important;border-radius:14px}";
+  css+="#shopBody .shoppv{background:linear-gradient(135deg,#f2edff,#e4d9ff)!important;border-radius:14px}";
   css+="#shopBody .shoppv{overflow:hidden!important}";
   css+="#shopBody .shoppv span{position:relative!important;z-index:9!important;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.9)}";
   css+="#shopBody .shoppv .avatar{position:relative!important;z-index:5!important}";
