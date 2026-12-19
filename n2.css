@@ -1609,3 +1609,6 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 .shoppv .bub.platepv{display:flex;flex-direction:column;gap:2px;padding:8px 6px!important;align-items:stretch}
 .shoppv .bub.platepv .who{position:static!important;display:block;font-size:10.5px;line-height:1.2;margin-bottom:1px;inset:auto!important}
 .shoppv .bub.platepv .txt{font-size:11px;line-height:1.35;padding:3px 6px!important}
+.shoppv{overflow:visible!important}
+.shoppv .bub.platepv{padding:16px 7px 9px!important;overflow:visible!important;min-height:64px;justify-content:flex-start}
+.shoppv .bub.platepv .who{margin-bottom:3px;white-space:nowrap;overflow:visible}
