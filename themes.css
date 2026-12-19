@@ -154,3 +154,10 @@ html[data-th] .snhead,html[data-th] #snM1,html[data-th] #snM2,html[data-th] #snN
 html[data-th] #membersPane input,html[data-th] #membersPane textarea,html[data-th] .alchsearchwrap input,
 html[data-th] .field input,html[data-th] .field textarea,html[data-th] #profOldPass,html[data-th] #profNewPass{
   background:var(--th-bub)!important;color:var(--th-txt)!important;border-color:var(--th-line)!important}
+
+/* story tray, form fields and gift slots follow theme (were hard black / violet) */
+html[data-th] #storyTray{background:var(--th-bub2)!important;color:var(--th-txt)!important;border-color:var(--th-line)!important}
+html[data-th] .storyname{color:var(--th-txt)!important}
+html[data-th] .field,html[data-th] input.field,html[data-th] select.field,html[data-th] textarea.field{background:var(--th-bub)!important;color:var(--th-txt)!important;border:1px solid var(--th-line)!important}
+html[data-th] .alchslot{background:var(--th-bub2)!important;color:var(--th-txt)!important;border-color:var(--th-line)!important}
+html[data-th] #topicBox,html[data-th] #searchBar{background:var(--th-bar2)!important;color:var(--th-txt)!important;border-color:var(--th-line)!important}
