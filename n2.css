@@ -1675,3 +1675,6 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 #msgList .sys .sysdel{left:-24px!important}
 #msgList .sys{margin-left:32px!important}
 #msgList .sys .sysdel{left:-28px!important}
+/* كروت المؤثرات: سطح غامق محايد عشان كل مؤثر يبان */
+#shopBody .shoppv:has(.avatar){background:radial-gradient(circle at 50% 40%,#3a2160 0%,#1d1132 70%)!important;border:1px solid rgba(167,139,250,.35)!important;border-radius:12px}
+#shopBody .shoppv:has(.avatar) .avatar{background:transparent!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important}
