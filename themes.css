@@ -188,3 +188,6 @@ html[data-th]::-webkit-scrollbar-track{background:var(--th-bg)}
 /* the app is a fixed-height layout: hide the page scrollbar strip at the desktop edges */
 html[data-th]{scrollbar-width:none}
 html[data-th]::-webkit-scrollbar{width:0;height:0}
+
+/* phone width: panes sit on a solid surface instead of showing the chat through */
+@media (max-width:480px){html[data-th] #roomsPane,html[data-th] #membersPane{background:var(--th-bg)!important}}
