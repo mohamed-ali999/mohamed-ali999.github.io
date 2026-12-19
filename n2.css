@@ -1649,3 +1649,10 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 #msgList .m,#msgList .sys{position:relative!important;padding-left:32px!important}
 #msgList .sys .sysdel,#msgList .m .sysdel{position:absolute!important;left:4px!important;right:auto!important;inset-inline-start:auto!important;top:4px!important;width:20px!important;height:20px!important;line-height:20px!important;font-size:11px!important;z-index:3;margin:0!important;transform:none!important}
 #msgList .sys .sysdel:active,#msgList .m .sysdel:active{transform:scale(.94)!important}
+
+/* ===== معاينات المتجر: من غير أفاتار ولا اسم فوق الأرت ===== */
+#shopBody .shoppv .avatar{background:transparent!important;box-shadow:none!important;border:0!important;color:transparent!important;font-size:0!important;text-shadow:none!important}
+#shopBody .shoppv .avatar>*{font-size:0!important}
+#shopBody .shoppv>span{display:none!important}
+#shopBody .shoppv{content-visibility:auto;contain-intrinsic-size:60px;background:linear-gradient(135deg,#f7f3ff,#efe7ff);border-radius:12px}
+#shopBody .shopcard{contain:layout style}
