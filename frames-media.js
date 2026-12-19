@@ -84,3 +84,8 @@ css+="#shopBody .shoppv .avatar{width:64px!important;height:64px!important}";
     }catch(e){}
   };
 })();
+
+/* ===== ثيمات: سكين كامل من سجل واحد ===== */
+var THEMES=[{id:"th1",n:"بنفسجي ليلي",c:40,col:"#a78bfa",bg:"assets/themes/night.webp",bar:"rgba(24,10,42,.72)",rim:"#a78bfa",bub:"rgba(38,16,64,.72)",bubInk:"#f3ecff",rad:16}];
+window.STORE_THEMES=THEMES.map(function(o){return {id:o.id,name:o.n,cost:o.c,cur:"gold",col:o.col,art:o.bg}});
+window.THEME_RECORDS=THEMES;
