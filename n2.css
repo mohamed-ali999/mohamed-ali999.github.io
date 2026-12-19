@@ -1687,3 +1687,10 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 /* مؤثرات الصور: تشتغل بصورتها على السطح الغامق من غير دايرة رمادية */
 #shopBody .shoppv:has(.avatar[class*="fx-ef"]) .avatar{background-color:transparent!important}
 #shopBody .shoppv:has(.avatar[class*="fx-ef"])::before{opacity:1!important;filter:brightness(1.12) contrast(1.06)}
+/* تقوية المؤثرات الخفيفة جوه كروت المتجر بس (الغرفة زي ما هي) */
+#shopBody .shoppv .avatar.fx-w3::after,#shopBody .shoppv .avatar.fx-w6::after{font-size:16px!important;text-shadow:0 0 10px rgba(251,113,133,.95)}
+#shopBody .shoppv .avatar.fx-w4::after{background-image:repeating-linear-gradient(90deg,rgba(226,232,240,.95) 0 1.5px,transparent 1.5px 5px)!important}
+#shopBody .shoppv .avatar.fx-w1::after{background:linear-gradient(180deg,rgba(34,211,238,0),rgba(34,211,238,.95))!important}
+#shopBody .shoppv .avatar.fx-p2::after{width:5px!important;height:5px!important;box-shadow:0 0 10px 4px rgba(251,191,36,.95)!important}
+#shopBody .shoppv .avatar.fx-p1::after{filter:drop-shadow(0 0 6px rgba(167,139,250,1)) brightness(1.2)!important}
+#shopBody .shoppv:has(.avatar[class*="fx-ef"])::before{filter:brightness(1.5) contrast(1.12) saturate(1.15)!important}
