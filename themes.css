@@ -53,3 +53,17 @@ html[data-th] #msgList .aimsg{background-image:linear-gradient(135deg,var(--th-b
 html[data-th] #msgList .aihead,html[data-th] #msgList .aihead b,html[data-th] #msgList .aimsg b{color:var(--th-acc2)!important}
 html[data-th] #msgList .aiico{background:var(--th-acc)!important;color:var(--th-bg)!important;box-shadow:0 0 0 1px var(--th-acc2)!important}
 html[data-th] #msgList .aimsg .aiico svg{stroke:var(--th-bg)!important}
+/* profile / dm / badges purple sweep */
+html[data-th] .profcover{background-image:linear-gradient(160deg,var(--th-bub2),var(--th-bub))!important}
+html[data-th] .profbar{background:var(--th-line)!important}
+html[data-th] .profbar i{background:linear-gradient(90deg,var(--th-acc),var(--th-acc2))!important}
+html[data-th] .profrole,html[data-th] .profuser{color:var(--th-acc2)!important}
+html[data-th] .profname{color:var(--th-txt)!important}
+html[data-th] .galadd{border-color:var(--th-acc)!important;background:var(--th-bub)!important;color:var(--th-acc2)!important}
+html[data-th] .storyplus{background:var(--th-acc)!important;color:var(--th-bg)!important;border-color:var(--th-bar)!important}
+html[data-th] .aibadge{background:var(--th-acc)!important;color:var(--th-bg)!important}
+html[data-th] #authTabs .on,html[data-th] #profTabs .on,html[data-th] #stickerTabs .on,html[data-th] #friendTabs .on{background:var(--th-acc)!important;color:var(--th-bg)!important}
+html[data-th] .titlechip{background:var(--th-bub)!important;color:var(--th-acc2)!important;border:1px solid var(--th-acc)!important}
+html[data-th] .achchip{background:var(--th-bub)!important;color:var(--th-txt)!important;border:1px solid var(--th-line)!important}
+html[data-th] .dm-head{background:var(--th-bar)!important;color:var(--th-txt)!important}
+html[data-th] .replyref{background:var(--th-bub)!important;border-left:3px solid var(--th-acc)!important;color:var(--th-dim)!important}
