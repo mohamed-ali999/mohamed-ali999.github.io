@@ -1700,3 +1700,5 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 #shopBody .shoppv .avatar.fx-p2::after{width:6px!important;height:6px!important;box-shadow:0 0 12px 5px rgba(251,191,36,1)!important}
 #shopBody .shoppv .avatar.fx-p2::before{width:4px!important;height:4px!important;box-shadow:0 0 9px 3px rgba(251,146,60,1)!important}
 #shopBody .shoppv:has(.avatar.fx-ef149)::before,#shopBody .shoppv:has(.avatar.fx-ef152)::before,#shopBody .shoppv:has(.avatar.fx-eforig1)::before{filter:brightness(2.1) contrast(1.18) saturate(1.25)!important}
+/* صور المؤثرات الغامقة جدًا: تفتيح أقوى داخل الكارت */
+#shopBody .shoppv:has(.avatar.fx-ef149)::before,#shopBody .shoppv:has(.avatar.fx-ef152)::before,#shopBody .shoppv:has(.avatar.fx-eforig1)::before,#shopBody .shoppv:has(.avatar.fx-eforig2)::before{filter:brightness(3) contrast(1.25) saturate(1.3)!important}
