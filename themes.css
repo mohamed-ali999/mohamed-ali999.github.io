@@ -97,3 +97,9 @@ html[data-th] #progBody .pgach.got{background:var(--th-bub)!important;border-col
 html[data-th] #progBody .pgach .pgacht,html[data-th] #progBody .pgach .pgachd{color:var(--th-txt)!important}
 html[data-th] #progBody .pgach .pgachx,html[data-th] #progBody .pgach small{color:var(--th-dim)!important}
 html[data-th] #progBody .pgach.got .pgachx{color:var(--th-acc2)!important}
+html[data-th] #progBody .pgrow{background:var(--th-bub)!important;border:1px solid var(--th-line)!important;color:var(--th-txt)!important;opacity:1!important;filter:none!important}
+html[data-th] #progBody .pgrow.locked{background:var(--th-bub2)!important;border-color:var(--th-line)!important}
+html[data-th] #progBody .pgrow b,html[data-th] #progBody .pgrow strong,html[data-th] #progBody .pgrow .nm{color:var(--th-txt)!important}
+html[data-th] #progBody .pgrow small,html[data-th] #progBody .pgrow span,html[data-th] #progBody .pgrow .sub{color:var(--th-dim)!important}
+html[data-th] #progBody .pgrow.locked b,html[data-th] #progBody .pgrow.locked small,html[data-th] #progBody .pgrow.locked span{color:var(--th-dim)!important}
+html[data-th] #progBody .pgrow .pick,html[data-th] #progBody .pgrow .btn{background:var(--th-acc)!important;color:#fff!important;border:1px solid var(--th-acc)!important}
