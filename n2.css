@@ -1551,3 +1551,4 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 /* زر حذف شريط النظام: على شمال الشريط */
 .sys{position:relative}
 .sysdel{inset-inline-start:auto;inset-inline-end:-6px;top:-6px}
+.sys .sysdel{left:-6px!important;right:auto!important;inset-inline-start:auto!important;inset-inline-end:auto!important}
