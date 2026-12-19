@@ -80,3 +80,6 @@ html[data-th] .profcoverwrap button{background:rgba(0,0,0,.42)!important;color:v
 html[data-th] #msgList .aimsg{background-image:linear-gradient(135deg,var(--th-bub2),var(--th-bub))!important;border:1px solid var(--th-acc)!important}
 html[data-th] #msgList .aimsg .aiico{background:var(--th-acc)!important;color:var(--th-bg)!important}
 html[data-th="sky"] #msgList .bub{box-shadow:0 0 0 1px rgba(15,33,56,.16),0 6px 16px rgba(30,64,120,.10)!important}
+html[data-th] .profhero{background-image:none!important;background-color:transparent!important}
+html[data-th] .profhero::before,html[data-th] .profhero::after,html[data-th] .profcoverwrap::before,html[data-th] .profcoverwrap::after,html[data-th] .profcover::before,html[data-th] .profcover::after{background:none!important;background-image:none!important;opacity:0!important}
+html[data-th] .profcoverwrap.nophoto{background-color:var(--th-bub2)!important;background-image:radial-gradient(120% 100% at 15% 0%,var(--th-glow) 0%,transparent 60%),linear-gradient(160deg,var(--th-bar2),var(--th-bub2))!important}
