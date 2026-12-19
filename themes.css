@@ -161,3 +161,9 @@ html[data-th] .storyname{color:var(--th-txt)!important}
 html[data-th] .field,html[data-th] input.field,html[data-th] select.field,html[data-th] textarea.field{background:var(--th-bub)!important;color:var(--th-txt)!important;border:1px solid var(--th-line)!important}
 html[data-th] .alchslot{background:var(--th-bub2)!important;color:var(--th-txt)!important;border-color:var(--th-line)!important}
 html[data-th] #topicBox,html[data-th] #searchBar{background:var(--th-bar2)!important;color:var(--th-txt)!important;border-color:var(--th-line)!important}
+
+/* themed scrollbars so the chat column does not show a black bar in light theme */
+html[data-th] #msgList,html[data-th] #roomsList,html[data-th] #visitorsList{scrollbar-width:thin;scrollbar-color:var(--th-line) transparent}
+html[data-th] #msgList::-webkit-scrollbar,html[data-th] #roomsList::-webkit-scrollbar,html[data-th] #visitorsList::-webkit-scrollbar{width:6px;height:6px}
+html[data-th] #msgList::-webkit-scrollbar-thumb,html[data-th] #roomsList::-webkit-scrollbar-thumb,html[data-th] #visitorsList::-webkit-scrollbar-thumb{background:var(--th-line);border-radius:6px}
+html[data-th] #msgList::-webkit-scrollbar-track,html[data-th] #roomsList::-webkit-scrollbar-track,html[data-th] #visitorsList::-webkit-scrollbar-track{background:transparent}
