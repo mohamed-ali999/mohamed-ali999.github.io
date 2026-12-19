@@ -142,3 +142,15 @@ html[data-th] #sheetProfile #profTabs button{background:var(--th-bub2)!important
 html[data-th] #sheetProfile #profTabs button.on{background:var(--th-acc)!important;color:var(--th-bg)!important;border-color:var(--th-acc)!important}
 html[data-th] #sheetProfile #friendTabs button{background:var(--th-bub2)!important;color:var(--th-txt)!important;border:1px solid var(--th-line)!important}
 html[data-th] #sheetProfile #friendTabs button.on{background:var(--th-acc)!important;color:var(--th-bg)!important;border-color:var(--th-acc)!important}
+
+/* legacy violet surfaces (--bg2 preset) leaked into light theme: map to theme */
+html[data-th] #membersPane,html[data-th] .card,html[data-th] .topicBox,html[data-th] .searchBar,
+html[data-th] .peName,html[data-th] .peStatus,html[data-th] .peBio,html[data-th] .peAvatar,
+html[data-th] .peCountry,html[data-th] .peGender,html[data-th] .peBirth,html[data-th] .peLang,
+html[data-th] #profOldPass,html[data-th] #profNewPass,html[data-th] .rset-foot,
+html[data-th] .alchhead,html[data-th] .alchsearchwrap,html[data-th] .alchA,html[data-th] .alchB,html[data-th] .alchfoot,
+html[data-th] .snhead,html[data-th] #snM1,html[data-th] #snM2,html[data-th] #snNew{
+  background:var(--th-bar2)!important;color:var(--th-txt)!important;border-color:var(--th-line)!important}
+html[data-th] #membersPane input,html[data-th] #membersPane textarea,html[data-th] .alchsearchwrap input,
+html[data-th] .field input,html[data-th] .field textarea,html[data-th] #profOldPass,html[data-th] #profNewPass{
+  background:var(--th-bub)!important;color:var(--th-txt)!important;border-color:var(--th-line)!important}
