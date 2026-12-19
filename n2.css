@@ -1656,3 +1656,10 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 #shopBody .shoppv>span{display:none!important}
 #shopBody .shoppv{content-visibility:auto;contain-intrinsic-size:60px;background:linear-gradient(135deg,#f7f3ff,#efe7ff);border-radius:12px}
 #shopBody .shopcard{contain:layout style}
+
+/* ===== تصحيح كارت البروفايل: مفيش قص للمحتوى + خلفية داكنة تحت النصوص ===== */
+#sheetProfile .profcoverwrap{min-height:180px!important;overflow:visible!important;contain:none!important;aspect-ratio:auto!important;max-height:none!important}
+#sheetProfile .profhero{min-height:0!important;contain:none!important}
+#sheetProfile .adminsec{background-color:rgba(10,6,20,.66)!important;backdrop-filter:blur(3px);border-radius:14px}
+#sheetProfile .adminsec .kv span{color:#efeaff!important;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+#sheetProfile .adminsec .kv span:last-child{color:#fff!important}
