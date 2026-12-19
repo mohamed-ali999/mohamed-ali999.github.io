@@ -74,7 +74,7 @@ try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){if(e.
 <script>
 function __bootClean(){try{var o=document.getElementById("bootOffline");if(o&&o.parentNode)o.parentNode.removeChild(o)}catch(e){}}
 function __bootOk(){try{return !document.body.classList.contains("booting")}catch(e){return false}}
-function __bootKick(){try{if(window.firebase&&firebase.apps&&firebase.apps.length){try{firebase.database().goOnline()}catch(e){}}}catch(e){}}
+function __bootKick(){try{if(typeof dbRef==="function"){try{dbRef(".info/connected").once("value",function(){})}catch(e){}}if(window.firebase&&firebase.apps&&firebase.apps.length){try{firebase.database().goOnline()}catch(e){}}}catch(e){}}
 function __bootFail(){try{var s=document.getElementById("bootSplash");if(!s)return;if(__bootOk()){__bootClean();return}
 var box=document.getElementById("bootOffline");
 if(!box){box=document.createElement("div");box.id="bootOffline";
