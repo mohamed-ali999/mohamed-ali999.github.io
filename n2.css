@@ -1694,3 +1694,9 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 #shopBody .shoppv .avatar.fx-p2::after{width:5px!important;height:5px!important;box-shadow:0 0 10px 4px rgba(251,191,36,.95)!important}
 #shopBody .shoppv .avatar.fx-p1::after{filter:drop-shadow(0 0 6px rgba(167,139,250,1)) brightness(1.2)!important}
 #shopBody .shoppv:has(.avatar[class*="fx-ef"])::before{filter:brightness(1.5) contrast(1.12) saturate(1.15)!important}
+/* الزهور والشرات والصور الخفيفة: دفعة تقوية تانية */
+#shopBody .shoppv .avatar.fx-w6::after{font-size:20px!important;color:#fbcfe8!important;text-shadow:0 0 12px rgba(244,114,182,1),0 0 22px rgba(244,114,182,.7)}
+#shopBody .shoppv .avatar.fx-w6::before{content:"\273F";position:absolute;left:26%;top:26%;font-size:14px;color:#f9a8d4;text-shadow:0 0 10px rgba(244,114,182,.9);pointer-events:none}
+#shopBody .shoppv .avatar.fx-p2::after{width:6px!important;height:6px!important;box-shadow:0 0 12px 5px rgba(251,191,36,1)!important}
+#shopBody .shoppv .avatar.fx-p2::before{width:4px!important;height:4px!important;box-shadow:0 0 9px 3px rgba(251,146,60,1)!important}
+#shopBody .shoppv:has(.avatar.fx-ef149)::before,#shopBody .shoppv:has(.avatar.fx-ef152)::before,#shopBody .shoppv:has(.avatar.fx-eforig1)::before{filter:brightness(2.1) contrast(1.18) saturate(1.25)!important}
