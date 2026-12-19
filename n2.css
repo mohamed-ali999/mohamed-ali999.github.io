@@ -1581,3 +1581,13 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 .listitem .premname{background-size:200% 100%;animation:premShine 4s linear infinite}
 @keyframes premShine{0%{background-position:0 0}100%{background-position:200% 0}}
 @media (prefers-reduced-motion:reduce){.bub[class*="plate-pl"],.listitem .namebadgeico,.listitem .premname{animation:none}}
+
+/* ===== تصميمات الرسايل المميزة على الشاشات الضيقة (320-360) ===== */
+@media (max-width:360px){
+  .msgFeat.feat-art{width:min(296px,100%)!important;min-height:76px;padding:var(--art-top,18px) min(var(--art-r,12px),24%) 14px min(var(--art-l,14px),26%)!important;margin-block-start:28px!important}
+  .msgFeat.feat-art::before{background-size:100% 100%!important;opacity:.92!important}
+  .msgFeat.feat-art>.txt{background:rgba(9,3,20,.66)!important;border-radius:10px!important;padding:7px 9px!important;font-size:13.5px!important;line-height:1.55!important;text-shadow:0 1px 4px #000!important;box-shadow:0 2px 10px rgba(0,0,0,.38)!important;display:inline-block;align-self:flex-start;max-width:100%}
+  .msgFeat:not(.feat-art){padding:6px 9px!important;border-width:1.5px!important;box-shadow:0 0 0 1px rgba(246,196,83,.4),0 4px 14px rgba(246,196,83,.22)!important}
+  .msgFeat:not(.feat-art)>.txt{font-size:13.5px}
+  .msgFeat[class*="feat-"]:has(>.who){margin-block-start:40px!important}
+}
