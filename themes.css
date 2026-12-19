@@ -17,7 +17,8 @@ html[data-th] #msgList .m .bub{background:var(--th-bub)!important;border:1px sol
 html[data-th] #msgList .m.mine.mine .bub:not(.msgFeat){background:var(--th-bub2)!important;border-color:var(--th-acc)!important;color:var(--th-txt)!important}
 html[data-th] #msgList .m .who{color:var(--th-acc2)!important}
 html[data-th] #msgList .m .t,html[data-th] #msgList .m .acts button{color:var(--th-dim)!important}
-html[data-th] .sys{background:var(--th-bar2)!important;border:1px solid var(--th-line)!important;color:var(--th-dim)!important}
+html[data-th] #msgList .sys,html[data-th] #msgList .sys.join,html[data-th] #msgList .sys.bot{background:var(--th-bar2)!important;border:1px solid var(--th-line)!important;color:var(--th-dim)!important}
+html[data-th] #msgList .sys b,html[data-th] #msgList .sys .sysnm{color:var(--th-acc2)!important}
 html[data-th] .btn{background:var(--th-bar2)!important;border:1px solid var(--th-line)!important;color:var(--th-txt)!important}
 html[data-th] .acard,html[data-th] .listitem{background:var(--th-bar)!important;border-color:var(--th-line)!important;color:var(--th-txt)!important}
 
