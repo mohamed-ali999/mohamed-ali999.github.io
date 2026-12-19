@@ -1214,3 +1214,309 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.txt{}
 /* --- new designs 29-30: laurel & chain --- */
 .feat-art.feat-laurel{--art-frame:url("assets/featured/laurel.webp");--art-l:60px;--art-r:60px;--art-padx:60px;--art-slice:24% 20% 24% 20% fill;--art-bw:16px 62px 16px 62px;--art-ink:#fff;--art-top:14px;--art-padl:60px;--art-padr:60px;--art-tb:12px;--art-shadow:0 0 2px rgba(0,0,0,.97),0 0 5px rgba(0,0,0,.8),0 1px 2px rgba(0,0,0,.97),0 2px 10px rgba(0,0,0,.9)}
 .feat-art.feat-chain{--art-frame:url("assets/featured/chain.webp");--art-l:34px;--art-r:34px;--art-padx:34px;--art-slice:24% 10% 24% 10% fill;--art-bw:16px 34px 16px 34px;--art-ink:#fff;--art-top:14px;--art-padl:34px;--art-padr:34px;--art-tb:12px;--art-shadow:0 0 2px rgba(0,0,0,.97),0 0 5px rgba(0,0,0,.8),0 1px 2px rgba(0,0,0,.97),0 2px 10px rgba(0,0,0,.9)}
+.bub.feat-art.feat-velvet{--art-frame:url("assets/featured/velvet.webp");--art-l:40px;--art-r:40px;--art-padx:40px;--art-slice:30% 12% 30% 12% fill;--art-bw:20px 40px 20px 40px;--art-ink:#fff;--art-top:16px;--art-padl:40px;--art-padr:40px;--art-tb:14px;--art-shadow:0 0 2px rgba(0,0,0,.97),0 0 6px rgba(0,0,0,.85),0 1px 2px rgba(0,0,0,.97),0 2px 12px rgba(0,0,0,.9)}
+
+/* ===== profile-picture motion effects (avatar only) ===== */
+
+@keyframes pvSpin{to{transform:rotate(360deg)}}
+@keyframes pvSparks{0%{transform:translate(-50%,2px) scale(.4);opacity:0}18%{opacity:1}100%{transform:translate(-50%,-26px) scale(1);opacity:0}}
+@keyframes pvRing{0%{transform:scale(.92);opacity:.95}65%{opacity:.30}100%{transform:scale(1.60);opacity:0}}
+@keyframes pvTwinkle{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+
+.avatar.fx-p1::after{content:"";position:absolute;inset:-7px;border-radius:50%;pointer-events:none;
+ background-image:radial-gradient(circle at 50% 2px,#ede9fe 0 2.6px,transparent 3.2px),
+   radial-gradient(circle at calc(100% - 3px) 50%,#a78bfa 0 2.2px,transparent 2.9px),
+   radial-gradient(circle at 50% calc(100% - 2px),#ddd6fe 0 2.4px,transparent 3.1px),
+   radial-gradient(circle at 3px 50%,#c4b5fd 0 2.2px,transparent 2.9px);
+ filter:drop-shadow(0 0 3px rgba(167,139,250,.95));
+ animation:pvSpin 4.6s linear infinite}
+.avatar.fx-p1::before{content:"";position:absolute;inset:-7px;border-radius:50%;pointer-events:none;
+ box-shadow:0 0 0 1px rgba(167,139,250,.30) inset;animation:pvTwinkle 3.2s ease-in-out infinite}
+.avatar.fx-p2::after{content:"";position:absolute;left:50%;bottom:1px;width:3px;height:3px;border-radius:50%;
+ background:#fde68a;box-shadow:0 0 6px 2px rgba(251,191,36,.95),-8px 2px 0 -0.5px #f59e0b,7px 3px 0 -0.5px #fbbf24,0 0 10px 3px rgba(245,158,11,.35);
+ pointer-events:none;animation:pvSparks 1.5s ease-out infinite}
+.avatar.fx-p2::before{content:"";position:absolute;left:38%;bottom:2px;width:2px;height:2px;border-radius:50%;
+ background:#fff7ed;box-shadow:0 0 5px 1.5px rgba(251,146,60,.9);pointer-events:none;
+ animation:pvSparks 1.5s ease-out infinite;animation-delay:.75s}
+.avatar.fx-p3::before,.avatar.fx-p3::after{content:"";position:absolute;inset:-2px;border-radius:50%;
+ border:1.5px solid rgba(34,211,238,.95);box-shadow:0 0 6px rgba(34,211,238,.55);pointer-events:none;
+ animation:pvRing 2.4s ease-out infinite}
+.avatar.fx-p3::after{animation-delay:1.2s}
+.avatar.fx-p4::after{content:"";position:absolute;inset:-2px;border-radius:50%;pointer-events:none;
+ background:conic-gradient(from 0deg,transparent 0 66%,rgba(255,255,255,.18) 73%,rgba(255,255,255,.98) 82%,rgba(255,255,255,.18) 91%,transparent 97% 100%);
+ -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));
+ mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));
+ animation:pvSpin 3.2s linear infinite}
+.avatar.fx-p5::after{content:"";position:absolute;inset:-3px;border-radius:50%;pointer-events:none;
+ background:conic-gradient(from 0deg,#22d3ee,#a855f7,#f43f5e,#facc15,#22d3ee);
+ -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));
+ mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));
+ animation:pvSpin 4.2s linear infinite;filter:drop-shadow(0 0 3px rgba(168,85,247,.8))}
+
+/* ===== shop: featured-message category with live preview ===== */
+#shopTabs{gap:6px}
+#shopTabs button{font-size:12px;padding:7px 11px}
+.sprev{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:104px;overflow:hidden;padding:0}
+.sprev .bub.msgFeat.feat-art{position:relative;display:flex;flex-direction:column;justify-content:center;width:100%;height:78px;min-height:0;margin:0;border:0;background:transparent;box-shadow:none;overflow:hidden}
+.sprev .bub.msgFeat.feat-art::before{content:"";position:absolute;inset:0;background:var(--art-frame) center/100% 100% no-repeat;pointer-events:none;z-index:0}
+.sprev .bub.msgFeat.feat-art>.who{display:none!important}
+.sprev .bub.msgFeat.feat-art>.txt{position:relative;z-index:2;padding:12px 20px 20px 20px!important;font-size:10px!important;line-height:1.35!important;color:var(--art-ink,#fff)!important;text-shadow:var(--art-shadow,0 1px 2px rgba(0,0,0,.9))!important;text-align:center}
+.sprev .bub.msgFeat.feat-art>.meta{position:absolute!important;left:20px!important;bottom:5px!important;font-size:8.5px!important;color:var(--art-ink,#fff)!important;opacity:.9}
+.shopcard.featcard{padding:6px 6px 8px;gap:4px}
+.shopcard.featcard b{font-size:11.5px;line-height:1.25;margin:2px 0 4px}
+.shopcard.featcard .btn{min-height:32px;font-size:11.5px;padding:7px 8px}
+
+/* ===== text-fit fixes after 390px visual pass (each design measured on real render) ===== */
+.bub.msgFeat.feat-art.feat-chain{--art-top:30px;--art-padl:48px;--art-padr:48px;--art-tb:22px}
+.bub.msgFeat.feat-art.feat-chain>.txt{padding-bottom:44px!important}
+.bub.msgFeat.feat-art.feat-laurel{--art-top:24px;--art-padl:62px;--art-padr:62px;--art-tb:20px}
+.bub.msgFeat.feat-art.feat-laurel>.txt{padding-bottom:40px!important}
+.bub.msgFeat.feat-art.feat-cybercrown{--art-top:26px;--art-padl:92px;--art-padr:36px;--art-tb:24px}
+.bub.msgFeat.feat-art.feat-cybercrown>.txt{padding-bottom:46px!important}
+.bub.msgFeat.feat-art.feat-bloodmoon{--art-top:24px;--art-padl:56px;--art-padr:48px;--art-tb:22px}
+.bub.msgFeat.feat-art.feat-bloodmoon>.txt{padding-bottom:44px!important}
+
+/* ===== second visual-pass fixes (390px) ===== */
+.bub.msgFeat.feat-art.feat-bloodmoon{--art-top:26px;--art-padl:76px;--art-padr:56px;--art-tb:26px}
+.bub.msgFeat.feat-art.feat-bloodmoon>.txt{padding-bottom:48px!important}
+.bub.msgFeat.feat-art.feat-quill{--art-top:20px;--art-padl:46px;--art-padr:72px;--art-tb:18px}
+.bub.msgFeat.feat-art.feat-quill>.txt{padding-bottom:40px!important}
+.bub.msgFeat.feat-art.feat-waterheart{--art-top:22px;--art-padl:62px;--art-padr:66px;--art-tb:20px}
+.bub.msgFeat.feat-art.feat-waterheart>.txt{padding-bottom:42px!important}
+.bub.msgFeat.feat-art.feat-neonstar{--art-top:22px;--art-padl:86px;--art-padr:38px;--art-tb:20px}
+.bub.msgFeat.feat-art.feat-neonstar>.txt{padding-bottom:42px!important}
+.bub.msgFeat.feat-art.feat-goldarmor{--art-top:22px;--art-padl:38px;--art-padr:76px;--art-tb:20px}
+.bub.msgFeat.feat-art.feat-goldarmor>.txt{padding-bottom:42px!important}
+
+/* ===== interior-fit: text box = the 9-slice interior of each frame ===== */
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-arcade>.txt{padding:20px 22px 34px 80px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-arcade .meta{bottom:20px!important;left:82px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-arcade .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-bloodmoon>.txt{padding:20px 22px 34px 76px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-bloodmoon .meta{bottom:20px!important;left:78px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-bloodmoon .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-bluegaming>.txt{padding:20px 25px 34px 70px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-bluegaming .meta{bottom:20px!important;left:72px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-bluegaming .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-cloudmoon>.txt{padding:20px 22px 34px 76px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-cloudmoon .meta{bottom:20px!important;left:78px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-cloudmoon .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-coffeegold>.txt{padding:20px 22px 34px 80px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-coffeegold .meta{bottom:20px!important;left:82px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-coffeegold .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-crescent>.txt{padding:20px 22px 34px 56px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-crescent .meta{bottom:20px!important;left:58px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-crescent .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-crowngarland>.txt{padding:20px 22px 34px 80px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-crowngarland .meta{bottom:20px!important;left:82px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-crowngarland .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-cybercrown>.txt{padding:20px 24px 34px 73px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-cybercrown .meta{bottom:20px!important;left:75px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-cybercrown .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-embercrown>.txt{padding:20px 45px 34px 56px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-embercrown .meta{bottom:20px!important;left:58px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-embercrown .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-goldarmor>.txt{padding:20px 26px 34px 26px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-goldarmor .meta{bottom:20px!important;left:28px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-goldarmor .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-goldstar>.txt{padding:20px 40px 34px 26px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-goldstar .meta{bottom:20px!important;left:28px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-goldstar .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-icecrystal>.txt{padding:20px 22px 34px 79px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-icecrystal .meta{bottom:20px!important;left:81px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-icecrystal .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-kittencream>.txt{padding:20px 22px 34px 26px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-kittencream .meta{bottom:20px!important;left:28px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-kittencream .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-kittenpink>.txt{padding:20px 22px 34px 70px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-kittenpink .meta{bottom:20px!important;left:72px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-kittenpink .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-neonstar>.txt{padding:20px 22px 34px 74px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-neonstar .meta{bottom:20px!important;left:76px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-neonstar .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-neonwave>.txt{padding:20px 22px 34px 80px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-neonwave .meta{bottom:20px!important;left:82px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-neonwave .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-orchids>.txt{padding:20px 22px 34px 80px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-orchids .meta{bottom:20px!important;left:82px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-orchids .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-palestinedove>.txt{padding:20px 23px 34px 54px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-palestinedove .meta{bottom:20px!important;left:56px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-palestinedove .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-palestinegold>.txt{padding:20px 76px 34px 63px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-palestinegold .meta{bottom:20px!important;left:65px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-palestinegold .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-purplecode>.txt{padding:20px 22px 34px 76px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-purplecode .meta{bottom:20px!important;left:78px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-purplecode .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-quill>.txt{padding:20px 26px 34px 26px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-quill .meta{bottom:20px!important;left:28px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-quill .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat>.txt{padding:20px 54px 34px 54px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat .meta{bottom:20px!important;left:56px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-silverrose>.txt{padding:20px 22px 34px 80px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-silverrose .meta{bottom:20px!important;left:82px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-silverrose .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-vinylwave>.txt{padding:20px 57px 34px 68px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-vinylwave .meta{bottom:20px!important;left:70px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-vinylwave .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-violetking>.txt{padding:20px 22px 34px 26px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-violetking .meta{bottom:20px!important;left:28px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-violetking .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-vipcrown>.txt{padding:20px 22px 34px 80px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-vipcrown .meta{bottom:20px!important;left:82px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-vipcrown .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-waterheart>.txt{padding:20px 24px 34px 59px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-waterheart .meta{bottom:20px!important;left:61px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-waterheart .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-waxscroll>.txt{padding:20px 33px 34px 36px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-waxscroll .meta{bottom:20px!important;left:38px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-waxscroll .t{position:static!important;bottom:auto!important;left:auto!important}
+
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-laurel>.txt{padding:18px 62px 32px 62px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-laurel .meta{bottom:18px!important;left:64px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-laurel .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-chain>.txt{padding:18px 34px 32px 34px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-chain .meta{bottom:18px!important;left:36px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-chain .t{position:static!important;bottom:auto!important;left:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-velvet>.txt{padding:22px 40px 36px 40px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-velvet .meta{bottom:22px!important;left:42px!important;right:auto!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-velvet .t{position:static!important;bottom:auto!important;left:auto!important}
+
+/* third pass: keep text clear of decoration that spills past the slice */
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-cybercrown>.txt{padding:20px 58px 34px 75px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-cybercrown .meta{bottom:20px!important;left:77px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-neonstar>.txt{padding:20px 24px 34px 92px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-neonstar .meta{bottom:20px!important;left:94px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-goldarmor>.txt{padding:20px 66px 34px 28px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-goldarmor .meta{bottom:20px!important;left:30px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-palestinedove>.txt{padding:20px 43px 34px 62px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-palestinedove .meta{bottom:20px!important;left:64px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-cloudmoon>.txt{padding:20px 24px 42px 88px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-cloudmoon .meta{bottom:20px!important;left:90px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-bloodmoon>.txt{padding:26px 24px 34px 78px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-bloodmoon .meta{bottom:20px!important;left:80px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-chain>.txt{padding:18px 36px 32px 36px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-chain .meta{bottom:18px!important;left:38px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-laurel>.txt{padding:18px 64px 32px 64px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-laurel .meta{bottom:18px!important;left:66px!important}
+
+/* fourth pass */
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-goldarmor>.txt{padding:20px 92px 34px 28px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-goldarmor .meta{bottom:20px!important;left:30px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-palestinedove>.txt{padding:20px 59px 34px 74px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-palestinedove .meta{bottom:20px!important;left:76px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-cloudmoon>.txt{padding:20px 24px 52px 88px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-cloudmoon .meta{bottom:20px!important;left:90px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-neonstar>.txt{padding:20px 24px 34px 100px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-neonstar .meta{bottom:20px!important;left:102px!important}
+/* fifth pass: Mohamed's call — narrower and guaranteed inside */
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-cybercrown>.txt{padding:20px 90px 34px 75px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-cybercrown .meta{bottom:20px!important;left:77px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-goldarmor>.txt{padding:20px 112px 34px 30px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-goldarmor .meta{bottom:20px!important;left:32px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-palestinedove>.txt{padding:20px 96px 34px 74px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-palestinedove .meta{bottom:20px!important;left:76px!important}
+/* sixth pass: designs 18-31 from the 390px pass */
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-violetking>.txt{padding:32px 77px 34px 28px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-violetking .meta{bottom:20px!important;left:30px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-embercrown>.txt{padding:20px 63px 34px 58px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-embercrown .meta{bottom:20px!important;left:60px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat>.txt{padding:34px 110px 34px 56px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat .meta{bottom:20px!important;left:58px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-palestinegold>.txt{padding:20px 110px 34px 65px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-palestinegold .meta{bottom:20px!important;left:67px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-kittencream>.txt{padding:60px 24px 34px 28px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-kittencream .meta{bottom:20px!important;left:30px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-crowngarland>.txt{padding:26px 24px 34px 102px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-crowngarland .meta{bottom:20px!important;left:104px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-goldstar>.txt{padding:20px 54px 34px 28px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-goldstar .meta{bottom:20px!important;left:30px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-vinylwave>.txt{padding:20px 59px 34px 78px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-vinylwave .meta{bottom:20px!important;left:80px!important}
+/* seventh pass: royalcat + palestinegold — decoration reaches deep into the interior */
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat>.txt{padding:40px 146px 34px 58px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat .meta{bottom:20px!important;left:60px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-palestinegold>.txt{padding:22px 138px 34px 66px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-palestinegold .meta{bottom:20px!important;left:68px!important}
+/* eighth pass: bloodmoon rock, royalcat cat sits above the text */
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-bloodmoon>.txt{padding:28px 24px 34px 104px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-bloodmoon .meta{bottom:20px!important;left:106px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat>.txt{padding:74px 46px 34px 58px!important}
+/* ninth pass: royalcat — cat reaches lower, text starts under it */
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat>.txt{padding:100px 46px 34px 58px!important}
+/* tenth pass: royalcat — cat cut out of the art and pinned to the corner at a fixed size */
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat{
+  --art-frame:url("assets/featured/royalcat-panel.webp")!important;
+  margin-block-start:58px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat>.txt{padding:22px 58px 34px 58px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat .meta{bottom:20px!important;left:60px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat>.who{inset-block-end:calc(100% + 38px)!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat::after{
+  content:""!important;display:block!important;position:absolute!important;
+  top:-34px!important;right:34px!important;width:126px!important;height:55px!important;
+  background:url("assets/featured/royalcat-cat.webp") center/contain no-repeat!important;
+  border:0!important;filter:none!important;opacity:1!important;pointer-events:none!important;z-index:3!important}
+/* eleventh pass: soft dark glow behind the text where the art has bars in the middle */
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-neonwave>.txt,
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-vinylwave>.txt{
+  background:radial-gradient(ellipse 80% 88% at 50% 46%,rgba(6,2,14,.66) 0%,rgba(6,2,14,.44) 50%,rgba(6,2,14,0) 82%)!important;
+  border-radius:14px!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.98),0 2px 8px rgba(0,0,0,.95)!important}
+/* tenth pass b: royalcat cat is now a transparent cutout resting on the frame edge */
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat>.txt{padding:32px 58px 34px 58px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat::after{
+  top:-30px!important;right:30px!important;width:128px!important;height:50px!important}
+/* tenth pass c: royalcat cat matte tuned (transparent, paws fade onto the frame edge) */
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat::after{
+  top:-29px!important;right:30px!important;width:130px!important;height:53px!important}
+/* tenth pass d: cache-bust the royalcat images */
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat{
+  --art-frame:url("assets/featured/royalcat-panel.webp?v=3")!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat::after{
+  background:url("assets/featured/royalcat-cat.webp?v=3") center/contain no-repeat!important}
+/* tenth pass e: royalcat image revision */
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat::after{
+  background:url("assets/featured/royalcat-cat.webp?v=4") center/contain no-repeat!important}
+/* tenth pass f: royalcat — clear the dark margin the frame image carries above the light panel */
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat>.txt{padding:56px 58px 34px 58px!important}
+/* tenth pass g: royalcat — clear the scaled dark margin */
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat>.txt{padding:80px 58px 34px 58px!important}
+/* eleventh pass: royalcat rebuilt — panel band only, crown and cat as fixed corner overlays */
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat{
+  --art-frame:url("assets/featured/royalcat-panel2.webp?v=1")!important;
+  --art-slice:18% 28.6% 18% 28.6% fill!important;
+  --art-bw:18px 54px 18px 54px!important;
+  margin-block-start:56px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat>.txt{padding:24px 58px 30px 58px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat .meta{bottom:16px!important;left:58px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat>.who{inset-block-end:calc(100% + 40px)!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat::before{
+  content:""!important;display:block!important;position:absolute!important;
+  top:-26px!important;left:26px!important;width:66px!important;height:27px!important;
+  background:url("assets/featured/royalcat-crown.webp?v=1") center/contain no-repeat!important;
+  border:0!important;filter:none!important;opacity:1!important;pointer-events:none!important;z-index:3!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat::after{
+  top:-31px!important;right:30px!important;width:130px!important;height:53px!important;
+  background:url("assets/featured/royalcat-cat.webp?v=4") center/contain no-repeat!important}
+/* eleventh pass b: royalcat — corner proportions + crown cache-bust */
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat{
+  --art-slice:39.5% 16.5% 39.5% 16.5% fill!important;
+  --art-bw:18px 45px 18px 45px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat::before{
+  background:url("assets/featured/royalcat-crown.webp?v=2") center/contain no-repeat!important}
+/* twelfth pass: real chat puts the time in .t as a direct child of .bub */
+html[data-theme] #msgList .m .bub.msgFeat.feat-art>.t{
+  position:absolute!important;left:var(--art-tl,34px)!important;right:auto!important;
+  bottom:20px!important;top:auto!important;font-size:11px!important;line-height:1!important;
+  opacity:.92!important;margin:0!important;padding:0!important;display:block!important;z-index:2!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-royalcat{--art-tl:58px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-neonwave{--art-tl:80px!important}
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-vinylwave{--art-tl:68px!important}
+/* thirteenth pass: real-chat .t must beat the per-design static rules */
+html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
+  position:absolute!important;left:var(--art-tl,34px)!important;right:auto!important;
+  bottom:19px!important;top:auto!important;font-size:11px!important;line-height:1!important;
+  opacity:.92!important;margin:0!important;padding:0!important;display:block!important;z-index:2!important;
+  text-align:start!important;white-space:nowrap!important}
