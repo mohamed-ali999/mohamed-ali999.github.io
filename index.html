@@ -72,14 +72,30 @@ try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){if(e.
 <body class="pre booting">
 <div id="bootSplash" aria-hidden="true"><img class="bs-logo-img" src="icon-192.png" alt=""><div class="bs-name">شات قروب العواطلية</div><div class="bs-spin"></div></div>
 <script>
-function __bootFail(){try{var s=document.getElementById("bootSplash");if(!s)return;if(document.getElementById("bootOffline"))return;
-var box=document.createElement("div");box.id="bootOffline";
+function __bootClean(){try{var o=document.getElementById("bootOffline");if(o&&o.parentNode)o.parentNode.removeChild(o)}catch(e){}}
+function __bootOk(){try{return !document.body.classList.contains("booting")}catch(e){return false}}
+function __bootKick(){try{if(window.firebase&&firebase.apps&&firebase.apps.length){try{firebase.database().goOnline()}catch(e){}}}catch(e){}}
+function __bootFail(){try{var s=document.getElementById("bootSplash");if(!s)return;if(__bootOk()){__bootClean();return}
+var box=document.getElementById("bootOffline");
+if(!box){box=document.createElement("div");box.id="bootOffline";
 box.style.cssText="margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:10px;font-family:inherit;text-align:center;padding:0 24px";
-var msg=document.createElement("div");msg.textContent="مفيش اتصال — جرّب تاني";msg.style.cssText="font-size:13.5px;font-weight:700;opacity:.9";
-var b=document.createElement("button");b.type="button";b.textContent="إعادة المحاولة";
-b.style.cssText="padding:9px 22px;border-radius:12px;border:0;background:#8b5cf6;color:#fff;font:inherit;font-weight:800;font-size:13px;cursor:pointer";
+var msg=document.createElement("div");msg.id="bootMsg";msg.textContent="بنجرّب تاني…";msg.style.cssText="font-size:13.5px;font-weight:700;opacity:.9";
+var b=document.createElement("button");b.type="button";b.id="bootRetry";b.textContent="إعادة المحاولة";
+b.style.cssText="padding:9px 22px;border-radius:12px;border:0;background:#8b5cf6;color:#fff;font:inherit;font-weight:800;font-size:13px;cursor:pointer;display:none";
 b.onclick=function(){try{location.reload()}catch(e){}};
-box.appendChild(msg);box.appendChild(b);s.appendChild(box)}catch(e){}}
+box.appendChild(msg);box.appendChild(b);s.appendChild(box)}
+__bootRetryStart()}catch(e){}}
+function __bootRetryStart(){try{
+var tries=[1800,3500,7000,11000],i=0;
+var msg=document.getElementById("bootMsg"),btn=document.getElementById("bootRetry");
+function step(){ if(__bootOk()){__bootClean();return}
+__bootKick();
+if(i>=tries.length){if(msg)msg.textContent="مفيش اتصال — جرّب تاني";if(btn)btn.style.display="";return}
+if(msg)msg.textContent="بنجرّب تاني… ("+(i+1)+"/"+tries.length+")";
+var d=tries[i++];setTimeout(step,d)}
+setTimeout(step,300);
+var w=setInterval(function(){if(__bootOk()){__bootClean();clearInterval(w)}},600);
+setTimeout(function(){clearInterval(w)},60000)}catch(e){}}
 setTimeout(function(){try{if(document.body.classList.contains("booting"))__bootFail()}catch(e){}},9000);
 </script>
 <script>
