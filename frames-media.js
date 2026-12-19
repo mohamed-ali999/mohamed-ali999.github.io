@@ -36,6 +36,15 @@
     {id:"eforig2",n:"مطر النجوم",c:20,cur:"gold",v:"eforig-2"},
     {id:"eforig3",n:"إطار النور",c:12,cur:"gold",v:"eforig-3"}
   ];
+  var P=[
+    {id:"pl1",n:"نيم بليت بنفسجي",c:10,col:"#a78bfa",art:"frame-01"},
+    {id:"pl2",n:"نيم بليت فوشيا",c:14,col:"#ec4899",art:"frame-09"},
+    {id:"pl3",n:"نيم بليت سماوي",c:14,col:"#22d3ee",art:"frame-12"},
+    {id:"pl4",n:"نيم بليت ذهبي",c:24,col:"#f6c453",art:"frame-05"},
+    {id:"pl5",n:"نيم بليت قرمزي",c:30,col:"#ef4444",art:"frame-04"},
+    {id:"pl6",n:"نيم بليت ملكي",c:60,col:"#fde68a",art:"frame-15"}
+  ];
+  window.STORE_PLATES=P.map(function(o){return {id:o.id,name:o.n,cost:o.c,cur:"gold",col:o.col,art:o.art}});
   window.STORE_FRAMES=F.map(function(o){return {id:o.id,name:o.n,cost:o.c,cur:o.cur,anim:1}});
   window.STORE_FX=X.map(function(o){return {id:o.id,name:o.n,cost:o.c,cur:o.cur,anim:1}});
   var css="";
@@ -45,7 +54,13 @@
   css+="#shopBody .shoppv{position:relative}";
   css+="#shopBody .shoppv::before{content:'';position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;pointer-events:none;z-index:4;opacity:.78;border-radius:14px}";
   X.forEach(function(o){css+="#shopBody .shoppv:has(.avatar.fx-"+o.id+")::before{background-image:url('assets/fx/"+(o.pv||("prev-"+o.v.replace('effect-','')))+".webp')}"});
-  css+="#shopBody .shoppv .avatar{width:64px!important;height:64px!important}";
+    P.forEach(function(o){
+    css+=".bub.plate-"+o.id+"{border-color:"+o.col+"!important;box-shadow:0 0 0 1px "+o.col+"55,0 4px 18px "+o.col+"33}";
+    css+=".bub.plate-"+o.id+" .who{color:"+o.col+"!important}";
+    css+=".bub.plate-"+o.id+"::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;border:1px solid "+o.col+"66}";
+    css+="#shopBody .platepv.plate-"+o.id+"{border-color:"+o.col+"!important;box-shadow:0 0 0 1px "+o.col+"55}";
+  });
+css+="#shopBody .shoppv .avatar{width:64px!important;height:64px!important}";
   css+="#shopBody .shoppv{background:linear-gradient(135deg,#f2edff,#e4d9ff)!important;border-radius:14px}";
   css+="#shopBody .shoppv{overflow:hidden!important}";
   css+="#shopBody .shoppv span{position:relative!important;z-index:9!important;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.9)}";
