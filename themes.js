@@ -94,7 +94,7 @@
     for(var i=0;i<btns.length;i++){
       var b=btns[i], t=(b.textContent||'').trim();
       if(t==='الهدايا'&&b.offsetParent!==null&&b.parentNode&&b.parentNode.children.length>3){
-        var n=document.createElement('button'); n.id='thTabBtn'; n.type='button'; n.textContent='ثيمات'; n.className=b.className;
+        var n=document.createElement('button'); n.id='thTabBtn'; n.type='button'; n.textContent='ثيمات'; n.className=(b.className||'').replace(/(^|\s)on(\s|$)/g,' ').trim();
         n.onclick=function(ev){ ev.preventDefault(); ev.stopPropagation(); sheet(); };
         b.parentNode.insertBefore(n,b.nextSibling); return;
       }
