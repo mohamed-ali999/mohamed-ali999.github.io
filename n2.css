@@ -1669,3 +1669,7 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 #sheetProfile .kv span{color:#efeaff!important;text-shadow:0 1px 3px rgba(0,0,0,.85)}
 #sheetProfile input,#sheetProfile .field{background:rgba(255,255,255,.94)!important;color:#1b1230!important;border-color:rgba(255,255,255,.7)!important}
 #sheetProfile input::placeholder{color:#6b6478!important}
+
+/* صفوف السيستم: هامش يسار يخلي زر الحذف بره الشريط */
+#msgList .sys{margin-left:26px!important}
+#msgList .sys .sysdel{left:-24px!important}
