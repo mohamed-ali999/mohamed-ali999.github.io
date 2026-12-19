@@ -1621,3 +1621,7 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
   animation:crownFloat 3s ease-in-out infinite}
 @keyframes crownFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-2px) rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){.who.crownmark::after,.listitem b.crownmark::after{animation:none}}
+/* معاينة النيم بليت: مساحة تنفّس للاسم فوق الفقاعة */
+.shoppv .bub.platepv{padding:20px 8px 10px!important;min-height:72px;justify-content:flex-start}
+.shoppv .bub.platepv .who{font-size:10px!important;line-height:1.35!important;margin:0 0 6px!important;white-space:nowrap;overflow:visible}
+.shoppv .bub.platepv .txt{margin-top:2px}
