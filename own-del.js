@@ -2,7 +2,7 @@
   function myUid(){ try{ if(window.S&&S.uid) return S.uid; var a=firebase.auth().currentUser; return a?a.uid:null; }catch(e){ return null; } }
   function add(row){
     if(row.querySelector('.owndel')) return;
-    var key=row.getAttribute('data-key'); if(!key) return;
+    var key=row.getAttribute('data-key')||(row.id&&row.id.indexOf('m-')===0?row.id.slice(2):''); if(!key) return;
     var m=(window.S&&S.msgs&&S.msgs[key])||null; if(!m||!m.uid) return;
     var u=myUid(); if(!u||m.uid!==u) return;
     if(m.type==='sys') return;
@@ -25,7 +25,7 @@
     });
     row.appendChild(b);
   }
-  function scan(){ var box=document.getElementById('msgList'); if(!box) return; box.querySelectorAll('.m[data-key]').forEach(add); }
+  function scan(){ var box=document.getElementById('msgList'); if(!box) return; box.querySelectorAll('.m').forEach(add); }
   var mo=new MutationObserver(function(){ scan(); });
   function start(){
     var box=document.getElementById('msgList');
