@@ -121,3 +121,10 @@ html[data-th] #sheetStickers .tabbar{background:var(--th-bar2)!important;border-
   #sheetMemberCard .row{flex-wrap:wrap!important;gap:8px!important}
   #sheetMemberCard .row>*{flex:1 1 auto!important;min-width:0!important}
 }
+
+/* phone-width pass 2: bot name follows theme, no rtl scrollbar sliver on phone */
+html[data-th] .sysnm,html[data-th] .sys .sysnm,html[data-th] .bot .sysnm,html[data-th] .aibadge,html[data-th] .aihead{color:var(--th-acc)!important}
+@media (max-width:480px){
+  #msgList{scrollbar-width:none!important;-ms-overflow-style:none!important}
+  #msgList::-webkit-scrollbar{width:0!important;height:0!important}
+}
