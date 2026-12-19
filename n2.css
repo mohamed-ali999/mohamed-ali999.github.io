@@ -1679,3 +1679,8 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 #shopBody .shoppv:has(.avatar){background:radial-gradient(circle at 50% 40%,#3a2160 0%,#1d1132 70%)!important;border:1px solid rgba(167,139,250,.35)!important;border-radius:12px}
 #shopBody .shoppv:has(.avatar) .avatar{background-color:rgba(255,255,255,.09)!important;color:transparent!important;font-size:0!important}
 #shopBody .shoppv:has(.avatar.md:not([class*="fx-"]))::after{content:"";position:absolute;left:50%;top:50%;width:42%;height:42%;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed rgba(255,255,255,.28);pointer-events:none}
+/* المؤثرات اللي بتتشاف من ظل/حدود/تدرّج: نرفع أولويتها جوه الكارت */
+#shopBody .shoppv .avatar{background-color:rgba(255,255,255,.07)!important}
+#shopBody .shoppv .avatar.fx-x1{box-shadow:0 0 18px 3px rgba(139,92,246,.9)!important}
+#shopBody .shoppv .avatar.fx-x2{border:1px solid rgba(34,211,238,.95)!important;box-shadow:0 0 16px 3px rgba(34,211,238,.65)!important}
+#shopBody .shoppv .avatar.fx-x3{background-image:linear-gradient(120deg,rgba(255,255,255,.6),transparent 40%,rgba(255,255,255,.5))!important}
