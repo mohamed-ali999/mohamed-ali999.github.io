@@ -1663,3 +1663,9 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 #sheetProfile .adminsec{background-color:rgba(10,6,20,.66)!important;backdrop-filter:blur(3px);border-radius:14px}
 #sheetProfile .adminsec .kv span{color:#efeaff!important;text-shadow:0 1px 3px rgba(0,0,0,.85)}
 #sheetProfile .adminsec .kv span:last-child{color:#fff!important}
+
+/* ===== بروفايل: النصوص فوق الأرت بتبان — سكام تحت كل صف ===== */
+#sheetProfile .kv{background:rgba(9,5,18,.62)!important;border-radius:10px;padding:2px 8px}
+#sheetProfile .kv span{color:#efeaff!important;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+#sheetProfile input,#sheetProfile .field{background:rgba(255,255,255,.94)!important;color:#1b1230!important;border-color:rgba(255,255,255,.7)!important}
+#sheetProfile input::placeholder{color:#6b6478!important}
