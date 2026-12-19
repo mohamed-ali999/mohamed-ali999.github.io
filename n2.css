@@ -1535,3 +1535,7 @@ html[data-theme] #msgList .m .bub.msgFeat.feat-art.feat-art>.t{
 #sheetProfile #picBtn{display:none!important}
 #sheetProfile #profAvatar{border-radius:50%!important;overflow:visible!important}
 #sheetProfile #profXpLabel{display:none!important}
+
+/* رسايل الغرفة: النص يبدأ من اليمين */
+.bub>.txt{direction:rtl;text-align:right}
+.bub .replyref{direction:rtl;text-align:right}
