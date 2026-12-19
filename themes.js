@@ -56,7 +56,7 @@
     var w=document.createElement('div'); w.id='thSheet';
     w.style.cssText='position:fixed;inset:0;z-index:9997;background:rgba(4,3,6,.7);display:flex;align-items:flex-end;justify-content:center';
     var p=document.createElement('div');
-    p.style.cssText='width:100%;max-width:520px;max-height:84vh;overflow:auto;background:#12101a;border:1px solid #33294a;border-radius:18px 18px 0 0;padding:14px 14px 24px;color:#f4f0ff';
+    p.style.cssText='width:100%;max-width:520px;max-height:84vh;overflow:auto;background:var(--th-bar,#12101a);border:1px solid var(--th-line,#33294a);border-radius:18px 18px 0 0;padding:14px 14px 24px;color:var(--th-txt,#f4f0ff)';
     var head=document.createElement('div');
     head.style.cssText='display:flex;align-items:center;justify-content:space-between;margin-bottom:12px';
     var t=document.createElement('b'); t.textContent='الثيمات'; t.style.fontSize='15px';
@@ -69,18 +69,19 @@
     TH.forEach(function(th){
       var c=document.createElement('button'); c.type='button';
       var on=H.getAttribute('data-th')===th.id;
-      c.style.cssText='position:relative;height:118px;padding:0;border-radius:14px;overflow:hidden;border:2px solid '+(on?'#d4af37':'#2b2340')+';background:#0b0910;cursor:pointer';
+      c.style.cssText='position:relative;height:118px;padding:0;border-radius:14px;overflow:hidden;border:2px solid '+(on?'var(--th-acc,#d4af37)':'var(--th-line,#2b2340)')+';background:var(--th-bg,#0b0910);cursor:pointer';
+      if(th.id==='redgold'){ var im=document.createElement('img'); im.src='assets/themes/redgold.webp'; im.alt=''; im.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9'; c.appendChild(im); }
       c.appendChild(previewStyle(th.id));
       var lb=document.createElement('span');
       lb.textContent=th.name;
-      lb.style.cssText='position:absolute;left:0;right:0;bottom:0;padding:6px 8px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:12.5px;font-weight:800;text-align:right;z-index:3';
+      lb.style.cssText='position:absolute;left:0;right:0;bottom:0;padding:6px 8px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;font-size:12.5px;font-weight:800;text-align:right;z-index:3';
       c.appendChild(lb);
       c.onclick=function(){ apply(th.id); w.remove(); };
       grid.appendChild(c);
     });
     p.appendChild(grid);
     var off=document.createElement('button'); off.type='button'; off.textContent='رجوع للثيم الافتراضي';
-    off.style.cssText='width:100%;margin-top:12px;padding:11px;border-radius:12px;border:1px solid #33294a;background:#1a1626;color:#d9d2ee;font-size:13px';
+    off.style.cssText='width:100%;margin-top:12px;padding:11px;border-radius:12px;border:1px solid var(--th-line,#33294a);background:var(--th-bar2,#1a1626);color:var(--th-txt,#d9d2ee);font-size:13px';
     off.onclick=function(){ apply(null); w.remove(); };
     p.appendChild(off);
     w.appendChild(p);
