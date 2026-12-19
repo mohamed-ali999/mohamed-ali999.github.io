@@ -1713,3 +1713,11 @@ html[data-theme="th1"] header.topbar.clean,html[data-theme="th1"] .topbar{backgr
 html[data-theme="th1"] .topbar .tb-title b,html[data-theme="th1"] .topbar .tb-title span{color:#efe6ff!important}
 html[data-theme="th1"] .micseats .seat .mic-ico{background:radial-gradient(circle at 50% 35%,rgba(76,32,120,.9),rgba(24,10,42,.95))!important;border:1.5px solid rgba(167,139,250,.65)!important;box-shadow:0 0 0 1px rgba(167,139,250,.25),0 8px 20px -10px #a78bfa!important;color:#e9ddff!important}
 html[data-theme="th1"] .micseats .seat.filled .mic-ico{background:radial-gradient(circle at 50% 35%,#7c3aed,#4c1d95)!important;border-color:rgba(196,168,255,.8)!important}
+/* ثيم: فقاعات صح + مايكات + إزالة الشريط الداخلي */
+html[data-theme="th1"] #msgList .m .bub{background:rgba(40,18,68,.74)!important;border:1px solid rgba(167,139,250,.45)!important;border-radius:16px!important;box-shadow:0 6px 18px -14px #000!important}
+html[data-theme="th1"] #msgList .m.mine .bub{background:rgba(92,44,158,.82)!important;border-color:rgba(196,168,255,.55)!important}
+html[data-theme="th1"] #msgList .m .bub .txt,html[data-theme="th1"] #msgList .m .bub .txt *{background:transparent!important;background-image:none!important;color:#f3ecff!important;border:0!important;box-shadow:none!important}
+html[data-theme="th1"] #msgList .m .bub .who{color:#dcc9ff!important}
+html[data-theme="th1"] .micseats .seat{background:rgba(24,10,42,.62)!important;border:1px solid rgba(167,139,250,.45)!important;border-radius:16px!important;padding:6px 0!important}
+html[data-theme="th1"] .micseats .seat .mic-ico{background:radial-gradient(circle at 50% 35%,rgba(88,42,150,.95),rgba(24,10,42,.98))!important;border:1.5px solid rgba(167,139,250,.7)!important;color:#e9ddff!important}
+html[data-theme="th1"] .micseats .seat .num,html[data-theme="th1"] .micseats .seat .sname{color:#cbb6ee!important}
