@@ -383,3 +383,7 @@ html[data-th="light"] #notifSheet .panel{background:#ffffff!important;border-col
 /* ---- room bubbles: no colour fill (thin outline only); coloured bubbles stay in الخاص ---- */
 html[data-th] #msgList .m .bub,html[data-th] #msgList .m.mine .bub,html[data-th] #msgList .m .bub.bub{background:#ffffff!important;border:1px solid var(--th-line)!important;box-shadow:none!important}
 html[data-th="dark"] #msgList .m .bub,html[data-th="dark"] #msgList .m.mine .bub,html[data-th="dark"] #msgList .m .bub.bub{background:rgba(255,255,255,.05)!important;border:1px solid var(--th-line)!important;box-shadow:none!important}
+/* room bubbles: no colour fill in the default theme either (colour stays in الخاص) */
+#msgList .m .bub,#msgList .m.mine .bub{background:rgba(255,255,255,.05)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+html[data-theme="light"] #msgList .m .bub,html[data-theme="light"] #msgList .m.mine .bub{background:#ffffff!important;border:1px solid var(--line)!important;box-shadow:none!important}
+#btnRegTop.regtop{margin-inline-start:4px;white-space:nowrap}
