@@ -1746,3 +1746,6 @@ html[data-th="redgold"] .sys{background:rgba(10,6,7,.66)!important;border:1px so
 .wallview .wallhead #wallNew{color:#fff!important;font-weight:700}
 /* شريط الرد: فوق صندوق الكتابة بدل ما يكون تحته */
 #replyBar{position:absolute!important;left:0!important;right:0!important;bottom:calc(51px + env(safe-area-inset-bottom,0px))!important;z-index:7!important;margin:0 10px 4px!important;background:var(--bg2)!important;border:1px solid var(--line)!important;box-shadow:0 -4px 14px rgba(0,0,0,.10)!important}
+/* فقاعات الغرفة من غير أي لون — اللون للخاص بس */
+#msgList .m .bub{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+#msgList .m.mine .bub{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
