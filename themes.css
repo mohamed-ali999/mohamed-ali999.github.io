@@ -218,3 +218,10 @@ html[data-th] #dmList .m .bub.bub:not(.msgFeat) .t{color:var(--th-dim)!important
    characters disappeared. field and ink both come from the theme now. */
 html[data-th] #composer #msgInput{background:var(--th-bub2)!important;color:var(--th-txt)!important;border:1px solid var(--th-line)!important}
 html[data-th] #composer #msgInput::placeholder{color:var(--th-dim)!important}
+
+/* shop, «رسايل» tab: the preview shows the box artwork on its own, sized to the card.
+   the placeholder sentence and the meta line are gone, so nothing sits over the art. */
+.sprev{height:92px!important;padding:0!important;overflow:hidden!important}
+.sprev .bub.msgFeat.feat-art{width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important;overflow:hidden!important;display:block!important}
+.sprev .bub.msgFeat.feat-art::before{background:var(--art-frame) center/contain no-repeat!important;border-radius:12px!important}
+.sprev .bub.msgFeat.feat-art>*{display:none!important}
