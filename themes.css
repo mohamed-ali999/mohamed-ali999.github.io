@@ -239,3 +239,16 @@ html[data-th] #btnMe{background:var(--th-bar2)!important;border:1px solid var(--
 /* admin panel: section headings inside a tab */
 .adminsec .asec-h{font-size:12px;font-weight:800;color:var(--dim);margin:14px 2px 6px;letter-spacing:.2px}
 .adminsec .asec-h:first-child{margin-top:2px}
+
+/* ===== admin panel: one scrolling column, sticky tabs, nothing overlaps ===== */
+#sheetAdmin .panel.admpanel{display:flex;flex-direction:column;max-height:94vh;overflow-y:auto;overflow-x:hidden}
+#sheetAdmin .admhead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex:0 0 auto;margin:0 0 12px;width:100%}
+#sheetAdmin .admhead>*{min-width:0;width:auto;flex:none}
+#sheetAdmin .adm-tabs{position:sticky;top:0;z-index:8;background:var(--bg2);flex:0 0 auto;padding:8px 2px;margin:0 0 12px;border-bottom:1px solid var(--line)}
+#sheetAdmin .adminsec{flex:0 0 auto;overflow:visible;padding:0 2px 6px}
+#sheetAdmin .adminsec:not(.on){display:none}
+#sheetAdmin .adminsec.on:last-of-type{padding-bottom:28px}
+#sheetAdmin .acard{margin:0 0 16px;padding:14px}
+#sheetAdmin .acard:last-child{margin-bottom:6px}
+#sheetAdmin .adminsec .asec-h{font-size:12.5px;font-weight:800;color:var(--acc);margin:18px 2px 8px;line-height:18px;display:block;min-height:18px}
+#sheetAdmin .adminsec .asec-h:first-child{margin-top:2px}
