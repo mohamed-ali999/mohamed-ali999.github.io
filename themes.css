@@ -534,3 +534,8 @@ html[data-theme="light"] #gazaLine{color:#8b8797!important}
 /* سطر غزة: أبيض ثابت في كل الثيمات، من غير أي نبض أو تغيّر لون */
 html[data-th] #bottomNav #gazaLine,html[data-th] #gazaLine{color:#fff!important;-webkit-text-fill-color:#fff!important;transition:none!important;animation:none!important;opacity:1!important}
 html[data-th="light"] #bottomNav #gazaLine,html[data-th="light"] #gazaLine{color:var(--th-txt)!important;-webkit-text-fill-color:var(--th-txt)!important;transition:none!important;animation:none!important;opacity:1!important}
+
+/* صورة بطاقة العضو دايرة بالكامل */
+#mcAvatar,.avatar{border-radius:50%!important;aspect-ratio:1/1;overflow:hidden}
+#mcAvatar{width:64px!important;height:64px!important;flex:0 0 64px!important}
+#mcAvatar img,.avatar img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;display:block}
