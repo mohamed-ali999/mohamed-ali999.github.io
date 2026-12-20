@@ -334,3 +334,13 @@ html[data-th] #btnMe{background:var(--th-bar2)!important;border:1px solid var(--
 /* sheets: painted surface in every theme, and the panel edge meets the composer (no strip) */
 #sheetRadio .panel,#sheetStickers .panel{background:var(--bg2,#1b1630)!important;border:1px solid var(--line)!important;border-bottom:0!important}
 html[data-th="light"] #sheetRadio .panel,html[data-th="light"] #sheetStickers .panel{background:#ffffff!important;border-color:#e7e1f6!important}
+
+/* radio panel: compact controls, list keeps its own scroll so nothing is clipped */
+#sheetRadio .panel{max-height:min(56vh,470px)!important}
+#sheetRadio .radlist{max-height:calc(56vh - 150px);overflow-y:auto!important}
+#sheetRadio .radrow{padding:8px 10px}
+#sheetRadio .radplay{padding:9px!important;font-size:13px!important;border-radius:12px!important}
+#sheetRadio .radskip{padding:6px 4px!important;font-size:11.5px!important;border-radius:10px!important}
+#sheetRadio .radnav{gap:6px!important;margin-bottom:6px!important}
+#sheetRadio .radnow{font-size:11.5px!important;padding:4px 2px!important}
+#sheetRadio .radsura{font-size:11px!important;padding-bottom:4px!important}
