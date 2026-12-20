@@ -533,3 +533,4 @@ html[data-theme="light"] #gazaLine{color:#8b8797!important}
 
 /* سطر غزة: أبيض ثابت في كل الثيمات، من غير أي نبض أو تغيّر لون */
 html[data-th] #bottomNav #gazaLine,html[data-th] #gazaLine{color:#fff!important;-webkit-text-fill-color:#fff!important;transition:none!important;animation:none!important;opacity:1!important}
+html[data-th="light"] #bottomNav #gazaLine,html[data-th="light"] #gazaLine{color:var(--th-txt)!important;-webkit-text-fill-color:var(--th-txt)!important;transition:none!important;animation:none!important;opacity:1!important}
