@@ -350,3 +350,9 @@ html[data-th="light"] #sheetRadio .panel,html[data-th="light"] #sheetStickers .p
 body{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 input,textarea,select,[contenteditable=""],[contenteditable="true"],[contenteditable="plaintext-only"],.allow-copy{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
 img,video{-webkit-user-drag:none;user-drag:none}
+
+/* ---- DM list sheet: a real bottom sheet above the room bar, not a transparent strip ---- */
+#sheetDmList{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+#sheetDmList .panel{background:var(--bg2,#1b1630)!important;border:1px solid var(--line)!important;border-bottom:0!important;border-radius:18px 18px 0 0;max-height:62vh;overflow:auto;box-shadow:0 -10px 30px rgba(0,0,0,.22);padding-bottom:10px}
+html[data-th="light"] #sheetDmList .panel{background:#ffffff!important;border-color:#e7e1f6!important}
+#sheetDmList .dmrow{background:transparent}
