@@ -10,7 +10,39 @@
     {id:"abdulrahman",name:"عبد الرحمن مسعد",sub:"تلاوات مختارة",base:"https://archive.org/download/010_20221110/",
      surahs:[107,100,88,87,78,73,49,32,29,23,19,10]},
     {id:"islams",name:"إسلام صبحي",sub:"مرتل · حفص عن عاصم",base:"https://cdn.mp3quran.net/audio/islam-sobhi/r1/",
-     surahs:[103,108,110,106,112,97,105,111,113,109,114,1,107,94,95,98,99,102,104,62,63,93,100,101,66,60,61,91,86,49,64,82,87,96,73,90,92,58,85,59,84,88,71,72,48,57,81,32,67,89,76,31,46,83,47,75,78,80,13,70,35,50,79,52,77,14,68,69,42,34,41,54,74,44,30,51,53,24,29,33,8,25,22,55,36,28,38,43,27,56,19,15,10,18,12,17,21,23,5,11,16,9,20,6,4,3,7,26,2]}
+     surahs:[103,108,110,106,112,97,105,111,113,109,114,1,107,94,95,98,99,102,104,62,63,93,100,101,66,60,61,91,86,49,64,82,87,96,73,90,92,58,85,59,84,88,71,72,48,57,81,32,67,89,76,31,46,83,47,75,78,80,13,70,35,50,79,52,77,14,68,69,42,34,41,54,74,44,30,51,53,24,29,33,8,25,22,55,36,28,38,43,27,56,19,15,10,18,12,17,21,23,5,11,16,9,20,6,4,3,7,26,2]},
+    {id:"umair",name:"عمير شميم",sub:"تلاوات مختارة",tracks:UMAIR}
+  ];
+  var UMAIR=[
+    {t:"الفاتحة",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14835.mp3"},
+    {t:"البقرة",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14836.mp3"},
+    {t:"آل عمران ٢٣-٣٢",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14866.mp3"},
+    {t:"المائدة ١٧-٢٦",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14867.mp3"},
+    {t:"الأنعام ١٢٨-١٦٥",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14839.mp3"},
+    {t:"الأعراف ١٣٠-١٧١",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14840.mp3"},
+    {t:"الأنفال ٢٩-٤٠",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14868.mp3"},
+    {t:"الأنفال ٣٦-٤٨",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14842.mp3"},
+    {t:"التوبة ٦-٥٤",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14843.mp3"},
+    {t:"يونس ٢٢-٢٥",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14844.mp3"},
+    {t:"هود ٩٦-١٢٣",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14845.mp3"},
+    {t:"الحجر ١٦-٤٤",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14869.mp3"},
+    {t:"الحجر ٨٠-٩٩",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14870.mp3"},
+    {t:"مريم ٧٧-٩٨",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14848.mp3"},
+    {t:"الفرقان ١٧-٤٠",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14849.mp3"},
+    {t:"الفرقان ٦١-٧٧",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14865.mp3"},
+    {t:"الصافات ١٢٣-١٨٢",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14851.mp3"},
+    {t:"الحجرات",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14871.mp3"},
+    {t:"ق",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14853.mp3"},
+    {t:"الذاريات",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14854.mp3"},
+    {t:"الطور",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14864.mp3"},
+    {t:"الرحمن ١٧-٣٦",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14872.mp3"},
+    {t:"الواقعة ١-٤٠",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14873.mp3"},
+    {t:"الملك",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14858.mp3"},
+    {t:"الإنسان",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14859.mp3"},
+    {t:"النبأ",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14860.mp3"},
+    {t:"المطففين",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14874.mp3"},
+    {t:"البروج",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14875.mp3"},
+    {t:"الشمس",u:"https://media.quranify.pro/audio/reciter_audios/1030/collections/14863.mp3"}
   ];
   var LS="md_radio_station", LSI="md_radio_idx";
   var cur=null, idx=0, audio=null, built=false;
@@ -23,9 +55,11 @@
   function savedIdx(){try{var v=parseInt(localStorage.getItem(LSI),10);return isNaN(v)?0:v}catch(e){return 0}}
   function saveIdx(i){try{localStorage.setItem(LSI,String(i))}catch(e){}}
   function pad(n){return ("00"+n).slice(-3)}
-  function isRec(s){return !!(s&&s.surahs)}
+  function isRec(s){return !!(s&&(s.surahs||s.tracks))}
+  function cnt(s){return s&&s.tracks?s.tracks.length:(s&&s.surahs?s.surahs.length:0)}
   function srcOf(s,i){
     if(!isRec(s))return s.url;
+    if(s.tracks)return s.tracks[i].u;
     return s.base+pad(s.surahs[i])+".mp3";
   }
   function ensureAudio(){
@@ -43,6 +77,7 @@
   function nowText(){
     var s=byId(cur||saved());
     if(!playing())return "متوقف";
+    if(s.tracks)return "شغّال · "+s.tracks[idx].t+" · "+s.name;
     if(isRec(s))return "شغّال · سورة "+SURA[s.surahs[idx]-1]+" · "+s.name;
     return "شغّال دلوقتي · "+s.name;
   }
@@ -55,7 +90,7 @@
     var nav=document.getElementById("radioNav");
     if(nav) nav.style.display=isRec(s)?"flex":"none";
     var lab=document.getElementById("radioSura");
-    if(lab) lab.textContent=isRec(s)?("سورة "+SURA[s.surahs[idx]-1]+" · "+(idx+1)+"/"+s.surahs.length):"";
+    if(lab) lab.textContent=s.tracks?(s.tracks[idx].t+" · "+(idx+1)+"/"+s.tracks.length):(isRec(s)?("سورة "+SURA[s.surahs[idx]-1]+" · "+(idx+1)+"/"+s.surahs.length):"");
     [].forEach.call(document.querySelectorAll("#sheetRadio .radrow"),function(r){r.classList.toggle("on",r.getAttribute("data-st")===(cur||saved()))});
   }
   function start(autoplay){
@@ -76,20 +111,20 @@
   function next(auto){
     var s=byId(cur||saved());
     if(!isRec(s))return;
-    idx=(idx+1)%s.surahs.length; saveIdx(idx);
+    idx=(idx+1)%cnt(s); saveIdx(idx);
     start(playing()||auto===true);
   }
   function prev(){
     var s=byId(cur||saved());
     if(!isRec(s))return;
-    idx=(idx-1+s.surahs.length)%s.surahs.length; saveIdx(idx);
+    idx=(idx-1+cnt(s))%cnt(s); saveIdx(idx);
     start(playing());
   }
   function pick(id){
     var was=playing();
     cur=id; save(id);
     var s=byId(id);
-    if(isRec(s)){ idx=savedIdx()%s.surahs.length } else { idx=0 }
+    if(isRec(s)){ idx=savedIdx()%cnt(s) } else { idx=0 }
     start(true);
     paint();
   }
@@ -110,7 +145,7 @@
     var x=el("button","x","✕"); x.type="button"; x.onclick=close; head.appendChild(x);
     panel.appendChild(head);
     var list=el("div","radlist");
-    ["cairo","khashia","abdulrahman","islams","dosari"].forEach(function(id){
+    ["cairo","khashia","abdulrahman","islams","dosari","umair"].forEach(function(id){
       var st=null, i;
       for(i=0;i<LIVE.length;i++) if(LIVE[i].id===id) st=LIVE[i];
       for(i=0;i<RECITERS.length;i++) if(RECITERS[i].id===id) st=RECITERS[i];
