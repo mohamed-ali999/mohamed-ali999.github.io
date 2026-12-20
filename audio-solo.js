@@ -66,6 +66,31 @@
     ev.stopPropagation();
     openVideo(m[1]);
   }, true);
+
+  /* the gaza line: white on a dark bar, dark on a light bar */
+  function effBg(el) {
+    while (el) {
+      var c = getComputedStyle(el).backgroundColor || "";
+      var m = c.match(/[\d.]+/g);
+      if (m && m.length >= 3) {
+        var a = m.length > 3 ? Number(m[3]) : 1;
+        if (a > 0.05) return [Number(m[0]), Number(m[1]), Number(m[2])];
+      }
+      el = el.parentElement;
+    }
+    return [255, 255, 255];
+  }
+  function paintGaza() {
+    var g = document.getElementById("gazaLine");
+    if (!g) return;
+    var nav = document.getElementById("bottomNav") || g.parentElement;
+    var c = effBg(nav);
+    var lum = 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2];
+    try { g.style.setProperty("color", lum < 140 ? "#ffffff" : "#4a4360", "important"); } catch (e) {}
+  }
+  setInterval(paintGaza, 1500);
+  setTimeout(paintGaza, 400);
+
   setInterval(function () {
     if (!document.getElementById(SHEET)) return;
     if (barAlive()) stopSongsBar();
