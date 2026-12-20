@@ -58,26 +58,67 @@
     if (s) { try { s.remove(); } catch (e) {} }
   }
   function closeVideo() { killVideo(); }
+  var QS = [["تلقائي", "default"], ["144p", "tiny"], ["240p", "small"], ["360p", "medium"],
+    ["480p", "large"], ["720p", "hd720"], ["1080p", "hd1080"]];
+  function setQuality(q) {
+    var f = document.getElementById("ytvFrame");
+    if (!f) return false;
+    try {
+      f.contentWindow.postMessage(JSON.stringify({ event: "command", func: "setPlaybackQuality", args: [q] }), "*");
+      return true;
+    } catch (e) { return false; }
+  }
+  function toggleQuality(box, btn) {
+    var old = document.getElementById("ytvQMenu");
+    if (old) { try { old.remove(); } catch (e) {} return; }
+    var m = document.createElement("div");
+    m.id = "ytvQMenu";
+    m.style.cssText = "position:absolute;top:58px;left:8px;z-index:6;background:rgba(12,10,20,.95);border-radius:14px;" +
+      "padding:6px;display:flex;flex-direction:column;gap:2px;min-width:96px;box-shadow:0 10px 28px rgba(0,0,0,.55);" +
+      "border:1px solid rgba(255,255,255,.12)";
+    QS.forEach(function (pair) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = pair[0];
+      b.style.cssText = "border:0;background:transparent;color:#fff;font:600 13px Cairo,sans-serif;padding:9px 10px;" +
+        "text-align:start;border-radius:9px";
+      b.onclick = function (e) {
+        e.stopPropagation();
+        setQuality(pair[1]);
+        try { m.remove(); } catch (er) {}
+        var t = document.createElement("div");
+        t.textContent = "الجودة: " + pair[0] + " (يوتيوب ممكن يتجاهلها)";
+        t.style.cssText = "position:absolute;bottom:10px;left:10px;right:10px;z-index:7;background:rgba(0,0,0,.82);color:#fff;" +
+          "font:600 12px Cairo,sans-serif;padding:8px 10px;border-radius:10px;text-align:center";
+        box.appendChild(t);
+        setTimeout(function () { try { t.remove(); } catch (er) {} }, 2200);
+      };
+      m.appendChild(b);
+    });
+    box.appendChild(m);
+  }
   function miniBar() {
     if (YT.mini) return YT.mini;
-    var bar = document.createElement("div");
-    bar.id = "ytvMini";
-    bar.style.cssText = "position:fixed;left:8px;right:8px;bottom:96px;z-index:9000;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;background:rgba(20,18,30,.94);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.45);font:600 13px Cairo,sans-serif";
-    var t = document.createElement("div");
-    t.textContent = "▶ فيديو يوتيوب شغال";
-    t.style.cssText = "flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
-    var up = document.createElement("button");
-    up.type = "button"; up.textContent = "⤢"; up.title = "توسيع";
-    up.style.cssText = "flex:0 0 auto;width:32px;height:32px;border-radius:10px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:15px";
-    up.onclick = function (e) { e.stopPropagation(); expandVideo(); };
-    var x = document.createElement("button");
-    x.type = "button"; x.textContent = "✕"; x.title = "إغلاق";
-    x.style.cssText = "flex:0 0 auto;width:32px;height:32px;border-radius:10px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:14px";
+    var b = document.createElement("button");
+    b.id = "ytvMini";
+    b.type = "button";
+    b.title = "رجّع الفيديو";
+    b.style.cssText = "position:fixed;left:12px;bottom:104px;width:54px;height:54px;border-radius:50%;border:0;" +
+      "z-index:9000;background:rgba(20,18,30,.95);color:#fff;display:flex;align-items:center;justify-content:center;" +
+      "box-shadow:0 8px 24px rgba(0,0,0,.5);padding:0";
+    var ic = document.createElement("span");
+    ic.textContent = "\u25b6";
+    ic.style.cssText = "font-size:22px;line-height:1;margin-inline-start:2px";
+    b.appendChild(ic);
+    var x = document.createElement("span");
+    x.textContent = "\u2715";
+    x.style.cssText = "position:absolute;top:-3px;left:-3px;width:22px;height:22px;border-radius:50%;" +
+      "background:#ef4444;color:#fff;font:700 12px/22px Cairo,sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.4)";
     x.onclick = function (e) { e.stopPropagation(); killVideo(); };
-    bar.appendChild(t); bar.appendChild(up); bar.appendChild(x);
-    document.body.appendChild(bar);
-    YT.mini = bar;
-    return bar;
+    b.appendChild(x);
+    b.onclick = function (e) { e.stopPropagation(); expandVideo(); };
+    document.body.appendChild(b);
+    YT.mini = b;
+    return b;
   }
   function minimizeVideo() {
     var s = document.getElementById(SHEET);
@@ -101,18 +142,21 @@
     YT.wrap.style.cssText = "position:absolute;inset:0;width:100%;height:100%;background:#000;border-radius:0";
     box.appendChild(YT.wrap);
     var bar = document.createElement("div");
-    bar.style.cssText = "position:absolute;top:8px;left:8px;display:flex;flex-direction:row;direction:ltr;gap:8px;z-index:4";
+    bar.style.cssText = "position:absolute;top:8px;left:8px;display:flex;flex-direction:row;direction:ltr;gap:8px;z-index:5";
     function mkBtn(txt, title, fn) {
       var b = document.createElement("button");
       b.type = "button"; b.textContent = txt; b.title = title; b.setAttribute("aria-label", title);
-      b.style.cssText = "width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.62);color:#fff;" +
-        "font:700 15px/1 Cairo,sans-serif;display:flex;align-items:center;justify-content:center;" +
+      b.style.cssText = "width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.62);color:#fff;" +
+        "font:700 17px/1 Cairo,sans-serif;display:flex;align-items:center;justify-content:center;" +
         "box-shadow:0 2px 10px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)";
       b.onclick = function (e) { e.stopPropagation(); fn(); };
       return b;
     }
     bar.appendChild(mkBtn("\u2715", "إغلاق", closeVideo));
     bar.appendChild(mkBtn("\u0640", "تصغير", minimizeVideo));
+    var qBtn = mkBtn("HD", "الجودة", function () { toggleQuality(box, qBtn); });
+    qBtn.style.fontSize = "13px";
+    bar.appendChild(qBtn);
     box.appendChild(bar);
     document.body.appendChild(sh);
     if (YT.mini) { try { YT.mini.remove(); } catch (e) {} YT.mini = null; }
@@ -138,7 +182,7 @@
     f.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
     f.setAttribute("allowfullscreen", "1");
     f.setAttribute("playsinline", "1");
-    f.src = "https://www.youtube.com/embed/" + vid + "?autoplay=1&playsinline=1&rel=0&modestbranding=1";
+    f.src = "https://www.youtube.com/embed/" + vid + "?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1";
     wrap.appendChild(f);
     YT.wrap = wrap;
     expandVideo();
