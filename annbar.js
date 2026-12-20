@@ -33,13 +33,23 @@
     if (ov && !ov.classList.contains("hidden")) ov.classList.add("hidden");
   }
 
+  function isLight() {
+    var d = document.documentElement;
+    return d.getAttribute("data-th") === "light" || d.getAttribute("data-theme") === "light";
+  }
+  function theme() {
+    return isLight()
+      ? { bg: "#ffffff", line: "#e7e1f6", txt: "#1b1630", txt2: "#5a5470", acc: "#6d28d9", shadow: "0 2px 10px rgba(109,40,217,.10)" }
+      : { bg: "#171423", line: "rgba(255,255,255,.12)", txt: "#ffffff", txt2: "#cfcae0", acc: "#7c5cff", shadow: "0 2px 10px rgba(0,0,0,.35)" };
+  }
   function styleBar(bar) {
+    var t = theme();
     bar.style.cssText = [
-      "display:block", "box-sizing:border-box", "margin:6px 8px 0", "padding:8px 10px",
-      "min-height:64px", "max-height:72px", "overflow:hidden",
-      "border-radius:16px", "background:var(--bg2,#171423)",
-      "border:1px solid var(--line,rgba(255,255,255,.12))",
-      "box-shadow:0 2px 10px rgba(0,0,0,.10)", "white-space:normal", "text-align:start"
+      "display:block", "box-sizing:border-box", "margin:6px 8px 0", "padding:9px 11px",
+      "min-height:66px", "max-height:74px", "overflow:hidden",
+      "border-radius:16px", "background:" + t.bg,
+      "border:1px solid " + t.line,
+      "box-shadow:" + t.shadow, "white-space:normal", "text-align:start"
     ].join(";");
   }
 
@@ -63,7 +73,7 @@
     var av = document.createElement("div");
     av.style.cssText = "flex:0 0 auto;width:36px;height:36px;border-radius:50%;overflow:hidden;" +
       "display:flex;align-items:center;justify-content:center;font:700 15px Cairo,sans-serif;" +
-      "color:#fff;background:var(--acc,#6d5efc);background-size:cover;background-position:center";
+      "color:#fff;background:" + theme().acc + ";background-size:cover;background-position:center";
     if (photo) {
       av.style.backgroundImage = "url(" + photo + ")";
       av.textContent = "";
@@ -79,12 +89,12 @@
 
     var nm = document.createElement("span");
     nm.textContent = name;
-    nm.style.cssText = "font:700 12.5px Cairo,sans-serif;color:var(--txt,#fff);" +
+    nm.style.cssText = "font:700 12.5px Cairo,sans-serif;color:" + theme().txt + ";" +
       "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62%";
 
     var badge = document.createElement("span");
     badge.textContent = "إعلان";
-    badge.style.cssText = "flex:0 0 auto;font:700 10px Cairo,sans-serif;color:#fff;background:var(--acc,#6d5efc);" +
+    badge.style.cssText = "flex:0 0 auto;font:700 10px Cairo,sans-serif;color:#fff;background:" + theme().acc + ";" +
       "padding:2px 7px;border-radius:999px;letter-spacing:.2px";
 
     top.appendChild(nm);
@@ -93,7 +103,7 @@
     var tx = document.createElement("div");
     tx.id = "annText";
     tx.textContent = text;
-    tx.style.cssText = "font:500 12px/1.35 Cairo,sans-serif;color:var(--txt2,#cfcae0);" +
+    tx.style.cssText = "font:500 12px/1.35 Cairo,sans-serif;color:" + theme().txt2 + ";" +
       "display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;" +
       "word-break:break-word";
 
