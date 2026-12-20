@@ -10,32 +10,24 @@
   ];
   var KEY='mafia_th';
   var H=document.documentElement;
-  function paintChrome(){
-    if(!H.getAttribute('data-th')) return;
-    var top=document.querySelector('header.topbar');
-    var nav=document.getElementById('bottomNav');
-    var comp=document.getElementById('composer');
-    var mw=document.getElementById('micSeatsWrap');
-    var ms=document.getElementById('micSeats');
-    function skin(el,bg,fg){
-      if(!el) return;
-      el.style.setProperty('background','var('+bg+')','important');
-      if(fg) el.style.setProperty('color','var('+fg+')','important');
-    }
-    skin(top,'--th-bar','--th-txt');
-    skin(nav,'--th-bar','--th-txt');
-    skin(comp,'--th-bar',null);
-    skin(mw,'--th-bar2',null);
-    skin(ms,'--th-bar2',null);
-    var bm=document.getElementById('btnMe');
-    if(bm){ bm.style.setProperty('background','var(--th-bar2)','important'); bm.style.setProperty('border','1px solid var(--th-acc)','important'); bm.style.setProperty('color','var(--th-txt)','important'); }
-    [top,nav].forEach(function(el){ if(!el) return; el.querySelectorAll('*').forEach(function(c){ try{ c.style.setProperty('color','var(--th-txt)','important'); }catch(e){} }); });
+  var SKIN=['header.topbar','#bottomNav','#composer','#micSeatsWrap','#micSeats','#btnMe'];
+  function clearChrome(){
+    SKIN.forEach(function(sel){
+      var el=document.querySelector(sel); if(!el) return;
+      ['background','color','border'].forEach(function(k){ el.style.removeProperty(k); });
+      var kids=el.querySelectorAll('*');
+      for(var i=0;i<kids.length;i++){ try{ kids[i].style.removeProperty('color'); }catch(e){} }
+    });
   }
+  /* the chrome colours live in themes.css now: setting data-th repaints everything at once and
+     removing it restores the app's own look, so a theme change needs no reload and leaves no
+     inline leftovers behind (that is what used to keep a stale blurred header). */
+  function paintChrome(){ clearChrome(); }
   function apply(id){
-    if(!id){ H.removeAttribute('data-th'); try{localStorage.removeItem(KEY)}catch(e){} return; }
-    H.setAttribute('data-th',id);
-    try{localStorage.setItem(KEY,id)}catch(e){}
+    if(!id){ H.removeAttribute('data-th'); try{localStorage.removeItem(KEY)}catch(e){} }
+    else { H.setAttribute('data-th',id); try{localStorage.setItem(KEY,id)}catch(e){} }
     paintChrome();
+    try{ window.dispatchEvent(new Event('resize')); }catch(e){}
   }
   try{ var s=localStorage.getItem(KEY); if(s){ H.setAttribute('data-th',s); setTimeout(paintChrome,600); } }catch(e){}
   function previewStyle(id){

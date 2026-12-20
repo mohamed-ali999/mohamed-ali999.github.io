@@ -225,3 +225,13 @@ html[data-th] #composer #msgInput::placeholder{color:var(--th-dim)!important}
 .sprev .bub.msgFeat.feat-art{width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important;overflow:hidden!important;display:block!important}
 .sprev .bub.msgFeat.feat-art::before{background:var(--art-frame) center/contain no-repeat!important;border-radius:12px!important}
 .sprev .bub.msgFeat.feat-art>*{display:none!important}
+
+/* theme chrome: bars, composer and mic row follow the theme through CSS alone, so switching a
+   theme (or going back to the default) repaints everything immediately and leaves nothing behind */
+html[data-th] header.topbar{background:var(--th-bar)!important;color:var(--th-txt)!important}
+html[data-th] header.topbar *{color:var(--th-txt)!important}
+html[data-th] #bottomNav{background:var(--th-bar)!important;color:var(--th-txt)!important}
+html[data-th] #bottomNav *{color:var(--th-txt)!important}
+html[data-th] #composer{background:var(--th-bar)!important}
+html[data-th] #micSeatsWrap,html[data-th] #micSeats{background:var(--th-bar2)!important}
+html[data-th] #btnMe{background:var(--th-bar2)!important;border:1px solid var(--th-acc)!important;color:var(--th-txt)!important}
