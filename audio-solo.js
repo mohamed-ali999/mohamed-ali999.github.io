@@ -101,7 +101,7 @@
     YT.wrap.style.cssText = "position:absolute;inset:0;width:100%;height:100%;background:#000;border-radius:0";
     box.appendChild(YT.wrap);
     var bar = document.createElement("div");
-    bar.style.cssText = "position:absolute;top:8px;left:8px;display:flex;gap:8px;z-index:4";
+    bar.style.cssText = "position:absolute;top:8px;left:8px;display:flex;flex-direction:row;direction:ltr;gap:8px;z-index:4";
     function mkBtn(txt, title, fn) {
       var b = document.createElement("button");
       b.type = "button"; b.textContent = txt; b.title = title; b.setAttribute("aria-label", title);
