@@ -362,3 +362,6 @@ html[data-th="dark"] .dm-refuse{background:#3a1d22;border-color:#6b2b2b;color:#f
 .dm-refuse[hidden]{display:none!important}
 .dm-refuse .dmt{flex:1 1 auto;min-width:0}
 .dm-refuse .dm-unlock{flex:0 0 auto;border:0;border-radius:10px;background:#7c3aed;color:#fff;font-weight:800;font-size:12px;padding:7px 10px}
+/* ---- stickers sheet: bottom edge sits on the composer top, same seam as the radio ---- */
+#sheetStickers{align-items:flex-end!important;padding-bottom:calc(124px + env(safe-area-inset-bottom))!important}
+#sheetStickers .panel{border-radius:18px 18px 0 0!important;margin-bottom:0!important}
