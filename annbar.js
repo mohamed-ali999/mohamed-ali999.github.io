@@ -71,9 +71,23 @@
   }
   function store(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
   function read(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+  function killBox(bar) {
+    if (!bar) return;
+    var imp = function (k, v) { try { bar.style.setProperty(k, v, "important"); } catch (e) { bar.style[k] = v; } };
+    imp("display", "none");
+    imp("min-height", "0");
+    imp("max-height", "0");
+    imp("height", "0");
+    imp("margin", "0");
+    imp("padding", "0");
+    imp("border", "0");
+    imp("box-shadow", "none");
+    bar.classList.add("hidden");
+    bar.innerHTML = "";
+  }
   function hideNow(seenKey) {
     var bar = document.getElementById("annBar");
-    if (bar) { bar.classList.add("hidden"); bar.innerHTML = ""; }
+    killBox(bar);
     if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
     if (seenKey) store(KEY_SEEN, seenKey);
   }
@@ -81,10 +95,10 @@
     var bar = document.getElementById("annBar");
     if (!bar) return;
     var text = String((ann && ann.text) || "").trim();
-    if (!text) { bar.classList.add("hidden"); bar.innerHTML = ""; return; }
+    if (!text) { killBox(bar); return; }
     var key = annKey(ann);
     if (!force) {
-      if (read(KEY_SEEN) === key) { bar.classList.add("hidden"); bar.innerHTML = ""; return; }
+      if (read(KEY_SEEN) === key) { killBox(bar); return; }
       var at = Number(read(KEY_AT) || 0);
       if (at && String(read(KEY_AT + "_k")) === key) {
         var left = SHOW_MS - (Date.now() - at);
