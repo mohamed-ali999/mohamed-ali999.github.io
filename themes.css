@@ -277,3 +277,10 @@ html[data-th] #btnMe{background:var(--th-bar2)!important;border:1px solid var(--
 #msgList .giftmsg .gm-who{font-size:10.5px;line-height:1.2;font-weight:800;color:#5b3fa8;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 #msgList .giftmsg .gm-gift{font-size:11.5px;line-height:1.2;font-weight:900;color:#7c3aed;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 @keyframes gmRise{0%{transform:translate(-92%,58%) scale(.42);opacity:0}55%{opacity:1}100%{transform:none;opacity:1}}
+
+/* ---- attachments sheet: half-height bottom sheet, composer stays usable ---- */
+#sheetStickers{inset:auto 0 0 0;align-items:flex-end;background:transparent;backdrop-filter:none;pointer-events:none;padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+#sheetStickers .panel{pointer-events:auto;max-height:48vh;display:flex;flex-direction:column;overflow:hidden;border-radius:18px 18px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.28)}
+#sheetStickers .sheetbody,#sheetStickers #kolobokPane,#sheetStickers .stkgrid{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#sheetStickers .tabbar{flex:0 0 auto}
+#sheetStickers .kbauthors{flex:0 0 auto}
