@@ -6,6 +6,7 @@
   var DATA = { verses: null, countries: null };
   var ROUND_MS = 45000, POINTS = 10;
   var cur = null, seenStamp = 0, lastMsgKey = "", tickTimer = 0;
+  var RUN = null; /* {kind, room, host, idx, on, timer, nextAt} */
 
   function norm(s) {
     return String(s || "")
@@ -72,15 +73,25 @@
   function announce(text) {
     try { A().sendSys(text); } catch (e) {}
   }
-  function finish(reason, item, winnerName) {
-    var app = A(), r = room();
+  function isHost() {
+    var u = me();
+    return !!(RUN && RUN.on && RUN.host && u && u.uid && RUN.host === u.uid && RUN.room === room());
+  }
+  function nextIn(ms) {
+    if (!isHost()) return;
+    if (RUN.timer) clearTimeout(RUN.timer);
+    var kind = RUN.kind, roomId = RUN.room, n = (RUN.idx || 1) + 1;
+    RUN.timer = setTimeout(function () {
+      if (RUN && RUN.on && RUN.host === (me() || {}).uid) start(kind, roomId, n);
+    }, ms || 2000);
+  }
+  function finish(reason, item) {
     clearRow();
-    if (winnerName) announce("🏁 " + winnerName + " جاوب صح — " + POINTS + " نقطة");
-    else if (reason === "timeout" && item) {
-      announce("⌛ انتهى الوقت — الإجابة: " + (item.tail || item.ar));
-    }
-    try { app.dbSet("quiz/" + r, null).catch(function () {}); } catch (e) {}
     cur = null;
+    if (reason === "timeout" && item && isHost()) {
+      announce("⌛ انتهى الوقت — الإجابة: " + (item.tail || item.ar));
+      nextIn(2000);
+    }
   }
 
   /* ---------- مطابقة الإجابة ---------- */
@@ -141,30 +152,42 @@
       if (best !== meU) return;
       cur.awarded = true;
       var nm = me().name || "عضو";
+      var nd = Object.assign({}, cur.node || {}, {
+        kind: cur.kind, idx: Number((cur.node || {}).idx) || 1, q: cur.kind,
+        id: (cur.node || {}).id || "", startedAt: cur.stamp, endsAt: cur.endsAt,
+        by: (cur.node || {}).by || "", byName: (cur.node || {}).byName || "", winner: meU
+      });
       app.dbGet("users/" + meU + "/points").then(function (p) {
         return app.dbSet("users/" + meU + "/points", (Number(p) || 0) + POINTS);
       }).then(function () {
+        return app.dbSet("quiz/" + roomId, nd);
+      }).then(function () {
         announce("🏁 " + nm + " جاوب صح — " + POINTS + " نقطة");
-        finish("win", cur.item, null);
+        clearRow(); cur = null;
       }).catch(unavailable);
     }).catch(function () {});
   }
 
   /* ---------- بدء/إيقاف ---------- */
-  function start(kind, roomOverride) {
+  function start(kind, roomOverride, idx) {
     var app = A(), roomId = roomOverride || room(), u = me();
     if (!roomId) return say("ادخل غرفة الأول");
     if (u.isGuest) return say("سجّل حساب عشان تشارك في اللعبة");
+    var n = Number(idx) || 1;
+    RUN = { kind: kind, room: roomId, host: u.uid, idx: n, on: true, timer: 0, nextAt: 0 };
     ensureData(kind).then(function (list) {
       var item = list[Math.floor(Math.random() * list.length)];
       var now = app.nowTs();
-      var node = { kind: kind, idx: 1, q: kind, id: item.id || item.c, startedAt: now, endsAt: now + ROUND_MS, by: u.uid, byName: u.name || "" };
+      var node = { kind: kind, idx: n, q: kind, id: item.id || item.c, startedAt: now, endsAt: now + ROUND_MS, by: u.uid, byName: u.name || "", winner: "" };
       return app.dbSet("quiz/" + roomId, node).then(function () { return item; });
     }).catch(unavailable);
   }
   function stop() {
     var app = A(), roomId = room();
     if (!roomId) return;
+    if (RUN && RUN.timer) { clearTimeout(RUN.timer); RUN.timer = 0; }
+    if (RUN) RUN.on = false;
+    RUN = null;
     try { app.dbSet("quiz/" + roomId, null).catch(function () {}); } catch (e) {}
     clearRow(); cur = null; say("اللعبة اتوقفت");
   }
@@ -179,7 +202,14 @@
     watch.unsub = app.onValue(app.dbRef("quiz/" + roomId), function (snap) {
       var q = snap.val();
       if (!q || !q.kind) { clearRow(); cur = null; return; }
-      if (q.winner) return;
+      if (q.winner) {
+        clearRow(); cur = null;
+        if (isHost() && RUN.nextAt !== q.startedAt) {
+          RUN.nextAt = q.startedAt; RUN.kind = q.kind; RUN.idx = Number(q.idx) || 1;
+          nextIn(2000);
+        }
+        return;
+      }
       if (cur && cur.stamp === q.startedAt) return;
       var stamp = q.startedAt;
       ensureData(q.kind).then(function (list) {
@@ -189,14 +219,14 @@
         }
         if (!item) return;
         var S = ST(), keys = Object.keys(S.msgs || {}).sort(function (a, b) { return (S.msgs[a].ts || 0) - (S.msgs[b].ts || 0); });
-        cur = { kind: q.kind, item: item, stamp: stamp, endsAt: q.endsAt, fromKey: keys.length ? keys[keys.length - 1] : "", seen: (function () { var o = {}; for (var z = 0; z < keys.length; z++) o[keys[z]] = 1; return o; })(), claimed: false, awarded: false };
+        cur = { kind: q.kind, item: item, stamp: stamp, endsAt: q.endsAt, node: q, fromKey: keys.length ? keys[keys.length - 1] : "", seen: (function () { var o = {}; for (var z = 0; z < keys.length; z++) o[keys[z]] = 1; return o; })(), claimed: false, awarded: false };
         promptRow(q.kind, item);
         if (tickTimer) clearInterval(tickTimer);
         tickTimer = setInterval(function () {
           if (!cur) { clearInterval(tickTimer); return; }
           scan();
           checkWin();
-          if (Date.now() > cur.endsAt) { finish("timeout", cur.item, null); clearInterval(tickTimer); }
+          if (cur && Date.now() > cur.endsAt) { finish("timeout", cur.item); clearInterval(tickTimer); }
         }, 700);
       }).catch(unavailable);
     }, function () {});
