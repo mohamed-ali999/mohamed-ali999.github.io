@@ -432,3 +432,6 @@ html[data-theme="light"] #sheetProfile [data-psec="info"]::before{background:rgb
 #sheetProfile [data-psec="info"]>*{position:relative;z-index:1}
 #sheetProfile [data-psec="info"] .ptile,#sheetProfile [data-psec="info"] .kv{border-bottom:1px solid rgba(255,255,255,.14)!important}
 html[data-theme="light"] #sheetProfile [data-psec="info"] .ptile,html[data-theme="light"] #sheetProfile [data-psec="info"] .kv{border-bottom:1px solid rgba(0,0,0,.10)!important}
+/* profile sheet in the light theme: light hero and cover, not the dark card */
+html[data-theme="light"] #sheetProfile .profhero,html[data-theme="light"] #sheetProfile #profTop,html[data-theme="light"] #sheetProfile .profcoverwrap{background:#ffffff!important;background-image:none!important;color:var(--txt)!important;border-color:var(--line)!important}
+html[data-theme="light"] #sheetProfile .profname,html[data-theme="light"] #sheetProfile .profrole,html[data-theme="light"] #sheetProfile .profuser,html[data-theme="light"] #sheetProfile .profxpl{color:var(--txt)!important}
