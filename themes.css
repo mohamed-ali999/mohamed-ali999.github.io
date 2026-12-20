@@ -477,3 +477,9 @@ html[data-theme="dark"] .tto-cell{background:#241f38;border-color:#3b3260;color:
 .tto-cell.o{color:#db2777}
 html[data-theme="dark"] .tto-cell.o{color:#f9a8d4}
 .tto-cell.win{background:#ede9fe;border-color:#7c3aed}
+/* عجلة الحظ */
+.wh-wrap{background:#fff}
+.wh-out{text-align:center;font-weight:800;font-size:14px;padding:14px 14px 0;color:#4c1d95}
+.wh-next{text-align:center;font-size:12px;padding:8px 14px 18px;color:#4c1d95;opacity:.75}
+.wh-ico{font-size:20px;line-height:1}
+html[data-theme="dark"] .wh-out,html[data-theme="dark"] .wh-next{color:#ddd6fe}

@@ -423,6 +423,118 @@
     TTO.b = ["", "", "", "", "", "", "", "", ""]; TTO.over = false;
     ttoPaint();
   }
+
+  /* ================= عجلة الحظ اليومية ================= */
+  var WHEEL = [
+    { t: "points", n: 5, label: "+5 نقاط" },
+    { t: "gold", n: 1, label: "+1 ذهب" },
+    { t: "points", n: 10, label: "+10 نقاط" },
+    { t: "none", n: 0, label: "حظ أوفر" },
+    { t: "points", n: 25, label: "+25 نقطة" },
+    { t: "gold", n: 5, label: "+5 ذهب" },
+    { t: "points", n: 50, label: "+50 نقطة" },
+    { t: "points", n: 100, label: "+100 نقطة" }
+  ];
+  var WCOL = ["#7c3aed", "#db2777", "#a78bfa", "#9ca3af", "#7c3aed", "#db2777", "#a78bfa", "#9ca3af"];
+  function wKey() { return "md_wheel_" + (me().uid || "anon"); }
+  function wToday() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function wState() { try { return JSON.parse(localStorage.getItem(wKey()) || "null"); } catch (e) { return null; } }
+  function wSave(o) { try { localStorage.setItem(wKey(), JSON.stringify(o)); } catch (e) {} }
+  function wDraw(ctx, cv, rot, hot) {
+    var R = cv.width / 2, seg = Math.PI * 2 / WHEEL.length;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    for (var i = 0; i < WHEEL.length; i++) {
+      var a0 = rot + i * seg - Math.PI / 2, a1 = a0 + seg;
+      ctx.beginPath(); ctx.moveTo(R, R); ctx.arc(R, R, R - 6, a0, a1); ctx.closePath();
+      ctx.fillStyle = WCOL[i]; ctx.fill();
+      if (hot === i) { ctx.fillStyle = "rgba(255,255,255,.28)"; ctx.fill(); }
+      ctx.save(); ctx.translate(R, R); ctx.rotate(a0 + seg / 2);
+      ctx.fillStyle = "#fff"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+      ctx.fillText(WHEEL[i].label, R - 16, 0); ctx.restore();
+    }
+    ctx.beginPath(); ctx.arc(R, R, 18, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
+    ctx.fillStyle = "#7c3aed"; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("🎡", R, R);
+  }
+  function wNextText() {
+    var d = new Date(); var nx = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 0, 0, 0);
+    return "تيجي تاني بكره " + ("0" + nx.getHours()).slice(-2) + ":" + ("0" + nx.getMinutes()).slice(-2);
+  }
+  function wAward(p) {
+    var app = A(), uid = me().uid;
+    if (!p || p.t === "none" || !p.n) return Promise.resolve(true);
+    var field = p.t === "gold" ? "gold" : "points";
+    return app.dbGet("users/" + uid + "/" + field).then(function (cur) {
+      var base = Number(cur) || 0;
+      return app.dbSet("users/" + uid + "/" + field, base + p.n);
+    }).then(function () { return true; }).catch(function () { return false; });
+  }
+  function wheelOpen() {
+    if (me().isGuest) return say("سجّل حساب عشان تلف العجلة");
+    var sh = sheetShell("wheelSheet", "عجلة الحظ", "🎡");
+    var panel = sh.panel;
+    var st = wState(), spun = st && st.d === wToday();
+    var wrap = elx("div", "gs-canvas wh-wrap");
+    var cv = document.createElement("canvas"); cv.id = "wheelCv"; cv.width = 300; cv.height = 300;
+    wrap.appendChild(cv); panel.appendChild(wrap);
+    var out = elx("div", "wh-out", spun ? "جايزتك النهاردة: " + (st.label || "—") : "عندك لفة واحدة كل يوم");
+    out.id = "whOut"; panel.appendChild(out);
+    var go = elx("button", "btn gs-start", spun ? "لفّيت النهاردة" : "لف العجلة");
+    go.id = "whGo"; if (spun) go.disabled = true;
+    panel.appendChild(go);
+    var nxt = elx("div", "wh-next", spun ? wNextText() : "الفوز بيضاف على نقاطك أو الذهب على طول");
+    panel.appendChild(nxt);
+    var ctx = cv.getContext("2d");
+    var rot = 0;
+    wDraw(ctx, cv, rot, -1);
+    if (spun && typeof st.i === "number") { rot = -st.i * (Math.PI * 2 / WHEEL.length); wDraw(ctx, cv, rot, st.i); }
+    go.onclick = function () {
+      if (go.disabled) return;
+      go.disabled = true; go.textContent = "بتلف…";
+      var idx = Math.floor(Math.random() * WHEEL.length);
+      var seg = Math.PI * 2 / WHEEL.length;
+      var target = Math.PI * 2 * 4 + (Math.PI * 2 - idx * seg - seg / 2);
+      var t0 = Date.now(), dur = 3200;
+      function frame() {
+        var k = Math.min(1, (Date.now() - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        wDraw(ctx, cv, target * e, -1);
+        if (k < 1) requestAnimationFrame(frame);
+        else {
+          wDraw(ctx, cv, target, idx);
+          var p = WHEEL[idx];
+          wAward(p).then(function (ok) {
+            if (!ok) {
+              out.textContent = "مش قادر أسجّل الجايزة دلوقتي — جرّب تاني بعد شوية";
+              go.disabled = false; go.textContent = "لف العجلة";
+              return;
+            }
+            wSave({ d: wToday(), i: idx, label: p.label });
+            out.textContent = "مبروك! " + p.label;
+            go.textContent = "لفّيت النهاردة";
+            nxt.textContent = wNextText();
+            try { A().toast("مبروك! " + p.label); } catch (e) {}
+          });
+        }
+      }
+      requestAnimationFrame(frame);
+    };
+  }
+  function ensureWheelTile() {
+    try {
+      var g = document.querySelector("#sheetMore .grid2");
+      if (!g || document.getElementById("wheelTile")) return;
+      var b = elx("button", "toolbtn");
+      var sp = elx("span", "wh-ico", "🎡");
+      b.appendChild(sp);
+      b.appendChild(elx("span", "", "عجلة الحظ"));
+      b.id = "wheelTile";
+      b.onclick = function () { wheelOpen(); };
+      g.insertBefore(b, g.firstChild);
+    } catch (e) {}
+  }
+  setInterval(function () { try { ensureWheelTile(); } catch (e) {} }, 2000);
+  window.wheelOpen = wheelOpen;
+
   window.snakeOpen = snakeOpen;
   window.ttoOpen = ttoOpen;
 
