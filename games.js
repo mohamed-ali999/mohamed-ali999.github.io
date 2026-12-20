@@ -137,7 +137,7 @@
           if (ts < bestTs) { bestTs = ts; best = u; }
         });
         if (best === uid) {
-          try { app.dbUpdate("users/" + uid, { points: (Number((ST().usersCache[uid] || {}).points) || 0) + POINTS }); } catch (e) {}
+          try { app.dbGet("users/" + uid + "/points").then(function (cur) { return app.dbSet("users/" + uid + "/points", (Number(cur) || 0) + POINTS); }); } catch (e) {}
           finish("win", quiz.item, name);
         }
       }).catch(unavailable);
