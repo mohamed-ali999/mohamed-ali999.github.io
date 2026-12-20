@@ -38,7 +38,14 @@
 
   function lastHumanTs(room) {
     var S = app() || {};
-    var box = (S.msgs || {})[room] || {};
+    var all = S.msgs || {};
+    var box = all[room];
+    if (!box) {
+      /* في النسخة الحالية S.msgs خريطة مسطّحة لرسايل الغرفة الحالية */
+      var flat = {};
+      Object.keys(all).forEach(function (k) { var m = all[k]; if (m && typeof m === "object" && m.ts) flat[k] = m; });
+      box = flat;
+    }
     var best = 0;
     Object.keys(box).forEach(function (k) {
       var m = box[k] || {};
