@@ -450,3 +450,5 @@ html[data-theme="light"] #sheetProfile .profprog,html[data-theme="light"] #sheet
 #msgList .gamesrow .flagimg{width:132px;max-width:70vw;height:auto;border-radius:10px;display:block;margin:6px 0}
 /* profile: no theme block, no password block */
 #sheetProfile #profTheme,#sheetProfile #profPassBox{display:none!important}
+html[data-theme="light"] #sheetProfile [data-psec="info"] .ptile b,html[data-theme="light"] #sheetProfile [data-psec="info"] .kv span:last-child{color:#171226!important}
+html[data-theme="light"] #sheetProfile [data-psec="info"] .ptile span,html[data-theme="light"] #sheetProfile [data-psec="info"] .kv span:first-child{color:#4a4360!important;opacity:1!important}
