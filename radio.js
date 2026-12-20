@@ -1,39 +1,102 @@
-/* Quran radio — Cairo (إذاعة القرآن الكريم من القاهرة) */
+/* Quran radio — live stations + reciter radio (surah by surah) */
 (function(){
-  var STATIONS=[{id:"cairo",name:"إذاعة القرآن الكريم من القاهرة",sub:"بث مباشر",url:"https://stream.radiojar.com/8s5u5tpdtwzuv"}];
-  var LS="md_radio_station";
-  var cur=null, audio=null, built=false;
+  var LIVE=[
+    {id:"cairo",name:"إذاعة القرآن الكريم من القاهرة",sub:"بث مباشر",url:"https://stream.radiojar.com/8s5u5tpdtwzuv"},
+    {id:"khashia",name:"التلاوات الخاشعة",sub:"بث مباشر",url:"https://qurango.net/radio/salma"}
+  ];
+  var SURA=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+  var RECITERS=[
+    {id:"islams",name:"إسلام صبحي",sub:"مرتل · حفص عن عاصم",base:"https://cdn.mp3quran.net/audio/islam-sobhi/r1/",
+     surahs:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,38,41,42,43,44,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114]}
+  ];
+  var LS="md_radio_station", LSI="md_radio_idx";
+  var cur=null, idx=0, audio=null, built=false;
+
   function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
-  function saved(){try{return localStorage.getItem(LS)||STATIONS[0].id}catch(e){return STATIONS[0].id}}
+  function all(){return LIVE.concat(RECITERS)}
+  function byId(id){var a=all();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return LIVE[0]}
+  function saved(){try{return localStorage.getItem(LS)||LIVE[0].id}catch(e){return LIVE[0].id}}
   function save(id){try{localStorage.setItem(LS,id)}catch(e){}}
-  function station(id){for(var i=0;i<STATIONS.length;i++)if(STATIONS[i].id===id)return STATIONS[i];return STATIONS[0]}
+  function savedIdx(){try{var v=parseInt(localStorage.getItem(LSI),10);return isNaN(v)?0:v}catch(e){return 0}}
+  function saveIdx(i){try{localStorage.setItem(LSI,String(i))}catch(e){}}
+  function pad(n){return ("00"+n).slice(-3)}
+  function isRec(s){return !!(s&&s.surahs)}
+  function srcOf(s,i){
+    if(!isRec(s))return s.url;
+    return s.base+pad(s.surahs[i])+".mp3";
+  }
   function ensureAudio(){
     if(audio)return audio;
     audio=document.createElement("audio");
-    audio.id="quranAudio"; audio.preload="none"; audio.loop=true;
+    audio.id="quranAudio"; audio.preload="none";
     audio.style.display="none"; document.body.appendChild(audio);
     audio.addEventListener("playing",function(){paint()});
     audio.addEventListener("pause",function(){paint()});
+    audio.addEventListener("ended",function(){ next(true) });
     audio.addEventListener("error",function(){paint("تعذّر التشغيل — جرّب تاني")});
-    
     return audio;
   }
   function playing(){return !!(audio&&!audio.paused)}
-  function paint(err){
-    var s=station(cur||saved());
-    var st=document.getElementById("radioState"); if(st) st.textContent = err|| (playing()?"شغّال دلوقتي · "+s.name:"متوقف");
-    var b=document.getElementById("radioPlay");
-    if(b){ b.textContent = playing()?"إيقاف":"تشغيل"; b.classList.toggle("on",playing()) }
-    var dot=document.getElementById("radioDot"); if(dot) dot.classList.toggle("on",playing());
+  function nowText(){
+    var s=byId(cur||saved());
+    if(!playing())return "متوقف";
+    if(isRec(s))return "شغّال · سورة "+SURA[s.surahs[idx]-1]+" · "+s.name;
+    return "شغّال دلوقتي · "+s.name;
   }
-  function play(){
-    var s=station(saved()); cur=s.id;
+  function paint(err){
+    var s=byId(cur||saved());
+    var st=document.getElementById("radioState"); if(st) st.textContent=err||nowText();
+    var b=document.getElementById("radioPlay");
+    if(b){ b.textContent=playing()?"إيقاف":"تشغيل"; b.classList.toggle("on",playing()) }
+    var dot=document.getElementById("radioDot"); if(dot) dot.classList.toggle("on",playing());
+    var nav=document.getElementById("radioNav");
+    if(nav) nav.style.display=isRec(s)?"flex":"none";
+    var lab=document.getElementById("radioSura");
+    if(lab) lab.textContent=isRec(s)?("سورة "+SURA[s.surahs[idx]-1]+" · "+(idx+1)+"/"+s.surahs.length):"";
+    [].forEach.call(document.querySelectorAll("#sheetRadio .radrow"),function(r){r.classList.toggle("on",r.getAttribute("data-st")===(cur||saved()))});
+  }
+  function start(autoplay){
+    var s=byId(cur||saved());
     var a=ensureAudio();
-    if(a.dataset.src!==s.url){a.src=s.url;a.dataset.src=s.url}
-    var p=a.play(); if(p&&p.catch)p.catch(function(err){ if(err&&err.name==="NotAllowedError"){paint("دوس تشغيل عشان يبدأ")} else {paint("تعذّر التشغيل — جرّب تاني")} });
+    var src=srcOf(s,idx);
+    if(a.dataset.src!==src){ a.src=src; a.dataset.src=src }
+    if(autoplay===false){ paint(); return }
+    var p=a.play();
+    if(p&&p.catch)p.catch(function(err){
+      if(err&&err.name==="NotAllowedError")paint("دوس تشغيل عشان يبدأ");
+      else paint("تعذّر التشغيل — جرّب تاني");
+    });
     paint();
   }
-  function stop(){ if(audio){audio.pause(); try{audio.currentTime=0}catch(e){}} paint(); }
+  function play(){ start(true) }
+  function stop(){ if(audio){audio.pause(); try{audio.currentTime=0}catch(e){}} paint() }
+  function next(auto){
+    var s=byId(cur||saved());
+    if(!isRec(s))return;
+    idx=(idx+1)%s.surahs.length; saveIdx(idx);
+    start(playing()||auto===true);
+  }
+  function prev(){
+    var s=byId(cur||saved());
+    if(!isRec(s))return;
+    idx=(idx-1+s.surahs.length)%s.surahs.length; saveIdx(idx);
+    start(playing());
+  }
+  function pick(id){
+    cur=id; save(id);
+    var s=byId(id);
+    if(isRec(s)){ idx=savedIdx()%s.surahs.length } else { idx=0 }
+    start(playing());
+    paint();
+  }
+  function row(s){
+    var r=el("div","radrow"+(s.id===(cur||saved())?" on":""));
+    r.setAttribute("data-st",s.id);
+    var nm=el("div","radnm"); nm.appendChild(el("b",null,s.name)); nm.appendChild(el("span",null,s.sub));
+    r.appendChild(nm);
+    r.onclick=function(){ pick(s.id) };
+    return r;
+  }
   function build(){
     if(built)return; built=true;
     var sheet=el("div","sheet"); sheet.id="sheetRadio";
@@ -43,29 +106,26 @@
     var x=el("button","x","✕"); x.type="button"; x.onclick=close; head.appendChild(x);
     panel.appendChild(head);
     var list=el("div","radlist");
-    STATIONS.forEach(function(s){
-      var row=el("div","radrow"+(s.id===saved()?" on":""));
-      row.setAttribute("data-st",s.id);
-      var nm=el("div","radnm"); nm.appendChild(el("b",null,s.name)); nm.appendChild(el("span",null,s.sub));
-      row.appendChild(nm);
-      row.onclick=function(){
-        cur=s.id; save(s.id);
-        [].forEach.call(list.children,function(c){c.classList.toggle("on",c.getAttribute("data-st")===s.id)});
-        if(playing())play(); else paint();
-      };
-      list.appendChild(row);
-    });
+    var h1=el("div","sechead","بث مباشر"); list.appendChild(h1);
+    LIVE.forEach(function(s){ list.appendChild(row(s)) });
+    var h2=el("div","sechead","قُرّاء"); list.appendChild(h2);
+    RECITERS.forEach(function(s){ list.appendChild(row(s)) });
     panel.appendChild(list);
     var now=el("div","radnow"); var dot=el("span","raddot"); dot.id="radioDot"; now.appendChild(dot);
     var st=el("span",null,"متوقف"); st.id="radioState"; now.appendChild(st);
     panel.appendChild(now);
+    var sura=el("div","radsura"); sura.id="radioSura"; panel.appendChild(sura);
     var ctl=el("div","radctl");
     var pb=el("button","radplay","تشغيل"); pb.id="radioPlay"; pb.type="button";
     pb.onclick=function(){ playing()?stop():play() };
-    ctl.appendChild(pb); panel.appendChild(ctl);
+    var nav=el("div","radnav"); nav.id="radioNav";
+    var nx=el("button","radskip","التالي"); nx.type="button"; nx.onclick=function(){next(false)};
+    var pv=el("button","radskip","السابق"); pv.type="button"; pv.onclick=prev;
+    nav.appendChild(pv); nav.appendChild(nx);
+    ctl.appendChild(nav); ctl.appendChild(pb); panel.appendChild(ctl);
     sheet.appendChild(panel); document.body.appendChild(sheet);
     sheet.addEventListener("click",function(e){ if(e.target===sheet) close() });
-    cur=saved(); paint();
+    cur=saved(); idx=savedIdx(); paint();
     setInterval(function(){
       try{ var v=window.__app&&window.__app.voice; if(audio&&v&&v.micOn&&!audio.paused){ audio.volume=0.15 } else if(audio&&audio.volume<1){ audio.volume=1 } }catch(e){}
     },1000);
@@ -82,14 +142,15 @@
   function addEntry(){
     var grid=gridEl();
     if(!grid||document.getElementById("openRadio"))return;
-    var b=el("button","toolbtn","راديو القرآن"); b.id="openRadio"; b.type="button";
+    var b=el("button","toolbtn"); b.id="openRadio"; b.type="button";
+    b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5a11 11 0 0 1 16 0"/><path d="M7 14a7 7 0 0 1 10 0"/><path d="M10 17.4a3 3 0 0 1 4 0"/><circle cx="12" cy="20" r="1"/></svg><span>راديو القرآن</span>';
     b.onclick=function(){ var t=document.getElementById("sheetTools"); if(t)t.classList.remove("open"); open() };
     grid.appendChild(b);
   }
-  function boot(){ addEntry(); }
+  function boot(){ addEntry(); placeInGrid(); }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot); else boot();
   var n=0,t=setInterval(function(){ addEntry(); placeInGrid(); if(++n>40)clearInterval(t) },500);
   try{ new MutationObserver(function(){ placeInGrid() }).observe(document.body,{childList:true,subtree:true}) }catch(e){}
-  document.addEventListener("click",function(e){ if(e.target&&e.target.closest&&e.target.closest("#btnPlus"))setTimeout(placeInGrid,60) },true);
-  window.__quranRadio={open:open,close:close,play:play,stop:stop,isPlaying:playing};
+  document.addEventListener("click",function(e){ if(e.target&&e.target.closest&&e.target.closest("#btnPlus"))setTimeout(function(){addEntry();placeInGrid()},60) },true);
+  window.__quranRadio={open:open,close:close,play:play,stop:stop,next:next,prev:prev,pick:pick,isPlaying:playing};
 })();
