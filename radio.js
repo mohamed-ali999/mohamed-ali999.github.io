@@ -110,10 +110,12 @@
     var x=el("button","x","✕"); x.type="button"; x.onclick=close; head.appendChild(x);
     panel.appendChild(head);
     var list=el("div","radlist");
-    var h1=el("div","sechead","بث مباشر"); list.appendChild(h1);
-    LIVE.forEach(function(s){ list.appendChild(row(s)) });
-    var h2=el("div","sechead","قُرّاء"); list.appendChild(h2);
-    RECITERS.forEach(function(s){ list.appendChild(row(s)) });
+    ["cairo","khashia","abdulrahman","islams","dosari"].forEach(function(id){
+      var st=null, i;
+      for(i=0;i<LIVE.length;i++) if(LIVE[i].id===id) st=LIVE[i];
+      for(i=0;i<RECITERS.length;i++) if(RECITERS[i].id===id) st=RECITERS[i];
+      if(st) list.appendChild(row(st));
+    });
     panel.appendChild(list);
     var now=el("div","radnow"); var dot=el("span","raddot"); dot.id="radioDot"; now.appendChild(dot);
     var st=el("span",null,"متوقف"); st.id="radioState"; now.appendChild(st);
