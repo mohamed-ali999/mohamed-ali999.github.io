@@ -151,8 +151,8 @@
   }
 
   /* ---------- بدء/إيقاف ---------- */
-  function start(kind) {
-    var app = A(), roomId = room(), u = me();
+  function start(kind, roomOverride) {
+    var app = A(), roomId = roomOverride || room(), u = me();
     if (!roomId) return say("ادخل غرفة الأول");
     if (u.isGuest) return say("سجّل حساب عشان تشارك في اللعبة");
     ensureData(kind).then(function (list) {
