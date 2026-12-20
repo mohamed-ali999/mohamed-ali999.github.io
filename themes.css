@@ -344,3 +344,8 @@ html[data-th="light"] #sheetRadio .panel,html[data-th="light"] #sheetStickers .p
 #sheetRadio .radnav{gap:6px!important;margin-bottom:6px!important}
 #sheetRadio .radnow{font-size:11.5px!important;padding:4px 2px!important}
 #sheetRadio .radsura{font-size:11px!important;padding-bottom:4px!important}
+
+/* no copying anywhere; typing fields stay fully usable */
+body{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+input,textarea,select,[contenteditable=""],[contenteditable="true"],[contenteditable="plaintext-only"],.allow-copy{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
+img,video{-webkit-user-drag:none;user-drag:none}
