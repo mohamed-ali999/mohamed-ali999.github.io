@@ -327,3 +327,6 @@ html[data-th] #btnMe{background:var(--th-bar2)!important;border:1px solid var(--
 #dmList .m .bub.bub:not(.msgFeat) .t{color:rgba(36,29,61,.55)!important}
 #dmList .m.mine .bub.bub:not(.msgFeat) .t{color:rgba(255,255,255,.8)!important}
 #dmList .m.mine .bub.bub:not(.msgFeat) .who{color:rgba(255,255,255,.9)!important}
+/* recording bar: the send button must read as enabled */
+#recBar #recStop{background:var(--acc)!important;color:#fff!important;border:0!important;opacity:1!important;font-weight:800}
+#recBar #recStop[disabled]{opacity:1!important;cursor:pointer}
