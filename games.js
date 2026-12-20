@@ -52,6 +52,7 @@
   }
   function promptRow(kind, item) {
     clearRow();
+    if (!isHost()) return;
     var text;
     if (kind === "ayah") {
       text = "📖 أكمل الآية:\n" + (item.head || "") + " …\n(سورة " + item.name + " — الآية " + item.a + ")";
