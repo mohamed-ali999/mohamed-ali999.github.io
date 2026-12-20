@@ -1760,3 +1760,12 @@ html[data-th="redgold"] .sys{background:rgba(10,6,7,.66)!important;border:1px so
 #dmReplyBar #dmReplyText{opacity:.65!important}
 #dmReplyBar #dmReplyCancel{font-size:0!important;padding:0!important;margin:0!important;width:18px!important;height:18px!important;min-width:18px!important;flex:0 0 18px!important;border-radius:50%!important;background:rgba(140,140,150,.22)!important;color:inherit!important;border:0!important;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:none!important}
 #dmReplyBar #dmReplyCancel::after{content:"✕";font-size:10px!important;line-height:1!important;opacity:.8!important}
+/* الإعلان الكبير — مرة واحدة لكل حساب */
+.annOverlay{position:fixed;inset:0;z-index:9999;background:rgba(10,6,22,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:22px}
+.annOverlay.hidden{display:none!important}
+.annCard{width:100%;max-width:360px;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:20px;box-shadow:0 22px 60px rgba(0,0,0,.45);padding:18px 18px 16px;text-align:center;animation:annIn .22s ease-out}
+@keyframes annIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.annHead{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;margin-bottom:6px;color:var(--txt)}
+.annIco{font-size:20px;line-height:1}
+.annBody{font-size:15px;line-height:1.8;white-space:pre-wrap;word-break:break-word;padding:10px 4px 16px;min-height:56px;color:var(--txt)}
+.annOk{width:100%;border:0;border-radius:14px;padding:12px;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(135deg,#8b5cf6,#6d28d9);cursor:pointer;font-family:inherit}
