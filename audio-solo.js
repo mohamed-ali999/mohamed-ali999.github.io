@@ -199,6 +199,29 @@
     openVideo(m[1]);
   }, true);
 
+  /* أي شيت في الموقع بيفتح فوق الفيديو؟ نصغّر الفيديو (والصوت بيكمل) عشان الشيت يبان ويتلمس */
+  function otherSheetOpen() {
+    var list = document.querySelectorAll(".sheet.open");
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === SHEET) continue;
+      var r = list[i].getBoundingClientRect();
+      if (r.width > 10 && r.height > 10) return true;
+    }
+    return false;
+  }
+  var sheetWatcher = 0;
+  function watchSheets() {
+    if (sheetWatcher) return;
+    sheetWatcher = setInterval(function () {
+      try {
+        if (!document.getElementById(SHEET)) return;
+        if (!YT.wrap) return;
+        if (otherSheetOpen()) minimizeVideo();
+      } catch (e) {}
+    }, 400);
+  }
+  watchSheets();
+
   setInterval(function () {
     if (!document.getElementById(SHEET)) return;
     if (barAlive()) stopSongsBar();
