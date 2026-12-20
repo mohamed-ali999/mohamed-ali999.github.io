@@ -281,14 +281,14 @@ html[data-th] #btnMe{background:var(--th-bar2)!important;border:1px solid var(--
 @keyframes gmRise{0%{transform:translate(-92%,58%) scale(.42);opacity:0}55%{opacity:1}100%{transform:none;opacity:1}}
 
 /* ---- attachments sheet: half-height bottom sheet, composer stays usable ---- */
-#sheetStickers{inset:auto 0 0 0;align-items:flex-end;background:transparent;backdrop-filter:none;pointer-events:none;padding-bottom:calc(131px + env(safe-area-inset-bottom))}
+#sheetStickers{inset:auto 0 0 0;align-items:flex-end;background:transparent;backdrop-filter:none;pointer-events:none;padding-bottom:calc(125px + env(safe-area-inset-bottom))}
 #sheetStickers .panel{pointer-events:auto;max-height:48vh;display:flex;flex-direction:column;overflow:hidden;border-radius:18px 18px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.28)}
 #sheetStickers .sheetbody,#sheetStickers #kolobokPane,#sheetStickers .stkgrid{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #sheetStickers .tabbar{flex:0 0 auto}
 #sheetStickers .kbauthors{flex:0 0 auto}
 
 /* ---- Quran radio panel ---- */
-#sheetRadio{inset:auto 0 0 0;align-items:flex-end;background:transparent;backdrop-filter:none;pointer-events:none;padding-bottom:calc(131px + env(safe-area-inset-bottom))}
+#sheetRadio{inset:auto 0 0 0;align-items:flex-end;background:transparent;backdrop-filter:none;pointer-events:none;padding-bottom:calc(125px + env(safe-area-inset-bottom))}
 #sheetRadio .panel{pointer-events:auto;max-height:48vh;display:flex;flex-direction:column;overflow:hidden;border-radius:18px 18px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.28)}
 #sheetRadio .radlist{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
 #sheetRadio .radrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg3);cursor:pointer}
