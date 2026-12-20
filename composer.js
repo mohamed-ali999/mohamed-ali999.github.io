@@ -26,6 +26,32 @@
     paint();
     setInterval(paint,1200);
   }
-  ready(wire);
-  var n=0,t=setInterval(function(){ wire(); if(++n>60)clearInterval(t) },500);
+
+  var GALLERY='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>';
+  function wireDm(){
+    var form=document.getElementById("dmForm"), inp=document.getElementById("dmInput"),
+        send=form&&form.querySelector(".dm-send"), img=document.getElementById("dmImage"),
+        mic=document.getElementById("dmVoice");
+    if(img&&!img.dataset.galWired){ img.dataset.galWired="1"; img.innerHTML=GALLERY; img.setAttribute("aria-label","إرسال صورة"); img.title="إرسال صورة"; }
+    if(!send||!inp||send.dataset.micWired)return;
+    send.dataset.micWired="1";
+    function empty(){ return !String(inp.value||"").trim() }
+    function paint(){
+      var e=empty();
+      send.innerHTML = e?MIC:ARROW;
+      send.classList.toggle("micmode",e);
+      send.setAttribute("aria-label", e?"تسجيل صوتي":"إرسال");
+    }
+    inp.addEventListener("input",paint);
+    inp.addEventListener("keyup",paint);
+    send.addEventListener("click",function(ev){
+      if(!empty())return;
+      ev.preventDefault(); ev.stopPropagation();
+      if(mic)mic.click();
+    },true);
+    paint();
+    setInterval(paint,1200);
+  }
+  ready(function(){wire();wireDm()});
+  var n=0,t=setInterval(function(){ wire(); wireDm(); if(++n>60)clearInterval(t) },500);
 })();
