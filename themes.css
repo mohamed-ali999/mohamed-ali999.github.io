@@ -400,3 +400,16 @@ html,body{overflow-x:hidden!important;overscroll-behavior-x:none!important}
 html body #msgList .m.mine.mine .bub.bub:not(.msgFeat),html body #msgList .m.mine.mine .bub.bub{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important}
 /* profile sheet: drop the bio card, the أوامر/الهدايا tabs and the empty chips row */
 #profBioBlock,#profAchRow,#profTabs [data-ptab="cmds"],#profTabs [data-ptab="gifts"],[data-psec="cmds"],[data-psec="gifts"]{display:none!important}
+/* raise-hand: remove the button and any hand badge */
+#btnHand,.handbadge{display:none!important}
+/* profile sheet: tidy order — photo, name, rank, facts, actions */
+#sheetProfile .profhero{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 10px 8px}
+#sheetProfile .profpic{order:0}
+#sheetProfile .profname{order:1;margin:0;font-size:20px;line-height:1.35}
+#sheetProfile .profrole{order:2;margin:0;font-size:12px;opacity:.85}
+#sheetProfile .profuser,#sheetProfile .profverify,#sheetProfile .profstatus,#sheetProfile #profBadges{order:3;margin:0}
+#sheetProfile .profprog{order:4;margin-top:6px}
+#sheetProfile .profbar{order:5;width:min(320px,100%)}
+#sheetProfile .profxpl{order:6;text-align:center;font-size:12px;opacity:.8;margin:0}
+#sheetProfile .profhero .row{order:7;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 0!important}
+#sheetProfile .tabbar{margin-top:12px}
