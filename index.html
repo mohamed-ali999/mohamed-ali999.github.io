@@ -657,7 +657,6 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
       <div class="row" style="gap:8px;justify-content:center;margin-top:8px">
         <button class="btn tiny" id="profLevelBtn" type="button">التقدّم</button>
         <button class="btn tiny ghost" id="profShopBtn" type="button">المتجر</button>
-        <button class="btn tiny ghost" id="profSocialBtn" type="button">سوشيال</button>
       </div>
     </div>
 
@@ -724,16 +723,6 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
           <div class="err" id="peEmailErr"></div>
           <div class="okmsg" id="peEmailOk"></div>
         </div>
-        <div class="sechead" style="margin-top:12px">سوشيال</div>
-        <div class="hint" style="margin:0 0 6px">لينكاتك انت — بتظهر للي يفتح بروفايلك. سيبها فاضية لو مش عايزها.</div>
-        <label class="tiny">يوتيوب</label>
-        <input id="peSocYoutube" class="field" dir="ltr" maxlength="200" placeholder="https://youtube.com/@..." autocomplete="off">
-        <label class="tiny" style="display:block;margin-top:8px">كيك</label>
-        <input id="peSocKick" class="field" dir="ltr" maxlength="200" placeholder="https://kick.com/..." autocomplete="off">
-        <label class="tiny" style="display:block;margin-top:8px">إنستجرام</label>
-        <input id="peSocInstagram" class="field" dir="ltr" maxlength="200" placeholder="https://instagram.com/..." autocomplete="off">
-        <label class="tiny" style="display:block;margin-top:8px">تيك توك</label>
-        <input id="peSocTiktok" class="field" dir="ltr" maxlength="200" placeholder="https://tiktok.com/@..." autocomplete="off">
         <button class="btn" id="peSave" style="margin-top:10px">حفظ التعديلات</button>
         <div class="err" id="peErr"></div>
         <div class="okmsg" id="peOk"></div>
@@ -784,6 +773,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
       <button data-atab="store">الهدايا والمتجر</button>
       <button data-atab="notifs">الإشعارات</button>
       <button data-atab="settings">إعدادات الموقع</button>
+      <button data-atab="social">سوشيال</button>
       <button data-atab="reports" hidden>البلاغات</button>
     </div>
 
@@ -880,6 +870,21 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
         <div class="acard-b">
           <select id="adminMsgRoom" class="field"></select>
           <div id="adminMsgs" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="adminsec" data-asec="social">
+      <div class="asec-h">سوشيال</div>
+      <div class="acard">
+        <div class="acard-h">لينكات السوشيال<span>دي اللي بتفتح من منيو «سوشيال» عند الأعضاء</span></div>
+        <div class="acard-b">
+          <div class="sechead">يوتيوب</div><input class="field" id="socInYoutube" placeholder="https://youtube.com/@..." autocomplete="off">
+          <div class="sechead">كيك</div><input class="field" id="socInKick" placeholder="https://kick.com/..." autocomplete="off">
+          <div class="sechead">إنستجرام</div><input class="field" id="socInInstagram" placeholder="https://instagram.com/..." autocomplete="off">
+          <div class="sechead">تيك توك</div><input class="field" id="socInTiktok" placeholder="https://tiktok.com/@..." autocomplete="off">
+          <div class="row" style="margin-top:8px"><button class="btn small" id="socSave">حفظ اللينكات</button></div>
+          <div class="okmsg" id="socOk"></div>
         </div>
       </div>
     </div>
@@ -1255,7 +1260,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
       <button class="socTile ig" type="button" data-soc="instagram"><span class="socIco"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.2" fill="currentColor" stroke="none"/></svg></span><b>إنستجرام</b></button>
       <button class="socTile tt" type="button" data-soc="tiktok"><span class="socIco"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M14.2 3h2.9c.3 2.3 1.8 3.8 4 4.1v2.9c-1.5 0-2.9-.5-4-1.3v6.6a5.3 5.3 0 1 1-5.3-5.3c.4 0 .7 0 1 .1v3a2.3 2.3 0 1 0 1.4 2.1z"/></svg></span><b>تيك توك</b></button>
     </div>
-    <div class="hint" id="socHint">سوشيال العضو</div>
+    <div class="hint" id="socHint">تابعنا على السوشيال</div>
   </div>
 </div>
 
@@ -1272,6 +1277,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
       <button class="toolbtn" id="moreProg"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>مستواي</button>
       <button class="toolbtn hidden" id="langBtn"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.8 2.6 14.2 0 17M12 3.5c-2.6 2.8-2.6 14.2 0 17"/></svg></span>English</button>
       <button class="toolbtn hidden" id="moreSettings" style="display:none" aria-hidden="true" tabindex="-1"></button>
+      <button class="toolbtn" id="moreSocial"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.4"/><circle cx="17.5" cy="6" r="2.4"/><circle cx="17.5" cy="18" r="2.4"/><path d="M8.2 10.9l7-3.6M8.2 13.1l7 3.6"/></svg></span>سوشيال</button>
       <button class="toolbtn" id="moreLogout"><span>⎋</span>خروج</button><div style="padding:10px 4px 2px;text-align:center;font-size:11px;opacity:.65;line-height:1.6">صور الهدايا: Noto Animated Emoji © Google، رخصة CC BY 4.0 · الأصوات: Kenney (CC0) · سمايلات: Kolobok emoticons © their authors — <a href="https://en.kolobok.us/" target="_blank" rel="noopener">kolobok.us</a>
     </div>
     <div class="sechead">حسابي</div>
@@ -1568,7 +1574,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
 </div>
 
 <script src="frames-media.js?v=18"></script>
-<script type="module" src="core.abd12a59.js?v=1"></script>
+<script type="module" src="core.be7fbbac.js?v=1"></script>
 <script>
 (function(){
  function hdrh(){try{var h=document.querySelector('#appScreen .topbar')||document.querySelector('.topbar');var v=(h&&h.offsetHeight)||0;document.documentElement.style.setProperty('--hdrh',(v?Math.round(v):0)+'px')}catch(e){}}
