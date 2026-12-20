@@ -103,7 +103,7 @@
     b.type = "button";
     b.title = "رجّع الفيديو";
     b.style.cssText = "position:fixed;left:12px;bottom:104px;width:54px;height:54px;border-radius:50%;border:0;" +
-      "z-index:9000;background:rgba(20,18,30,.95);color:#fff;display:flex;align-items:center;justify-content:center;" +
+      "z-index:59;background:rgba(20,18,30,.95);color:#fff;display:flex;align-items:center;justify-content:center;" +
       "box-shadow:0 8px 24px rgba(0,0,0,.5);padding:0";
     var ic = document.createElement("span");
     ic.textContent = "\u25b6";
