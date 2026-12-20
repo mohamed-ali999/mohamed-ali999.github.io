@@ -58,7 +58,7 @@ try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){if(e.
 <title>شات قروب العواطلية</title>
 
 
-<style>html{background:#0f0a1f}html[data-theme="light"]{background:#f7f6fb}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}#bootSplash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0f0a1f;color:#fff}html[data-theme="light"] #bootSplash{background:#f7f6fb;color:#1a1330}body.booting #authScreen,body.booting #appScreen{visibility:hidden!important}body:not(.booting) #bootSplash{display:none}.bs-logo-img{width:58px;height:58px;border-radius:16px;object-fit:contain}.bs-name{font-size:15px;font-weight:900}.bs-spin{width:26px;height:26px;border-radius:50%;border:3px solid rgba(139,92,246,.25);border-top-color:#8b5cf6;animation:bsSpin .8s linear infinite}@keyframes bsSpin{to{transform:rotate(360deg)}}#bootFail{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;background:#0f0a1f;color:#fff;font:14px/1.7 system-ui,Tahoma,sans-serif;text-align:center;padding:24px}</style><link rel="stylesheet" href="app.c9ae04aa.css?v=wall59" onerror="var f=document.getElementById('bootFail');if(f){f.style.display='flex';f.textContent='مش قادر أحمّل ملفات الموقع — اتأكد من النت وجرّب تحديث الصفحة.'}">
+<style>html{background:#0f0a1f}html[data-theme="light"]{background:#f7f6fb}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}#bootSplash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0f0a1f;color:#fff}html[data-theme="light"] #bootSplash{background:#f7f6fb;color:#1a1330}body.booting #authScreen,body.booting #appScreen{visibility:hidden!important}body:not(.booting) #bootSplash{display:none}.bs-logo-img{width:58px;height:58px;border-radius:16px;object-fit:contain}.bs-name{font-size:15px;font-weight:900}.bs-spin{width:26px;height:26px;border-radius:50%;border:3px solid rgba(139,92,246,.25);border-top-color:#8b5cf6;animation:bsSpin .8s linear infinite}@keyframes bsSpin{to{transform:rotate(360deg)}}#bootFail{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;background:#0f0a1f;color:#fff;font:14px/1.7 system-ui,Tahoma,sans-serif;text-align:center;padding:24px}</style><link rel="stylesheet" href="app.c9ae04aa.css?v=wall60" onerror="var f=document.getElementById('bootFail');if(f){f.style.display='flex';f.textContent='مش قادر أحمّل ملفات الموقع — اتأكد من النت وجرّب تحديث الصفحة.'}">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -773,6 +773,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
       <button data-atab="store">الهدايا والمتجر</button>
       <button data-atab="notifs">الإشعارات</button>
       <button data-atab="settings">إعدادات الموقع</button>
+      <button data-atab="social">سوشيال</button>
       <button data-atab="reports" hidden>البلاغات</button>
     </div>
 
@@ -869,6 +870,21 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
         <div class="acard-b">
           <select id="adminMsgRoom" class="field"></select>
           <div id="adminMsgs" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="adminsec" data-asec="social">
+      <div class="asec-h">سوشيال</div>
+      <div class="acard">
+        <div class="acard-h">لينكات السوشيال<span>دي اللي بتفتح من منيو «سوشيال» عند الأعضاء</span></div>
+        <div class="acard-b">
+          <div class="sechead">يوتيوب</div><input class="field" id="socInYoutube" placeholder="https://youtube.com/@..." autocomplete="off">
+          <div class="sechead">كيك</div><input class="field" id="socInKick" placeholder="https://kick.com/..." autocomplete="off">
+          <div class="sechead">إنستجرام</div><input class="field" id="socInInstagram" placeholder="https://instagram.com/..." autocomplete="off">
+          <div class="sechead">تيك توك</div><input class="field" id="socInTiktok" placeholder="https://tiktok.com/@..." autocomplete="off">
+          <div class="row" style="margin-top:8px"><button class="btn small" id="socSave">حفظ اللينكات</button></div>
+          <div class="okmsg" id="socOk"></div>
         </div>
       </div>
     </div>
@@ -1234,6 +1250,20 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
   </div>
 </div>
 
+<!-- ===================== سوشيال ===================== -->
+<div class="sheet" id="sheetSocial">
+  <div class="panel">
+    <div class="phead"><h3>سوشيال</h3><button class="x" data-close="sheetSocial">✕</button></div>
+    <div class="socgrid">
+      <button class="socTile yt" type="button" data-soc="youtube"><span class="socIco"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><rect x="2" y="5.5" width="20" height="13" rx="4"/><path d="M10 9.3l5.6 2.7L10 14.7z" fill="#fff"/></svg></span><b>يوتيوب</b></button>
+      <button class="socTile kick" type="button" data-soc="kick"><span class="socIco"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M5 4h4.2v6.2L14.6 4H20l-6.4 8L20 20h-5.4l-5.4-6.2V20H5z"/></svg></span><b>كيك</b></button>
+      <button class="socTile ig" type="button" data-soc="instagram"><span class="socIco"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.2" fill="currentColor" stroke="none"/></svg></span><b>إنستجرام</b></button>
+      <button class="socTile tt" type="button" data-soc="tiktok"><span class="socIco"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M14.2 3h2.9c.3 2.3 1.8 3.8 4 4.1v2.9c-1.5 0-2.9-.5-4-1.3v6.6a5.3 5.3 0 1 1-5.3-5.3c.4 0 .7 0 1 .1v3a2.3 2.3 0 1 0 1.4 2.1z"/></svg></span><b>تيك توك</b></button>
+    </div>
+    <div class="hint" id="socHint">تابعنا على السوشيال</div>
+  </div>
+</div>
+
 <!-- ===================== الخيارات ===================== -->
 <div class="sheet" id="sheetMore">
   <div class="panel">
@@ -1247,6 +1277,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
       <button class="toolbtn" id="moreProg"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>مستواي</button>
       <button class="toolbtn hidden" id="langBtn"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.8 2.6 14.2 0 17M12 3.5c-2.6 2.8-2.6 14.2 0 17"/></svg></span>English</button>
       <button class="toolbtn hidden" id="moreSettings" style="display:none" aria-hidden="true" tabindex="-1"></button>
+      <button class="toolbtn" id="moreSocial"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.4"/><circle cx="17.5" cy="6" r="2.4"/><circle cx="17.5" cy="18" r="2.4"/><path d="M8.2 10.9l7-3.6M8.2 13.1l7 3.6"/></svg></span>سوشيال</button>
       <button class="toolbtn" id="moreLogout"><span>⎋</span>خروج</button><div style="padding:10px 4px 2px;text-align:center;font-size:11px;opacity:.65;line-height:1.6">صور الهدايا: Noto Animated Emoji © Google، رخصة CC BY 4.0 · الأصوات: Kenney (CC0) · سمايلات: Kolobok emoticons © their authors — <a href="https://en.kolobok.us/" target="_blank" rel="noopener">kolobok.us</a>
     </div>
     <div class="sechead">حسابي</div>
@@ -1543,7 +1574,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
 </div>
 
 <script src="frames-media.js?v=18"></script>
-<script type="module" src="core.0d47f8c7.js?v=1"></script>
+<script type="module" src="core.ce93c579.js?v=1"></script>
 <script>
 (function(){
  function hdrh(){try{var h=document.querySelector('#appScreen .topbar')||document.querySelector('.topbar');var v=(h&&h.offsetHeight)||0;document.documentElement.style.setProperty('--hdrh',(v?Math.round(v):0)+'px')}catch(e){}}

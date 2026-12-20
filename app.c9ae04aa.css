@@ -1769,3 +1769,14 @@ html[data-th="redgold"] .sys{background:rgba(10,6,7,.66)!important;border:1px so
 .annIco{font-size:20px;line-height:1}
 .annBody{font-size:15px;line-height:1.8;white-space:pre-wrap;word-break:break-word;padding:10px 4px 16px;min-height:56px;color:var(--txt)}
 .annOk{width:100%;border:0;border-radius:14px;padding:12px;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(135deg,#8b5cf6,#6d28d9);cursor:pointer;font-family:inherit}
+/* سوشيال */
+.socgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 12px 6px}
+.socTile{aspect-ratio:1/1;border:0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-family:inherit;font-size:13.5px;font-weight:800;color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.16);transition:transform .12s ease,opacity .12s ease}
+.socTile:active{transform:scale(.97)}
+.socTile .socIco{display:flex;align-items:center;justify-content:center;opacity:.96}
+.socTile.yt{background:linear-gradient(135deg,#ff5a5a,#c4302b)}
+.socTile.kick{background:linear-gradient(135deg,#8dff5c,#2fbf12);color:#0d2404}
+.socTile.ig{background:linear-gradient(135deg,#f9ce34,#ee2a7b 55%,#6228d7)}
+.socTile.tt{background:linear-gradient(135deg,#1c1c1c,#000);color:#fff}
+.socTile.off{opacity:.55}
+#sheetSocial .hint{text-align:center;padding:2px 12px 14px;font-size:11.5px;opacity:.6}
