@@ -56,24 +56,25 @@
     var n = S && S.settings && String(S.settings.botName || "").trim();
     return n || "عواطلي باشا (بوت)";
   }
-  function botSay(type, text, meta) {
+  function botSay(type, text, meta, who) {
     var app = A(), roomId = room();
     if (!app || !roomId) return;
-    var rec = { uid: "bot_games", name: botName(), role: "bot", color: "#f59e0b", type: type || "sys", bot: 1, text: String(text || ""), ts: app.nowTs() };
+    var rec = { uid: "bot_games", name: String(who || botName()), role: "bot", color: "#f59e0b", type: type || "sys", bot: 1, text: String(text || ""), ts: app.nowTs() };
     if (meta) rec.meta = meta;
     try { app.push(app.dbRef("rooms/" + roomId + "/messages"), rec).catch(function () {}); } catch (e) {}
   }
   function promptRow(kind, item) {
     clearRow();
     if (!isHost()) return;
+    var who = kind === "ayah" ? "أكمل الآية" : "خمن الدولة";
     if (kind === "ayah") {
-      botSay("sys", "📖 أكمل الآية:\n" + (item.head || "") + " …\n(سورة " + item.name + " — الآية " + item.a + ")");
+      botSay("sys", "📖 أكمل الآية:\n" + (item.head || "") + " …\n(سورة " + item.name + " — الآية " + item.a + ")", null, who);
       return;
     }
     var url = "assets/flags/" + item.c + ".svg";
-    botSay("image", "", { src: url, flag: item.c });
+    botSay("image", "", { src: url, flag: item.c }, who);
     setTimeout(function () {
-      botSay("sys", "اكتب اسم الدولة في الشات");
+      botSay("sys", "اكتب اسم الدولة في الشات", null, who);
     }, 400);
   }
 
