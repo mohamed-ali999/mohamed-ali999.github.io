@@ -71,7 +71,9 @@
     audio.addEventListener("playing",function(){paint()});
     audio.addEventListener("pause",function(){paint()});
     audio.addEventListener("ended",function(){ next(true) });
-    audio.addEventListener("error",function(){paint("تعذّر التشغيل — جرّب تاني")});
+    audio.addEventListener("error",function(){try{audio.dataset.src=""}catch(e){}paint("تعذّر التشغيل — دوس تشغيل تاني")});
+    audio.addEventListener("waiting",function(){if(!playing())return;paint("بيحمّل…")});
+    audio.addEventListener("stalled",function(){paint("بيحمّل… (الشبكة بطيئة)")});
     return audio;
   }
   function playing(){return !!(audio&&!audio.paused)}
@@ -98,8 +100,9 @@
     var s=byId(cur||saved());
     var a=ensureAudio();
     var src=srcOf(s,idx);
-    if(a.dataset.src!==src){ a.src=src; a.dataset.src=src }
+    if(a.dataset.src!==src){ a.src=src; a.dataset.src=src; try{a.preload=(s&&s.tracks)?"metadata":"none"}catch(e){} }
     if(autoplay===false){ paint(); return }
+    if(s&&s.tracks)paint("بيحمّل…");
     var p=a.play();
     if(p&&p.catch)p.catch(function(err){
       if(err&&err.name==="NotAllowedError")paint("دوس تشغيل عشان يبدأ");
