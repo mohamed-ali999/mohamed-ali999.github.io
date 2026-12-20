@@ -435,3 +435,7 @@ html[data-theme="light"] #sheetProfile [data-psec="info"] .ptile,html[data-theme
 /* profile sheet in the light theme: light hero and cover, not the dark card */
 html[data-theme="light"] #sheetProfile .profhero,html[data-theme="light"] #sheetProfile #profTop,html[data-theme="light"] #sheetProfile .profcoverwrap{background:#ffffff!important;background-image:none!important;color:var(--txt)!important;border-color:var(--line)!important}
 html[data-theme="light"] #sheetProfile .profname,html[data-theme="light"] #sheetProfile .profrole,html[data-theme="light"] #sheetProfile .profuser,html[data-theme="light"] #sheetProfile .profxpl{color:var(--txt)!important}
+html[data-theme="light"] #sheetProfile .profname{color:#171226!important;-webkit-text-fill-color:#171226!important;background:none!important;text-shadow:none!important}
+html[data-theme="light"] #sheetProfile .profrole{color:#5b5470!important}
+html[data-theme="light"] #sheetProfile .profuser,html[data-theme="light"] #sheetProfile .profxpl{color:#5b5470!important}
+html[data-theme="light"] #sheetProfile #profCover{background:#f1eefb!important;background-image:none!important}
