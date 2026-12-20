@@ -112,7 +112,6 @@
       var k = keys[i];
       if (cur.seen[k]) continue;
       cur.seen[k] = 1;
-      try { (window.__scanLog = window.__scanLog || []).push({ k: k, uid: String(m.uid || "").slice(0, 6), type: m.type, txt: String(m.text || "").slice(0, 30), ok: accepts(cur.item, cur.kind, m.text) }); if (window.__scanLog.length > 20) window.__scanLog.shift(); } catch (e) {}
       var m = S.msgs[k] || {};
       if (!m.text || m.uid === me().uid) continue;
       if (m.type && m.type !== "text") continue;
@@ -126,7 +125,7 @@
     var app = A(), roomId = room(), quiz = cur;
     if (!quiz || quiz.claimed) return;
     quiz.claimed = true;
-    var path = "rooms/" + roomId + "/quiz/claims/" + uid;
+    var path = "quiz/" + roomId + "/claims/" + uid;
     try {
       app.dbSet(path, app.nowTs()).then(function () {
         /* أول إدعاء زمنيًا يفوز */
