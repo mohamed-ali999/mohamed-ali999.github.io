@@ -112,6 +112,7 @@
       var k = keys[i];
       if (cur.seen[k]) continue;
       cur.seen[k] = 1;
+      try { (window.__scanLog = window.__scanLog || []).push({ k: k, uid: String(m.uid || "").slice(0, 6), type: m.type, txt: String(m.text || "").slice(0, 30), ok: accepts(cur.item, cur.kind, m.text) }); if (window.__scanLog.length > 20) window.__scanLog.shift(); } catch (e) {}
       var m = S.msgs[k] || {};
       if (!m.text || m.uid === me().uid) continue;
       if (m.type && m.type !== "text") continue;
@@ -539,5 +540,5 @@
   window.snakeOpen = snakeOpen;
   window.ttoOpen = ttoOpen;
 
-  window.__games = { command: command, start: start, stop: stop, watch: watch, norm: norm, accepts: accepts };
+  window.__games = { command: command, start: start, stop: stop, watch: watch, norm: norm, accepts: accepts, dbg: function () { return { hasCur: !!cur, stamp: cur && cur.stamp, claimed: cur && cur.claimed, seen: cur ? Object.keys(cur.seen || {}).length : 0, kind: cur && cur.kind, msgs: Object.keys((ST() || {}).msgs || {}).length, log: window.__scanLog || [] }; } };
 })();
