@@ -255,7 +255,7 @@ html[data-th] #btnMe{background:var(--th-bar2)!important;border:1px solid var(--
 
 /* ===== shop: real previews for the message-box designs + tabs that never clip ===== */
 #shopTabs{flex-wrap:wrap;overflow:visible}
-#sheetShop .sprev .bub.feat-art{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:86px;min-height:0;padding:0;overflow:hidden;border-radius:12px}
-#sheetShop .sprev .bub.feat-art::before{content:"";position:absolute;inset:0;background:var(--art-frame) center/100% 100% no-repeat;border-radius:12px;z-index:0}
-#sheetShop .sprev .pvart{position:relative;z-index:1;display:block;width:52px;height:52px}
-#sheetShop .sprev .pvart::after,#sheetShop .sprev .pvart::before{display:block;content:"";width:52px;height:52px;background-repeat:no-repeat;background-position:center;background-size:contain}
+#shopView .sprev .bub.feat-art{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:86px;min-height:0;padding:0;overflow:hidden;border-radius:12px}
+#shopView .sprev .bub.feat-art::before{content:"";position:absolute;inset:0;background:var(--art-frame) center/100% 100% no-repeat;border-radius:12px;z-index:0}
+#shopView .sprev .pvart{position:relative;z-index:1;display:block;width:52px;height:52px}
+#shopView .sprev .pvart::after,#shopView .sprev .pvart::before{display:block;content:"";width:52px;height:52px;background-repeat:no-repeat;background-position:center;background-size:contain}
