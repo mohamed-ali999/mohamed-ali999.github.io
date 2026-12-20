@@ -444,3 +444,7 @@ html[data-theme="light"] #sheetProfile .profuser{color:#3b3450!important;font-si
 html[data-theme="light"] #sheetProfile .profhero::before{background:none!important;background-image:none!important}
 html[data-theme="light"] #sheetProfile .profuser{font-weight:600!important}
 html[data-theme="light"] #sheetProfile .profprog,html[data-theme="light"] #sheetProfile .profprog span{color:#3b3450!important;opacity:1!important}
+/* room quiz rows */
+#msgList .gamesrow .bub{background:transparent!important;border:1px solid var(--line)!important;padding:8px 10px!important;max-width:88%!important}
+#msgList .gamesrow .who{font-weight:800;color:var(--acc2)}
+#msgList .gamesrow .flagimg{width:132px;max-width:70vw;height:auto;border-radius:10px;display:block;margin:6px 0}
