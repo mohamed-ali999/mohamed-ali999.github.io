@@ -122,27 +122,29 @@
     }
   }
   function claimWin(uid, name) {
-    var app = A(), roomId = room(), quiz = cur;
-    if (!quiz || quiz.claimed) return;
-    quiz.claimed = true;
-    var path = "quiz/" + roomId + "/claims/" + uid;
-    try {
-      app.dbSet(path, app.nowTs()).then(function () {
-        /* أول إدعاء زمنيًا يفوز */
-        return app.dbGet("rooms/" + roomId + "/quiz/claims");
-      }).then(function (claims) {
-        claims = claims || {};
-        var best = null, bestTs = Infinity;
-        Object.keys(claims).forEach(function (u) {
-          var ts = Number(claims[u]) || 0;
-          if (ts < bestTs) { bestTs = ts; best = u; }
-        });
-        if (best === uid) {
-          try { app.dbGet("users/" + uid + "/points").then(function (cur) { return app.dbSet("users/" + uid + "/points", (Number(cur) || 0) + POINTS); }); } catch (e) {}
-          finish("win", quiz.item, name);
-        }
+    var app = A(), roomId = room();
+    if (!cur) return;
+    try { app.dbSet("quiz/" + roomId + "/claims/" + uid, app.nowTs()); } catch (e) {}
+  }
+  /* صاحب الإجابة الصح هو اللي بيكتب نقاطه بنفسه (القواعد بتسمح له بحسابه بس) */
+  function checkWin() {
+    if (!cur || cur.awarded) return;
+    var app = A(), roomId = room(), meU = me().uid;
+    if (!meU) return;
+    app.dbGet("quiz/" + roomId + "/claims").then(function (c) {
+      if (!cur || cur.awarded || !c) return;
+      var best = null, bestTs = Infinity;
+      Object.keys(c).forEach(function (u) { var t = Number(c[u]) || 0; if (t < bestTs) { bestTs = t; best = u; } });
+      if (best !== meU) return;
+      cur.awarded = true;
+      var nm = me().name || "عضو";
+      app.dbGet("users/" + meU + "/points").then(function (p) {
+        return app.dbSet("users/" + meU + "/points", (Number(p) || 0) + POINTS);
+      }).then(function () {
+        announce("🏁 " + nm + " جاوب صح — " + POINTS + " نقطة");
+        finish("win", cur.item, null);
       }).catch(unavailable);
-    } catch (e) { unavailable(); }
+    }).catch(function () {});
   }
 
   /* ---------- بدء/إيقاف ---------- */
@@ -184,12 +186,13 @@
         }
         if (!item) return;
         var S = ST(), keys = Object.keys(S.msgs || {}).sort(function (a, b) { return (S.msgs[a].ts || 0) - (S.msgs[b].ts || 0); });
-        cur = { kind: q.kind, item: item, stamp: stamp, endsAt: q.endsAt, fromKey: keys.length ? keys[keys.length - 1] : "", seen: (function () { var o = {}; for (var z = 0; z < keys.length; z++) o[keys[z]] = 1; return o; })(), claimed: false };
+        cur = { kind: q.kind, item: item, stamp: stamp, endsAt: q.endsAt, fromKey: keys.length ? keys[keys.length - 1] : "", seen: (function () { var o = {}; for (var z = 0; z < keys.length; z++) o[keys[z]] = 1; return o; })(), claimed: false, awarded: false };
         promptRow(q.kind, item);
         if (tickTimer) clearInterval(tickTimer);
         tickTimer = setInterval(function () {
           if (!cur) { clearInterval(tickTimer); return; }
           scan();
+          checkWin();
           if (Date.now() > cur.endsAt) { finish("timeout", cur.item, null); clearInterval(tickTimer); }
         }, 700);
       }).catch(unavailable);
