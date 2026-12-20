@@ -284,3 +284,19 @@ html[data-th] #btnMe{background:var(--th-bar2)!important;border:1px solid var(--
 #sheetStickers .sheetbody,#sheetStickers #kolobokPane,#sheetStickers .stkgrid{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #sheetStickers .tabbar{flex:0 0 auto}
 #sheetStickers .kbauthors{flex:0 0 auto}
+
+/* ---- Quran radio panel ---- */
+#sheetRadio{inset:auto 0 0 0;align-items:flex-end;background:transparent;backdrop-filter:none;pointer-events:none;padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+#sheetRadio .panel{pointer-events:auto;max-height:48vh;display:flex;flex-direction:column;overflow:hidden;border-radius:18px 18px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.28)}
+#sheetRadio .radlist{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+#sheetRadio .radrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg3);cursor:pointer}
+#sheetRadio .radrow.on{border-color:var(--acc);box-shadow:0 0 0 2px rgba(139,92,246,.25) inset}
+#sheetRadio .radnm{display:flex;flex-direction:column;line-height:1.3}
+#sheetRadio .radnm b{font-size:13.5px;font-weight:800}
+#sheetRadio .radnm span{font-size:11px;opacity:.7}
+#sheetRadio .radnow{display:flex;align-items:center;gap:8px;font-size:12px;padding:8px 2px;opacity:.9}
+#sheetRadio .raddot{width:8px;height:8px;border-radius:50%;background:#8b8b9a}
+#sheetRadio .raddot.on{background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.25)}
+#sheetRadio .radctl{flex:0 0 auto;padding-top:6px}
+#sheetRadio .radplay{width:100%;border:0;border-radius:14px;padding:12px;font-weight:900;font-size:14px;background:var(--acc);color:#fff}
+#sheetRadio .radplay.on{background:var(--err)}
