@@ -12,9 +12,10 @@
     audio=document.createElement("audio");
     audio.id="quranAudio"; audio.preload="none"; audio.loop=true;
     audio.style.display="none"; document.body.appendChild(audio);
-    audio.addEventListener("playing",paint);
-    audio.addEventListener("pause",paint);
+    audio.addEventListener("playing",function(){paint()});
+    audio.addEventListener("pause",function(){paint()});
     audio.addEventListener("error",function(){paint("تعذّر التشغيل — جرّب تاني")});
+    
     return audio;
   }
   function playing(){return !!(audio&&!audio.paused)}
