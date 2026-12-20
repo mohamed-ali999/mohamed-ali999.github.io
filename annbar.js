@@ -63,11 +63,41 @@
     imp("color", t.txt);
   }
 
-  function render(ann) {
+  var SHOW_MS = 30000;
+  var KEY_SEEN = "md_ann_seen", KEY_AT = "md_ann_at";
+  var hideTimer = null;
+  function annKey(a) {
+    return [String((a && a.text) || ""), String((a && a.ts) || ""), String((a && a.by) || "")].join("|");
+  }
+  function store(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+  function read(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+  function hideNow(seenKey) {
+    var bar = document.getElementById("annBar");
+    if (bar) { bar.classList.add("hidden"); bar.innerHTML = ""; }
+    if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+    if (seenKey) store(KEY_SEEN, seenKey);
+  }
+  function render(ann, force) {
     var bar = document.getElementById("annBar");
     if (!bar) return;
     var text = String((ann && ann.text) || "").trim();
     if (!text) { bar.classList.add("hidden"); bar.innerHTML = ""; return; }
+    var key = annKey(ann);
+    if (!force) {
+      if (read(KEY_SEEN) === key) { bar.classList.add("hidden"); bar.innerHTML = ""; return; }
+      var at = Number(read(KEY_AT) || 0);
+      if (at && String(read(KEY_AT + "_k")) === key) {
+        var left = SHOW_MS - (Date.now() - at);
+        if (left <= 0) { hideNow(key); return; }
+      } else {
+        store(KEY_AT, String(Date.now()));
+        store(KEY_AT + "_k", key);
+        var left0 = SHOW_MS;
+      }
+    } else {
+      store(KEY_AT, String(Date.now()));
+      store(KEY_AT + "_k", key);
+    }
     lastAnn = ann;
     var by = ann && ann.by ? String(ann.by) : "";
     var au = by ? (authorOf(by) || {}) : {};
@@ -126,6 +156,12 @@
     if (x) x.style.display = "none";
     hideModal();
     try { localStorage.removeItem("md_ann_dismiss"); } catch (e) {}
+
+    var at2 = Number(read(KEY_AT) || Date.now());
+    var remain = Math.max(500, SHOW_MS - (Date.now() - at2));
+    if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+    hideTimer = setTimeout(function () { hideNow(key); }, remain);
+    bar.onclick = function (e) { e.stopPropagation(); hideNow(key); };
   }
 
   function watchSettings() {
@@ -146,7 +182,7 @@
 
   window.__annbarPreview = function (t, by) {
     var S = window.__app || {};
-    render({ text: t, by: by || ((S.prof || {}).uid || "") });
+    render({ text: t, by: by || ((S.prof || {}).uid || "") }, true);
   };
 
   setInterval(function () { try { watchSettings(); hideModal(); } catch (e) {} }, 1200);
