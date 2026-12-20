@@ -392,3 +392,8 @@ html[data-theme] .guest-off.guest-off,#appScreen .guest-off.guest-off,.guest-off
 #msgList .m .bub,#msgList .m.mine .bub{background:transparent!important;border:0!important;box-shadow:none!important;min-width:0!important;max-width:100%!important}
 html[data-theme="light"] #msgList .m .bub,html[data-theme="light"] #msgList .m.mine .bub{background:transparent!important;border:0!important;box-shadow:none!important}
 #msgList .m .bub .txt,#msgList .m .bub .t{white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:break-word!important;max-width:100%!important}
+/* room bubbles: force no fill over the settings-driven bubble colour */
+html body #msgList .m .bub.bub,html body #msgList .m.mine .bub.bub{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;min-width:0!important;max-width:100%!important}
+/* swipe-to-reply must not pan the chat sideways */
+#msgList,#dmList{overflow-x:hidden!important;overscroll-behavior-x:none!important;touch-action:pan-y!important}
+html,body{overflow-x:hidden!important;overscroll-behavior-x:none!important}
