@@ -31,7 +31,7 @@
   function solo(keep) { pauseOthers(keep); stopSongsBar(); }
   document.addEventListener("play", function (ev) { solo(ev.target); }, true);
 
-  var YT = { vid: "", wrap: null, mini: null };
+  var YT = { vid: "", wrap: null, mini: null, fit: null };
   function holdBox() {
     var h = document.getElementById("ytvHold");
     if (!h) {
@@ -43,6 +43,7 @@
     return h;
   }
   function killVideo() {
+    if (YT.fit) { try { window.removeEventListener("resize", YT.fit); } catch (e) {} YT.fit = null; }
     var w = YT.wrap;
     if (w) {
       var f = w.querySelector("iframe");
@@ -89,20 +90,40 @@
     if (!YT.wrap) return;
     var old = document.getElementById(SHEET);
     if (old) { try { old.remove(); } catch (e) {} }
+    if (YT.fit) { try { window.removeEventListener("resize", YT.fit); } catch (e) {} YT.fit = null; }
     var sh = document.createElement("div");
-    sh.className = "sheet full open";
     sh.id = SHEET;
-    sh.innerHTML = '<div class="panel glass"><div class="phead"><h3>فيديو يوتيوب</h3>' +
-      '<button class="x" id="ytvMin" aria-label="تصغير" title="تصغير" style="margin-inline-end:6px">ـ</button>' +
-      '<button class="x" id="ytvClose" aria-label="إغلاق">✕</button></div></div>';
-    var panel = sh.querySelector(".panel");
-    panel.appendChild(YT.wrap);
+    sh.style.cssText = "position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.80)";
+    var box = document.createElement("div");
+    box.id = "ytvBox";
+    box.style.cssText = "position:relative;width:100%;background:#000;overflow:hidden";
+    sh.appendChild(box);
+    YT.wrap.style.cssText = "position:absolute;inset:0;width:100%;height:100%;background:#000;border-radius:0";
+    box.appendChild(YT.wrap);
+    var bar = document.createElement("div");
+    bar.style.cssText = "position:absolute;top:8px;left:8px;display:flex;gap:8px;z-index:4";
+    function mkBtn(txt, title, fn) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = txt; b.title = title; b.setAttribute("aria-label", title);
+      b.style.cssText = "width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.62);color:#fff;" +
+        "font:700 15px/1 Cairo,sans-serif;display:flex;align-items:center;justify-content:center;" +
+        "box-shadow:0 2px 10px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)";
+      b.onclick = function (e) { e.stopPropagation(); fn(); };
+      return b;
+    }
+    bar.appendChild(mkBtn("\u2715", "إغلاق", closeVideo));
+    bar.appendChild(mkBtn("\u0640", "تصغير", minimizeVideo));
+    box.appendChild(bar);
     document.body.appendChild(sh);
     if (YT.mini) { try { YT.mini.remove(); } catch (e) {} YT.mini = null; }
-    var mn = sh.querySelector("#ytvMin");
-    if (mn) mn.onclick = function (e) { e.stopPropagation(); minimizeVideo(); };
-    var x = sh.querySelector("#ytvClose");
-    if (x) x.onclick = closeVideo;
+    function fit() {
+      var w = box.clientWidth || window.innerWidth || 360;
+      box.style.height = Math.round(w * 9 / 16) + "px";
+    }
+    YT.fit = fit;
+    fit();
+    window.addEventListener("resize", fit);
+    setTimeout(fit, 120);
     sh.addEventListener("click", function (e) { if (e.target === sh) closeVideo(); });
   }
   function openVideo(vid) {
