@@ -523,3 +523,5 @@ html[data-theme="light"] #sheetProfile .adminsec .ptile b{color:#171226!importan
 html[data-theme="light"] #sheetProfile .adminsec .ptile span{color:#6b6478!important}
 html[data-th][data-theme="light"] #sheetProfile .profname{color:#171226!important;-webkit-text-fill-color:#171226!important}
 html[data-th][data-theme="light"] #sheetProfile .profrole,html[data-th][data-theme="light"] #sheetProfile .profuser{color:#5b5470!important}
+html[data-theme="light"] #sheetProfile .profbar{background:#efeafd!important;border:1px solid #e2d9f7!important}
+html[data-theme="light"] #sheetProfile .profbar span,html[data-theme="light"] #sheetProfile .profbar i{background:#7c5cff!important}
