@@ -44,6 +44,34 @@
     }
     inp.addEventListener("input",paint);
     inp.addEventListener("keyup",paint);
+    if(!form.dataset.refWired){
+      form.dataset.refWired="1";
+      var bar=document.createElement("div");
+      bar.className="dm-refuse"; bar.hidden=true;
+      bar.innerHTML='<span class="dmt">الخاص مقفول مع العضو ده — مش هينفع تبعت لحد ما تفتحه</span><button type="button" class="dm-unlock">افتح الخاص</button>';
+      form.parentNode.insertBefore(bar, form);
+      bar.querySelector(".dm-unlock").addEventListener("click", async function(){
+        try{
+          var me=window.__app&&window.__app.user&&window.__app.user.uid;
+          if(me&&window.__dmUid&&window.dbSet) await window.dbSet("users/"+me+"/dmOpts/"+window.__dmUid+"/c", null);
+          bar.hidden=true;
+        }catch(e){}
+      });
+      send.addEventListener("click", async function(ev){
+        var i2=document.getElementById("dmInput");
+        if(!i2 || !String(i2.value||"").trim()) return;
+        ev.preventDefault(); ev.stopImmediatePropagation();
+        var blocked=false;
+        try{
+          var me=window.__app&&window.__app.user&&window.__app.user.uid;
+          if(me&&window.__dmUid&&window.dbGet) blocked=!!(await window.dbGet("users/"+me+"/dmOpts/"+window.__dmUid+"/c"));
+        }catch(e){}
+        if(blocked){ bar.hidden=false; return; }
+        bar.hidden=true;
+        try{ if(form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true})); }
+        catch(e){ form.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true})) }
+      }, true);
+    }
     send.addEventListener("click",function(ev){
       if(!empty())return;
       ev.preventDefault(); ev.stopPropagation();
