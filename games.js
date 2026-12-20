@@ -50,18 +50,30 @@
       return String.fromCodePoint(0x1F1E6 + c.charCodeAt(0) - 65) + String.fromCodePoint(0x1F1E6 + c.charCodeAt(1) - 65);
     } catch (e) { return ""; }
   }
+  /* السؤال بينزل من البوت زي أسئلة المسابقة، مش باسم العضو اللي بدأ الجولة */
+  function botName() {
+    var S = ST();
+    var n = S && S.settings && String(S.settings.botName || "").trim();
+    return n || "عواطلي باشا (بوت)";
+  }
+  function botSay(type, text, meta) {
+    var app = A(), roomId = room();
+    if (!app || !roomId) return;
+    var rec = { uid: "bot_games", name: botName(), role: "bot", color: "#f59e0b", type: type || "sys", bot: 1, text: String(text || ""), ts: app.nowTs() };
+    if (meta) rec.meta = meta;
+    try { app.push(app.dbRef("rooms/" + roomId + "/messages"), rec).catch(function () {}); } catch (e) {}
+  }
   function promptRow(kind, item) {
     clearRow();
     if (!isHost()) return;
-    var app = A();
     if (kind === "ayah") {
-      try { app.sendSys("📖 أكمل الآية:\n" + (item.head || "") + " …\n(سورة " + item.name + " — الآية " + item.a + ")"); } catch (e) {}
+      botSay("sys", "📖 أكمل الآية:\n" + (item.head || "") + " …\n(سورة " + item.name + " — الآية " + item.a + ")");
       return;
     }
     var url = "assets/flags/" + item.c + ".svg";
-    try { app.sendMessage("image", "", { src: url, flag: item.c }); } catch (e) {}
+    botSay("image", "", { src: url, flag: item.c });
     setTimeout(function () {
-      try { app.sendSys("اكتب اسم الدولة في الشات"); } catch (e) {}
+      botSay("sys", "اكتب اسم الدولة في الشات");
     }, 400);
   }
 
@@ -69,7 +81,7 @@
 
   /* ---------- نهاية الجولة ---------- */
   function announce(text) {
-    try { A().sendSys(text); } catch (e) {}
+    botSay("sys", text);
   }
   function isHost() {
     var u = me();
@@ -128,7 +140,8 @@
       if (cur.seen[k]) continue;
       cur.seen[k] = 1;
       var m = S.msgs[k] || {};
-      if (!m.text || m.uid === me().uid) continue;
+      if (!m.text) continue;
+      if (m.bot || m.role === "bot" || String(m.uid || "").indexOf("bot") === 0) continue;
       if (cur.graceEnd && Date.now() > cur.graceEnd) continue;
       if (m.type && m.type !== "text") continue;
       if (accepts(cur.item, cur.kind, m.text)) {
