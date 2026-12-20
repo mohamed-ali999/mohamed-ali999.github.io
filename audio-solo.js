@@ -4,11 +4,20 @@
   function stopFrame(f) {
     try { f.contentWindow.postMessage(JSON.stringify({ event: "command", func: "stopVideo", args: [] }), "*"); } catch (e) {}
   }
+  function barAlive() {
+    var bar = document.getElementById("audioBar");
+    if (!bar) return false;
+    if (bar.classList.contains("hidden")) return false;
+    var r = bar.getBoundingClientRect();
+    return r.height > 4 && String(bar.textContent || "").trim().length > 2;
+  }
   function stopSongsBar() {
+    if (barAlive()) {
+      var x = document.getElementById("abClose");
+      if (x) { try { x.click(); } catch (e) {} }
+    }
     var f = document.getElementById("ytAudioFrame");
     if (f) { stopFrame(f); try { f.remove(); } catch (e) {} }
-    var bar = document.getElementById("audioBar");
-    if (bar) { try { bar.classList.add("hidden"); } catch (e) {} }
   }
   function pauseOthers(keep) {
     var els = document.querySelectorAll("audio,video");
@@ -59,9 +68,8 @@
   }, true);
   setInterval(function () {
     if (!document.getElementById(SHEET)) return;
+    if (barAlive()) stopSongsBar();
     var f = document.getElementById("ytAudioFrame");
     if (f) stopFrame(f);
-    var bar = document.getElementById("audioBar");
-    if (bar) bar.classList.add("hidden");
   }, 800);
 })();
