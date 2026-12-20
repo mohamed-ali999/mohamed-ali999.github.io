@@ -85,10 +85,11 @@
     start(playing());
   }
   function pick(id){
+    var was=playing();
     cur=id; save(id);
     var s=byId(id);
     if(isRec(s)){ idx=savedIdx()%s.surahs.length } else { idx=0 }
-    start(playing());
+    start(true);
     paint();
   }
   function row(s){
