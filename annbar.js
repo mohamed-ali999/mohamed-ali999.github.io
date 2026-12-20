@@ -1,33 +1,114 @@
-/* الإعلان: شريط رفيع تحت الهيدر مباشرة، من غير مودال ولا زرار «تمام» */
+/* الإعلان: كارت مستطيل تحت الهيدر مباشرة — صورة اللي كتبه + اسمه + نص الإعلان + بادج «إعلان» */
 (function () {
   "use strict";
-  var last = "";
-  function styleBar(bar) {
-    bar.style.cssText = [
-      "display:flex", "align-items:center", "justify-content:center",
-      "gap:6px", "height:26px", "max-height:26px", "padding:0 10px",
-      "margin:0", "font:600 11.5px Cairo,sans-serif", "line-height:26px",
-      "text-align:center", "overflow:hidden", "white-space:nowrap",
-      "text-overflow:ellipsis", "border-radius:0"
-    ].join(";");
+  var lastKey = "";
+  var authorCache = {};
+
+  function authorOf(uid) {
+    if (!uid) return null;
+    if (authorCache[uid]) return authorCache[uid];
+    var S = window.__app || {};
+    var u = (S.usersCache || {})[uid];
+    if (u && (u.name || u.photo)) {
+      authorCache[uid] = { name: u.name || "", photo: u.photo || "" };
+      return authorCache[uid];
+    }
+    var F = window.__fn;
+    if (F && F.dbGet) {
+      try {
+        F.dbGet("users/" + uid).then(function (v) {
+          if (!v) return;
+          authorCache[uid] = { name: v.name || "", photo: v.photo || "" };
+          render(lastAnn);
+        }).catch(function () {});
+      } catch (e) {}
+    }
+    return { name: "", photo: "" };
   }
+
+  var lastAnn = null;
+
   function hideModal() {
     var ov = document.getElementById("annOverlay");
     if (ov && !ov.classList.contains("hidden")) ov.classList.add("hidden");
   }
-  function show(text) {
-    var bar = document.getElementById("annBar"), tx = document.getElementById("annText");
-    if (!bar || !tx) return;
-    var t = String(text || "").trim();
-    if (!t) { bar.classList.add("hidden"); return; }
-    tx.textContent = t;
-    var x = document.getElementById("annClose");
-    if (x) x.style.display = "none";
+
+  function styleBar(bar) {
+    bar.style.cssText = [
+      "display:block", "box-sizing:border-box", "margin:6px 8px 0", "padding:8px 10px",
+      "min-height:64px", "max-height:72px", "overflow:hidden",
+      "border-radius:16px", "background:var(--bg2,#171423)",
+      "border:1px solid var(--line,rgba(255,255,255,.12))",
+      "box-shadow:0 2px 10px rgba(0,0,0,.10)", "white-space:normal", "text-align:start"
+    ].join(";");
+  }
+
+  function render(ann) {
+    var bar = document.getElementById("annBar");
+    if (!bar) return;
+    var text = String((ann && ann.text) || "").trim();
+    if (!text) { bar.classList.add("hidden"); bar.innerHTML = ""; return; }
+    lastAnn = ann;
+    var by = ann && ann.by ? String(ann.by) : "";
+    var au = by ? (authorOf(by) || {}) : {};
+    var name = String(au.name || "إدارة الشات").trim();
+    var photo = String(au.photo || "");
     styleBar(bar);
     bar.classList.remove("hidden");
+    bar.innerHTML = "";
+
+    var row = document.createElement("div");
+    row.style.cssText = "display:flex;align-items:center;gap:10px;width:100%;min-width:0";
+
+    var av = document.createElement("div");
+    av.style.cssText = "flex:0 0 auto;width:36px;height:36px;border-radius:50%;overflow:hidden;" +
+      "display:flex;align-items:center;justify-content:center;font:700 15px Cairo,sans-serif;" +
+      "color:#fff;background:var(--acc,#6d5efc);background-size:cover;background-position:center";
+    if (photo) {
+      av.style.backgroundImage = "url(" + photo + ")";
+      av.textContent = "";
+    } else {
+      av.textContent = (name || "إ").slice(0, 1);
+    }
+
+    var main = document.createElement("div");
+    main.style.cssText = "flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px";
+
+    var top = document.createElement("div");
+    top.style.cssText = "display:flex;align-items:center;gap:6px;min-width:0";
+
+    var nm = document.createElement("span");
+    nm.textContent = name;
+    nm.style.cssText = "font:700 12.5px Cairo,sans-serif;color:var(--txt,#fff);" +
+      "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62%";
+
+    var badge = document.createElement("span");
+    badge.textContent = "إعلان";
+    badge.style.cssText = "flex:0 0 auto;font:700 10px Cairo,sans-serif;color:#fff;background:var(--acc,#6d5efc);" +
+      "padding:2px 7px;border-radius:999px;letter-spacing:.2px";
+
+    top.appendChild(nm);
+    top.appendChild(badge);
+
+    var tx = document.createElement("div");
+    tx.id = "annText";
+    tx.textContent = text;
+    tx.style.cssText = "font:500 12px/1.35 Cairo,sans-serif;color:var(--txt2,#cfcae0);" +
+      "display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;" +
+      "word-break:break-word";
+
+    main.appendChild(top);
+    main.appendChild(tx);
+    row.appendChild(av);
+    row.appendChild(main);
+    bar.appendChild(row);
+
+    var x = document.getElementById("annClose");
+    if (x) x.style.display = "none";
     hideModal();
     try { localStorage.removeItem("md_ann_dismiss"); } catch (e) {}
   }
+
   function watchSettings() {
     var S = window.__app, F = window.__fn;
     if (!S || !F || watchSettings.on) return;
@@ -35,14 +116,20 @@
     try {
       F.onValue(F.dbRef("settings/announcement"), function (snap) {
         var a = snap && snap.val ? snap.val() : null;
-        var t = a && a.enabled && a.text ? String(a.text) : "";
-        if (t === last) { if (!t) show(""); return; }
-        last = t;
-        show(t);
+        var on = !!(a && a.enabled !== false && a.text);
+        var key = on ? String(a.text) + "|" + String(a.by || "") : "";
+        if (key === lastKey) { if (!key) render(null); return; }
+        lastKey = key;
+        render(on ? { text: a.text, by: a.by } : null);
       });
     } catch (e) { watchSettings.on = false; }
   }
-  window.__annbarPreview = function (t) { show(t); };
+
+  window.__annbarPreview = function (t, by) {
+    var S = window.__app || {};
+    render({ text: t, by: by || ((S.prof || {}).uid || "") });
+  };
+
   setInterval(function () { try { watchSettings(); hideModal(); } catch (e) {} }, 1200);
   document.addEventListener("click", function () { setTimeout(hideModal, 300); }, true);
   new MutationObserver(function () { hideModal(); }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class"] });
