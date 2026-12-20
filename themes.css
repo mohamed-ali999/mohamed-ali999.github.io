@@ -530,3 +530,4 @@ html[data-theme="light"] #sheetProfile .profbar span,html[data-theme="light"] #s
 #bottomNav{flex-wrap:wrap!important}
 #gazaLine{flex:0 0 100%!important;text-align:center!important;font-size:9px!important;font-weight:300!important;line-height:13px!important;height:13px!important;color:#9c99ab!important;background:none!important;border:0!important;letter-spacing:.1px;pointer-events:none;-webkit-user-select:none;user-select:none}
 html[data-theme="light"] #gazaLine{color:#8b8797!important}
+html[data-theme="dark"] #gazaLine{color:#fff!important}
