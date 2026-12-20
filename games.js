@@ -110,7 +110,8 @@
     var keys = Object.keys(S.msgs).sort(function (a, b) { return (S.msgs[a].ts || 0) - (S.msgs[b].ts || 0); });
     for (var i = 0; i < keys.length; i++) {
       var k = keys[i];
-      if (k <= cur.fromKey) continue;
+      if (cur.seen[k]) continue;
+      cur.seen[k] = 1;
       var m = S.msgs[k] || {};
       if (!m.text || m.uid === me().uid) continue;
       if (m.type && m.type !== "text") continue;
@@ -183,7 +184,7 @@
         }
         if (!item) return;
         var S = ST(), keys = Object.keys(S.msgs || {}).sort(function (a, b) { return (S.msgs[a].ts || 0) - (S.msgs[b].ts || 0); });
-        cur = { kind: q.kind, item: item, stamp: stamp, endsAt: q.endsAt, fromKey: keys.length ? keys[keys.length - 1] : "", claimed: false };
+        cur = { kind: q.kind, item: item, stamp: stamp, endsAt: q.endsAt, fromKey: keys.length ? keys[keys.length - 1] : "", seen: (function () { var o = {}; for (var z = 0; z < keys.length; z++) o[keys[z]] = 1; return o; })(), claimed: false };
         promptRow(q.kind, item);
         if (tickTimer) clearInterval(tickTimer);
         tickTimer = setInterval(function () {
