@@ -2,6 +2,7 @@
 (function(){
   var LIVE=[
     {id:"cairo",name:"إذاعة القرآن الكريم من القاهرة",sub:"بث مباشر",url:"https://stream.radiojar.com/8s5u5tpdtwzuv"},
+    {id:"nablus",name:"إذاعة القرآن الكريم من نابلس — فلسطين",sub:"بث مباشر",url:"https://quran-radio.org:8080/;?type=http&nocache=29"},
     {id:"khashia",name:"التلاوات الخاشعة",sub:"بث مباشر",url:"https://qurango.net/radio/salma"},
     {id:"dosari",name:"ياسر الدوسري",sub:"بث مباشر",url:"https://qurango.net/radio/yasser_aldosari"}
   ];
@@ -145,7 +146,7 @@
     var x=el("button","x","✕"); x.type="button"; x.onclick=close; head.appendChild(x);
     panel.appendChild(head);
     var list=el("div","radlist");
-    ["cairo","khashia","abdulrahman","islams","dosari","umair"].forEach(function(id){
+    ["cairo","nablus","khashia","abdulrahman","islams","dosari","umair"].forEach(function(id){
       var st=null, i;
       for(i=0;i<LIVE.length;i++) if(LIVE[i].id===id) st=LIVE[i];
       for(i=0;i<RECITERS.length;i++) if(RECITERS[i].id===id) st=RECITERS[i];
