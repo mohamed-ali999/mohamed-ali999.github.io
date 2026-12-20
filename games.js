@@ -251,9 +251,9 @@
       if (!isStopWord(m.text)) continue;
       var had = !!((RUN && RUN.on) || cur);
       if (!had) return;
-      var who = m.name || "عضو";
+      var who = m.name || "عضو", host = isHost();
       stop();
-      announce("⏹ " + who + " وقّف اللعبة");
+      if (host) announce("⏹ " + who + " وقّف اللعبة");
       return;
     }
   }
