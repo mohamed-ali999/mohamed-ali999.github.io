@@ -43,31 +43,24 @@
   }
 
   /* ---------- عرض السؤال داخل الغرفة (محلي، من نفس العقدة للكل) ---------- */
-  function promptRow(kind, item) {
-    var box = document.getElementById("msgList");
-    if (!box) return;
-    var row = elx("div", "m gamesrow");
-    row.id = "quizRow";
-    var bub = elx("div", "bub");
-    var who = elx("div", "who", kind === "ayah" ? "أكمل الآية" : "تخمين الدولة");
-    bub.appendChild(who);
-    if (kind === "ayah") {
-      bub.appendChild(elx("div", "txt", item.head + " …"));
-      bub.appendChild(elx("div", "t", "سورة " + item.name + " — الآية " + item.a));
-    } else {
-      var img = document.createElement("img");
-      img.className = "flagimg";
-      img.src = "assets/flags/" + item.c + ".svg";
-      img.alt = "علم";
-      bub.appendChild(img);
-      bub.appendChild(elx("div", "t", "اكتب اسم الدولة في الشات"));
-    }
-    row.appendChild(bub);
-    var old = document.getElementById("quizRow");
-    if (old && old !== row) old.remove();
-    box.appendChild(row);
-    box.scrollTop = box.scrollHeight;
+  function flagEmoji(c) {
+    c = String(c || "").toUpperCase();
+    if (c.length !== 2) return "";
+    try {
+      return String.fromCodePoint(0x1F1E6 + c.charCodeAt(0) - 65) + String.fromCodePoint(0x1F1E6 + c.charCodeAt(1) - 65);
+    } catch (e) { return ""; }
   }
+  function promptRow(kind, item) {
+    clearRow();
+    var text;
+    if (kind === "ayah") {
+      text = "📖 أكمل الآية:\n" + (item.head || "") + " …\n(سورة " + item.name + " — الآية " + item.a + ")";
+    } else {
+      text = "🌍 تخمين الدولة: " + flagEmoji(item.c) + "\nاكتب اسم الدولة في الشات";
+    }
+    try { A().sendSys(text); } catch (e) {}
+  }
+
   function clearRow() { var r = document.getElementById("quizRow"); r && r.remove(); }
 
   /* ---------- نهاية الجولة ---------- */
@@ -109,6 +102,9 @@
     if (kind === "country") {
       var al = item.al || [];
       for (var i = 0; i < al.length; i++) if (norm(al[i]) === t || t.indexOf(norm(al[i])) >= 0) return true;
+      var en = "";
+      try { en = norm(new Intl.DisplayNames(["en"], { type: "region" }).of(String(item.c).toUpperCase()) || ""); } catch (e) {}
+      if (en && (t === en || (t.indexOf(en) >= 0 && t.length <= en.length + 12))) return true;
       return false;
     }
     var w = want.split(" ");
@@ -129,6 +125,7 @@
       cur.seen[k] = 1;
       var m = S.msgs[k] || {};
       if (!m.text || m.uid === me().uid) continue;
+      if (cur.graceEnd && Date.now() > cur.graceEnd) continue;
       if (m.type && m.type !== "text") continue;
       if (accepts(cur.item, cur.kind, m.text)) {
         claimWin(m.uid, m.name || "عضو");
@@ -234,7 +231,10 @@
           if (!cur) { clearInterval(tickTimer); return; }
           scan();
           checkWin();
-          if (cur && Date.now() > cur.endsAt) { finish("timeout", cur.item); clearInterval(tickTimer); }
+          if (cur && Date.now() > cur.endsAt) {
+        if (!cur.graceEnd) cur.graceEnd = Date.now() + 1500;
+        else if (Date.now() > cur.graceEnd) { clearInterval(tickTimer); finish("timeout", cur.item); }
+      }
         }, 700);
       }).catch(unavailable);
     }, function () {});
