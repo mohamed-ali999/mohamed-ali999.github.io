@@ -388,3 +388,7 @@ html[data-th="dark"] #msgList .m .bub,html[data-th="dark"] #msgList .m.mine .bub
 html[data-theme="light"] #msgList .m .bub,html[data-theme="light"] #msgList .m.mine .bub{background:#ffffff!important;border:1px solid var(--line)!important;box-shadow:none!important}
 #btnRegTop.regtop{margin-inline-start:4px;white-space:nowrap}
 html[data-theme] .guest-off.guest-off,#appScreen .guest-off.guest-off,.guest-off.guest-off.guest-off{display:none!important}
+/* room bubbles: no fill, no box at all in either theme; text wraps inside the screen */
+#msgList .m .bub,#msgList .m.mine .bub{background:transparent!important;border:0!important;box-shadow:none!important;min-width:0!important;max-width:100%!important}
+html[data-theme="light"] #msgList .m .bub,html[data-theme="light"] #msgList .m.mine .bub{background:transparent!important;border:0!important;box-shadow:none!important}
+#msgList .m .bub .txt,#msgList .m .bub .t{white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:break-word!important;max-width:100%!important}
