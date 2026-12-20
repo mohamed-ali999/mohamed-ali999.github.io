@@ -448,3 +448,5 @@ html[data-theme="light"] #sheetProfile .profprog,html[data-theme="light"] #sheet
 #msgList .gamesrow .bub{background:transparent!important;border:1px solid var(--line)!important;padding:8px 10px!important;max-width:88%!important}
 #msgList .gamesrow .who{font-weight:800;color:var(--acc2)}
 #msgList .gamesrow .flagimg{width:132px;max-width:70vw;height:auto;border-radius:10px;display:block;margin:6px 0}
+/* profile: no theme block, no password block */
+#sheetProfile #profTheme,#sheetProfile #profPassBox{display:none!important}
