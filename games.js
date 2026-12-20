@@ -9,7 +9,7 @@
 
   function norm(s) {
     return String(s || "")
-      .replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g, "")
+      .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u0640\u0653-\u0655\u06D6-\u06ED\u06DF-\u06E8\u06EA-\u06ED]/g, "")
       .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
       .replace(/[^\u0621-\u064A0-9a-zA-Z ]/g, " ")
       .replace(/\s+/g, " ").trim().toLowerCase();
@@ -90,6 +90,9 @@
   function accepts(item, kind, text) {
     var t = norm(text), want = answerOf(item, kind);
     if (!t || !want) return false;
+    var tn = t.replace(/ /g, ""), wn = want.replace(/ /g, "");
+    if (tn === wn) return true;
+    if (kind === "ayah" && wn.length > 6 && (tn.indexOf(wn) >= 0 || wn.indexOf(tn) >= 0)) return true;
     if (t.indexOf(want) >= 0) return true;
     if (kind === "country") {
       var al = item.al || [];
