@@ -300,8 +300,8 @@ html[data-th] #btnMe{background:var(--th-bar2)!important;border:1px solid var(--
 #sheetRadio .raddot{width:8px;height:8px;border-radius:50%;background:#8b8b9a}
 #sheetRadio .raddot.on{background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.25)}
 #sheetRadio .radctl{flex:0 0 auto;padding-top:6px}
-#sheetRadio .radplay{width:100%;border:0;border-radius:14px;padding:12px;font-weight:900;font-size:14px;background:var(--acc);color:#fff}
-#sheetRadio .radplay.on{background:var(--err)}
+#sheetRadio .radplay{width:100%;border:0;border-radius:14px;padding:12px;font-weight:900;font-size:14px;background:var(--acc,#7c3aed);color:#fff}
+#sheetRadio .radplay.on{background:var(--err,#dc2626)}
 
 /* ---- tools sheet: one uniform grid; radio + featured message sit beside لون الخط ---- */
 #sheetTools .grid3{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:104px;align-items:stretch;gap:8px}

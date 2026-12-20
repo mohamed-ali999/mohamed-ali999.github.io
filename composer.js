@@ -12,7 +12,7 @@
       var e=empty();
       btn.innerHTML = e?MIC:ARROW;
       btn.classList.toggle("micmode",e);
-      btn.title = e?"تسجيل صوتي":"إرسال";
+      btn.title = e?"رسالة صوتية":"إرسال";
     }
     input.addEventListener("input",paint);
     input.addEventListener("change",paint);
@@ -40,7 +40,7 @@
       var e=empty();
       send.innerHTML = e?MIC:ARROW;
       send.classList.toggle("micmode",e);
-      send.setAttribute("aria-label", e?"تسجيل صوتي":"إرسال");
+      send.setAttribute("aria-label", e?"رسالة صوتية":"إرسال");
     }
     inp.addEventListener("input",paint);
     inp.addEventListener("keyup",paint);
