@@ -441,3 +441,5 @@ html[data-theme="light"] #sheetProfile .profuser,html[data-theme="light"] #sheet
 html[data-theme="light"] #sheetProfile #profCover{background:#f1eefb!important;background-image:none!important}
 html[data-theme="light"] #sheetProfile .profcoverwrap.nophoto,html[data-theme="light"] #sheetProfile .profcoverwrap{background:#efeafd!important;background-image:none!important}
 html[data-theme="light"] #sheetProfile .profuser{color:#3b3450!important;font-size:13px!important;opacity:1!important}
+html[data-theme="light"] #sheetProfile .profhero::before{background:none!important;background-image:none!important}
+html[data-theme="light"] #sheetProfile .profuser{font-weight:600!important}
