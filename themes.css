@@ -191,3 +191,30 @@ html[data-th]::-webkit-scrollbar{width:0;height:0}
 
 /* phone width: panes sit on a solid surface instead of showing the chat through */
 @media (max-width:480px){html[data-th] #roomsPane,html[data-th] #membersPane{background:var(--th-bg)!important}}
+
+/* the app carries its own data-theme (light/dark) and hardcodes message ink for it.
+   when a dark custom theme runs while data-theme="light", body/name/time came out dark on
+   the dark bubble. these rules put the message row back on the theme's own ink.
+   featured-art and premium bubbles keep their own artwork ink. */
+html[data-th] #msgList .m .bub.bub:not(.msgFeat):not([class*="feat-"]):not(.prem){color:var(--th-txt)!important}
+html[data-th] #msgList .m .bub.bub:not(.msgFeat):not([class*="feat-"]):not(.prem) .txt,
+html[data-th] #msgList .m .bub.bub:not(.msgFeat):not([class*="feat-"]):not(.prem) .meta,
+html[data-th] #msgList .m .bub.bub:not(.msgFeat):not([class*="feat-"]):not(.prem) .txt a{color:var(--th-txt)!important}
+html[data-th] #msgList .m .bub.bub:not(.msgFeat):not([class*="feat-"]):not(.prem) .who,
+html[data-th] #msgList .m .bub.bub:not(.msgFeat):not([class*="feat-"]):not(.prem) .who b{color:var(--th-acc2)!important}
+html[data-th] #msgList .m .bub.bub:not(.msgFeat):not([class*="feat-"]):not(.prem) .t{color:var(--th-dim)!important}
+html[data-th] #msgList .m .bub.bub:not(.msgFeat):not([class*="feat-"]):not(.prem) .acts button{color:var(--th-dim)!important}
+html[data-th] #msgList .m .bub.bub:not(.msgFeat):not([class*="feat-"]):not(.prem) .replyref{background:var(--th-bg)!important;color:var(--th-dim)!important;border-color:var(--th-line)!important}
+
+/* direct messages: same leak, same fix (bubble surface + ink follow the theme) */
+html[data-th] #dmList .m .bub.bub:not(.msgFeat){background:var(--th-bub)!important;border-color:var(--th-line)!important;color:var(--th-txt)!important}
+html[data-th] #dmList .m.mine .bub.bub:not(.msgFeat){background:var(--th-bub2)!important}
+html[data-th] #dmList .m .bub.bub:not(.msgFeat) .txt,
+html[data-th] #dmList .m .bub.bub:not(.msgFeat) .meta{color:var(--th-txt)!important}
+html[data-th] #dmList .m .bub.bub:not(.msgFeat) .who{color:var(--th-acc2)!important}
+html[data-th] #dmList .m .bub.bub:not(.msgFeat) .t{color:var(--th-dim)!important}
+
+/* composer: the field was a hardcoded light surface while the ink followed --txt, so typed
+   characters disappeared. field and ink both come from the theme now. */
+html[data-th] #composer #msgInput{background:var(--th-bub2)!important;color:var(--th-txt)!important;border:1px solid var(--th-line)!important}
+html[data-th] #composer #msgInput::placeholder{color:var(--th-dim)!important}
