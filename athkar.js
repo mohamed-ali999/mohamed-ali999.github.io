@@ -17,7 +17,7 @@
       intervalMin: Math.max(1, Number(a.intervalMin || 20)),
       roomId: a.roomId || "",
       messages: msgs,
-      botName: (S.settings || {}).botName || "عواطلي باشا (بوت)"
+      botName: "الذكر"
     };
   }
 
