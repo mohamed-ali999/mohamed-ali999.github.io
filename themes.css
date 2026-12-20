@@ -398,3 +398,5 @@ html body #msgList .m .bub.bub,html body #msgList .m.mine .bub.bub{background:tr
 #msgList,#dmList{overflow-x:hidden!important;overscroll-behavior-x:none!important;touch-action:pan-y!important}
 html,body{overflow-x:hidden!important;overscroll-behavior-x:none!important}
 html body #msgList .m.mine.mine .bub.bub:not(.msgFeat),html body #msgList .m.mine.mine .bub.bub{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important}
+/* profile sheet: drop the bio card, the أوامر/الهدايا tabs and the empty chips row */
+#profBioBlock,#profAchRow,#profTabs [data-ptab="cmds"],#profTabs [data-ptab="gifts"],[data-psec="cmds"],[data-psec="gifts"]{display:none!important}
