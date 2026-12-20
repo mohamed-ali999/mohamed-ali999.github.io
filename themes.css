@@ -369,3 +369,8 @@ html[data-th="dark"] .dm-refuse{background:#3a1d22;border-color:#6b2b2b;color:#f
 #notifSheet{align-items:flex-end!important;padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
 #notifSheet .panel{background:var(--bg2,#1b1630)!important;border:1px solid var(--line)!important;border-bottom:0!important;border-radius:18px 18px 0 0!important;max-height:66vh;overflow:auto;padding-bottom:10px}
 html[data-th="light"] #notifSheet .panel{background:#ffffff!important;border-color:#e7e1f6!important}
+/* ---- radio: keep all seven stations on screen at 390 ---- */
+#sheetRadio .radrow{padding:7px 10px!important}
+#sheetRadio .radnm b{font-size:13px!important}
+#sheetRadio .radnm span{font-size:10.5px!important}
+#sheetRadio .radlist{gap:4px}
