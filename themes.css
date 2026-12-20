@@ -387,3 +387,4 @@ html[data-th="dark"] #msgList .m .bub,html[data-th="dark"] #msgList .m.mine .bub
 #msgList .m .bub,#msgList .m.mine .bub{background:rgba(255,255,255,.05)!important;border:1px solid var(--line)!important;box-shadow:none!important}
 html[data-theme="light"] #msgList .m .bub,html[data-theme="light"] #msgList .m.mine .bub{background:#ffffff!important;border:1px solid var(--line)!important;box-shadow:none!important}
 #btnRegTop.regtop{margin-inline-start:4px;white-space:nowrap}
+.guest-off{display:none!important}
