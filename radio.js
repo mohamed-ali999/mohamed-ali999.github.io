@@ -10,7 +10,7 @@
   function ensureAudio(){
     if(audio)return audio;
     audio=document.createElement("audio");
-    audio.id="quranAudio"; audio.preload="none"; audio.loop=true; audio.crossOrigin="anonymous";
+    audio.id="quranAudio"; audio.preload="none"; audio.loop=true;
     audio.style.display="none"; document.body.appendChild(audio);
     audio.addEventListener("playing",paint);
     audio.addEventListener("pause",paint);
@@ -29,7 +29,7 @@
     var s=station(saved()); cur=s.id;
     var a=ensureAudio();
     if(a.dataset.src!==s.url){a.src=s.url;a.dataset.src=s.url}
-    var p=a.play(); if(p&&p.catch)p.catch(function(){paint("تعذّر التشغيل — جرّب تاني")});
+    var p=a.play(); if(p&&p.catch)p.catch(function(err){ if(err&&err.name==="NotAllowedError"){paint("دوس تشغيل عشان يبدأ")} else {paint("تعذّر التشغيل — جرّب تاني")} });
     paint();
   }
   function stop(){ if(audio){audio.pause(); try{audio.currentTime=0}catch(e){}} paint(); }
