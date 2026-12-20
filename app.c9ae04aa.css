@@ -1740,3 +1740,6 @@ html[data-th="redgold"] .composer,html[data-th="redgold"] .inputbar{background:r
 html[data-th="redgold"] #btnSend{background:linear-gradient(135deg,#b3141f,#d4af37)!important;color:#fff!important;box-shadow:0 6px 18px rgba(179,20,31,.5)!important}
 html[data-th="redgold"] .walletpill,html[data-th="redgold"] #walletBtn{background:linear-gradient(135deg,rgba(179,20,31,.9),rgba(212,175,55,.9))!important;color:#fff!important;border:1px solid rgba(212,175,55,.7)!important}
 html[data-th="redgold"] .sys{background:rgba(10,6,7,.66)!important;border:1px solid rgba(212,175,55,.4)!important;color:#f0d9a8!important}
+
+/* الحائط: متغطيش الشريط العلوي */
+.wallview.wallview{padding-top:53px}
