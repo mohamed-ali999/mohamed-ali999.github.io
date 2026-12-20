@@ -53,13 +53,16 @@
   function promptRow(kind, item) {
     clearRow();
     if (!isHost()) return;
-    var text;
+    var app = A();
     if (kind === "ayah") {
-      text = "📖 أكمل الآية:\n" + (item.head || "") + " …\n(سورة " + item.name + " — الآية " + item.a + ")";
-    } else {
-      text = "🌍 تخمين الدولة: " + flagEmoji(item.c) + "\nاكتب اسم الدولة في الشات";
+      try { app.sendSys("📖 أكمل الآية:\n" + (item.head || "") + " …\n(سورة " + item.name + " — الآية " + item.a + ")"); } catch (e) {}
+      return;
     }
-    try { A().sendSys(text); } catch (e) {}
+    var url = "assets/flags/" + item.c + ".svg";
+    try { app.sendMessage("image", "", { src: url, flag: item.c }); } catch (e) {}
+    setTimeout(function () {
+      try { app.sendSys("اكتب اسم الدولة في الشات"); } catch (e) {}
+    }, 400);
   }
 
   function clearRow() { var r = document.getElementById("quizRow"); r && r.remove(); }

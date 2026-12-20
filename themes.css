@@ -490,3 +490,6 @@ html[data-theme="dark"] .wh-out,html[data-theme="dark"] .wh-next{color:#ddd6fe}
 #sheetProfile .phead .x{position:static!important;color:#e9e5f7!important;background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.20)!important}
 html[data-theme="light"] #sheetProfile .phead .x{color:#2b2140!important;background:#f5f1ff!important;border:1px solid rgba(60,40,100,.22)!important}
 html[data-theme="light"] #sheetProfile .phead .x[data-close="sheetProfile"]{color:#2b2140!important;background:#f5f1ff!important;border:1px solid rgba(60,40,100,.22)!important}
+
+/* flag of the country quiz: a real big image in the chat, not an emoji */
+#msgList .msgimg{width:70%!important;max-width:240px!important;height:auto!important;border-radius:14px!important;display:block!important;background:#0d0b16!important;object-fit:contain!important}
