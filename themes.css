@@ -418,7 +418,7 @@ html body #msgList .m.mine.mine .bub.bub:not(.msgFeat),html body #msgList .m.min
 #sheetProfile .profbar{width:100%!important;max-width:none!important;margin:0!important;border-radius:999px!important}
 #sheetProfile .profprog,#sheetProfile .profxpl{width:100%!important;text-align:center!important}
 #sheetProfile .phead{position:relative!important;padding-inline-end:10px!important}
-#sheetProfile .phead .x[data-close="sheetProfile"]{position:absolute!important;top:8px!important;inset-inline-end:8px!important;margin:0!important;z-index:6!important;color:#f4f1ff!important;background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.30)!important;border-radius:11px!important;width:34px!important;height:34px!important;display:grid!important;place-items:center!important;font-size:15px!important}
+#sheetProfile .phead .x[data-close="sheetProfile"]{position:static!important;margin:0!important;z-index:6!important;color:#f4f1ff!important;background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.30)!important;border-radius:11px!important;width:34px!important;height:34px!important;display:grid!important;place-items:center!important;font-size:15px!important}
 /* profile info: calm rows — small label above, value under, hairline dividers */
 #profStats,#profDetails{display:flex!important;flex-direction:column!important;gap:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
 #profStats .ptile,#profDetails .kv{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:3px!important;padding:13px 14px!important;margin:0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;min-height:0!important}
@@ -486,7 +486,7 @@ html[data-theme="dark"] .wh-out,html[data-theme="dark"] .wh-next{color:#ddd6fe}
 
 /* profile header icons: keep the three actions in the flex row and readable in the dark theme */
 #sheetProfile .phead{display:flex!important;align-items:center!important;gap:8px!important}
-#sheetProfile .phead h3{flex:1!important;min-width:0!important;padding-inline-start:44px!important}
+#sheetProfile .phead h3{flex:1!important;min-width:0!important}
 #sheetProfile .phead .x{position:static!important;color:#e9e5f7!important;background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.20)!important}
 html[data-theme="light"] #sheetProfile .phead .x{color:#2b2140!important;background:#f5f1ff!important;border:1px solid rgba(60,40,100,.22)!important}
 html[data-theme="light"] #sheetProfile .phead .x[data-close="sheetProfile"]{color:#2b2140!important;background:#f5f1ff!important;border:1px solid rgba(60,40,100,.22)!important}
