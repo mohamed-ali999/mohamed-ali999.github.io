@@ -512,3 +512,14 @@ html[data-theme="light"] #sheetProfile .ptile,html[data-theme="light"] #sheetPro
 html[data-theme="light"] #sheetProfile [data-psec="info"] .ptile,html[data-theme="light"] #sheetProfile [data-psec="info"] .kv{border-bottom:1px solid rgba(0,0,0,.08)!important}
 html[data-theme="light"] #sheetProfile [data-psec="info"] .ptile b,html[data-theme="light"] #sheetProfile [data-psec="info"] .kv span:last-child{color:#171226!important}
 html[data-theme="light"] #sheetProfile [data-psec="info"] .ptile span,html[data-theme="light"] #sheetProfile [data-psec="info"] .kv span:first-child{color:#4a4360!important}
+
+/* profile surface: beat the white tile rules and the theme-var name colour */
+#sheetProfile .adminsec .ptile{background:transparent!important;border:0!important;box-shadow:none!important}
+#sheetProfile .adminsec .ptile b{color:#f1eefb!important}
+#sheetProfile .adminsec .ptile span{color:#a9a3bd!important}
+html[data-th] #sheetProfile .profname{color:#f5f2ff!important;-webkit-text-fill-color:#f5f2ff!important}
+html[data-th] #sheetProfile .profrole,html[data-th] #sheetProfile .profuser{color:#cfc9e0!important}
+html[data-theme="light"] #sheetProfile .adminsec .ptile b{color:#171226!important}
+html[data-theme="light"] #sheetProfile .adminsec .ptile span{color:#6b6478!important}
+html[data-th][data-theme="light"] #sheetProfile .profname{color:#171226!important;-webkit-text-fill-color:#171226!important}
+html[data-th][data-theme="light"] #sheetProfile .profrole,html[data-th][data-theme="light"] #sheetProfile .profuser{color:#5b5470!important}
