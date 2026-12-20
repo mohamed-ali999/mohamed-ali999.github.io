@@ -1,0 +1,67 @@
+/* ===== صوت واحد بس: مشغل اليوتيوب، شريط الأغاني، مقطع ماهر، الهـدايا ===== */
+(function () {
+  var SHEET = "ytvSheet";
+  function stopFrame(f) {
+    try { f.contentWindow.postMessage(JSON.stringify({ event: "command", func: "stopVideo", args: [] }), "*"); } catch (e) {}
+  }
+  function stopSongsBar() {
+    var f = document.getElementById("ytAudioFrame");
+    if (f) { stopFrame(f); try { f.remove(); } catch (e) {} }
+    var bar = document.getElementById("audioBar");
+    if (bar) { try { bar.classList.add("hidden"); } catch (e) {} }
+  }
+  function pauseOthers(keep) {
+    var els = document.querySelectorAll("audio,video");
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el === keep) continue;
+      if (el.closest && el.closest("#" + SHEET)) continue;
+      try { el.pause(); } catch (e) {}
+    }
+  }
+  function solo(keep) { pauseOthers(keep); stopSongsBar(); }
+  document.addEventListener("play", function (ev) { solo(ev.target); }, true);
+
+  function closeVideo() {
+    var s = document.getElementById(SHEET);
+    if (!s) return;
+    var f = s.querySelector("iframe");
+    if (f) { try { f.src = "about:blank"; } catch (e) {} }
+    s.remove();
+  }
+  function openVideo(vid) {
+    closeVideo();
+    solo(null);
+    var sh = document.createElement("div");
+    sh.className = "sheet full open";
+    sh.id = SHEET;
+    sh.innerHTML = '<div class="panel glass"><div class="phead"><h3>فيديو يوتيوب</h3>' +
+      '<button class="x" id="ytvClose" aria-label="إغلاق">✕</button></div>' +
+      '<div style="position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden">' +
+      '<iframe id="ytvFrame" style="position:absolute;inset:0;width:100%;height:100%;border:0" ' +
+      'src="https://www.youtube.com/embed/' + vid + '?autoplay=1&playsinline=1&rel=0" ' +
+      'allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div>';
+    document.body.appendChild(sh);
+    var x = sh.querySelector("#ytvClose");
+    if (x) x.onclick = closeVideo;
+    sh.addEventListener("click", function (e) { if (e.target === sh) closeVideo(); });
+  }
+  document.addEventListener("click", function (ev) {
+    var card = ev.target && ev.target.closest ? ev.target.closest(".ytnone") : null;
+    if (!card) return;
+    var wrap = card.closest(".m") || card.parentElement;
+    var a = wrap ? wrap.querySelector('a[href*="watch?v="]') : null;
+    var m = a ? String(a.href).match(/[?&]v=([A-Za-z0-9_-]{11})/) : null;
+    if (!m) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    openVideo(m[1]);
+  }, true);
+  setInterval(function () {
+    if (!document.getElementById(SHEET)) return;
+    var f = document.getElementById("ytAudioFrame");
+    if (f) stopFrame(f);
+    var bar = document.getElementById("audioBar");
+    if (bar) bar.classList.add("hidden");
+  }, 800);
+})();
