@@ -170,9 +170,16 @@
   }
 
   /* ---------- بدء/إيقاف ---------- */
+  function blockedRoom(roomId) {
+    try {
+      var S = ST(), nm = ((S.rooms || {})[roomId] || {}).name;
+      return roomId === "room_9czbo" || nm === "ألعاب ومسابقات";
+    } catch (e) { return false; }
+  }
   function start(kind, roomOverride, idx) {
     var app = A(), roomId = roomOverride || room(), u = me();
     if (!roomId) return say("ادخل غرفة الأول");
+    if (blockedRoom(roomId)) return say("اللعبة دي مش متاحة في الغرفة دي");
     if (u.isGuest) return say("سجّل حساب عشان تشارك في اللعبة");
     var n = Number(idx) || 1;
     RUN = { kind: kind, room: roomId, host: u.uid, idx: n, on: true, timer: 0, nextAt: 0 };
