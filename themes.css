@@ -497,3 +497,18 @@ html[data-theme="light"] #sheetProfile .phead .x[data-close="sheetProfile"]{colo
 /* a thin line under the bottom nav */
 #gazaLine{flex:0 0 auto;text-align:center;font-size:9px;font-weight:300;line-height:15px;height:15px;color:#9c99ab;background:none;border:0;letter-spacing:.1px;pointer-events:none;-webkit-user-select:none;user-select:none}
 html[data-theme="light"] #gazaLine{color:#8b8797}
+
+/* profile: one continuous surface, no black gaps around or between blocks */
+#sheetProfile .panel{background:#151021!important;border:0!important;border-radius:18px!important;overflow:hidden!important;box-shadow:0 8px 26px rgba(0,0,0,.28)!important}
+#sheetProfile .profcoverwrap{margin:0!important;border-radius:0!important}
+#sheetProfile [data-psec="info"]{background:transparent!important;background-image:none!important;border-radius:0!important;box-shadow:none!important}
+#sheetProfile [data-psec="info"]::before{display:none!important}
+#sheetProfile .ptile,#sheetProfile .ptiles,#sheetProfile #profDetails{background:transparent!important;border:0!important}
+#sheetProfile [data-psec="info"] .ptile,#sheetProfile [data-psec="info"] .kv{border-bottom:1px solid rgba(255,255,255,.10)!important}
+#sheetProfile [data-psec="info"] .ptile b,#sheetProfile [data-psec="info"] .kv span:last-child{color:#f1eefb!important}
+#sheetProfile [data-psec="info"] .ptile span,#sheetProfile [data-psec="info"] .kv span:first-child{color:#a9a3bd!important}
+html[data-theme="light"] #sheetProfile .panel{background:#ffffff!important}
+html[data-theme="light"] #sheetProfile .ptile,html[data-theme="light"] #sheetProfile .ptiles,html[data-theme="light"] #sheetProfile #profDetails{background:transparent!important}
+html[data-theme="light"] #sheetProfile [data-psec="info"] .ptile,html[data-theme="light"] #sheetProfile [data-psec="info"] .kv{border-bottom:1px solid rgba(0,0,0,.08)!important}
+html[data-theme="light"] #sheetProfile [data-psec="info"] .ptile b,html[data-theme="light"] #sheetProfile [data-psec="info"] .kv span:last-child{color:#171226!important}
+html[data-theme="light"] #sheetProfile [data-psec="info"] .ptile span,html[data-theme="light"] #sheetProfile [data-psec="info"] .kv span:first-child{color:#4a4360!important}
