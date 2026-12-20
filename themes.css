@@ -493,3 +493,7 @@ html[data-theme="light"] #sheetProfile .phead .x[data-close="sheetProfile"]{colo
 
 /* flag of the country quiz: a real big image in the chat, not an emoji */
 #msgList .msgimg{width:240px!important;max-width:70vw!important;height:auto!important;border-radius:14px!important;display:block!important;background:#0d0b16!important;object-fit:contain!important;border:1px solid rgba(255,255,255,.18)!important}
+
+/* a thin line under the bottom nav */
+#gazaLine{flex:0 0 auto;text-align:center;font-size:9px;font-weight:300;line-height:15px;height:15px;color:#9c99ab;background:none;border:0;letter-spacing:.1px;pointer-events:none;-webkit-user-select:none;user-select:none}
+html[data-theme="light"] #gazaLine{color:#8b8797}
