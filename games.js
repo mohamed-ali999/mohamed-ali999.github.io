@@ -274,7 +274,7 @@
     SNK.snake.unshift(head);
     if (SNK.food && head.x === SNK.food.x && head.y === SNK.food.y) {
       SNK.score += 1; snakeFood();
-      var sc = document.getElementById("snkScore"); if (sc) sc.textContent = String(SNK.score);
+      var sc = document.getElementById("snkScore"); if (sc) sc.textContent = "النقاط: " + SNK.score;
     } else SNK.snake.pop();
     snakeDraw();
   }
@@ -327,7 +327,7 @@
     go.onclick = function () {
       snakeStop(); snakeReset(); snakeDraw();
       ov.classList.remove("on");
-      var s2 = document.getElementById("snkScore"); if (s2) s2.textContent = "0";
+      var s2 = document.getElementById("snkScore"); if (s2) s2.textContent = "النقاط: 0";
       SNK.running = true;
       SNK.timer = setInterval(snakeStep, 150);
       go.textContent = "من الأول";
