@@ -4,9 +4,10 @@
   var A = function () { return window.__fn || null; };
   var ST = function () { return window.__app || {}; };
   var DATA = { verses: null, countries: null };
-  var ROUND_MS = 45000, POINTS = 10;
+  var ROUND_MS = 30000, POINTS = 10;
   var cur = null, seenStamp = 0, lastMsgKey = "", tickTimer = 0;
   var RUN = null; /* {kind, room, host, idx, on, timer, nextAt} */
+  var stopSeen = {};
 
   function norm(s) {
     return String(s || "")
@@ -89,8 +90,8 @@
     clearRow();
     cur = null;
     if (reason === "timeout" && item && isHost()) {
-      announce("⌛ انتهى الوقت — الإجابة: " + (item.tail || item.ar));
-      nextIn(2000);
+      announce("⌛ محدش جاوب — الإجابة: " + (item.tail || item.ar));
+      nextIn(3000);
     }
   }
 
@@ -153,7 +154,7 @@
       cur.awarded = true;
       var nm = me().name || "عضو";
       var nd = Object.assign({}, cur.node || {}, {
-        kind: cur.kind, idx: Number((cur.node || {}).idx) || 1, q: cur.kind,
+        kind: cur.kind, idx: Number((cur.node || {}).idx) || 1, q: "",
         id: (cur.node || {}).id || "", startedAt: cur.stamp, endsAt: cur.endsAt,
         by: (cur.node || {}).by || "", byName: (cur.node || {}).byName || "", winner: meU
       });
@@ -178,7 +179,7 @@
     ensureData(kind).then(function (list) {
       var item = list[Math.floor(Math.random() * list.length)];
       var now = app.nowTs();
-      var node = { kind: kind, idx: n, q: kind, id: item.id || item.c, startedAt: now, endsAt: now + ROUND_MS, by: u.uid, byName: u.name || "", winner: "" };
+      var node = { kind: kind, idx: n, q: "", id: item.id || item.c, startedAt: now, endsAt: now + ROUND_MS, by: u.uid, byName: u.name || "", winner: "" };
       return app.dbSet("quiz/" + roomId, node).then(function () { return item; });
     }).catch(unavailable);
   }
@@ -231,6 +232,32 @@
       }).catch(unavailable);
     }, function () {});
   }
+
+  /* ---------- كلمة إيقاف من أي عضو ---------- */
+  function isStopWord(t) {
+    var x = String(t || "").trim().toLowerCase().replace(/[!.,؟?]/g, "");
+    return x === "stop" || x === "ستوب" || x === "قف" || x === "وقف" || x === "/وقف";
+  }
+  function stopScan() {
+    var S = ST();
+    if (!S || !S.msgs) return;
+    var keys = Object.keys(S.msgs);
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (stopSeen[k]) continue;
+      stopSeen[k] = 1;
+      var m = S.msgs[k] || {};
+      if (m.type && m.type !== "text") continue;
+      if (!isStopWord(m.text)) continue;
+      var had = !!((RUN && RUN.on) || cur);
+      if (!had) return;
+      var who = m.name || "عضو";
+      stop();
+      announce("⏹ " + who + " وقّف اللعبة");
+      return;
+    }
+  }
+  setInterval(function () { try { stopScan(); } catch (e) {} }, 1000);
 
   /* ---------- الأوامر ---------- */
   function command(text) {
