@@ -413,3 +413,9 @@ html body #msgList .m.mine.mine .bub.bub:not(.msgFeat),html body #msgList .m.min
 #sheetProfile .profxpl{order:6;text-align:center;font-size:12px;opacity:.8;margin:0}
 #sheetProfile .profhero .row{order:7;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 0!important}
 #sheetProfile .tabbar{margin-top:12px}
+/* profile: the light (XP) bar spans the card width, close X sits flush in the corner */
+#sheetProfile .profhero{padding-inline:14px!important}
+#sheetProfile .profbar{width:100%!important;max-width:none!important;margin:0!important;border-radius:999px!important}
+#sheetProfile .profprog,#sheetProfile .profxpl{width:100%!important;text-align:center!important}
+#sheetProfile .phead{position:relative!important;padding-inline-end:10px!important}
+#sheetProfile .phead .x{position:absolute!important;top:8px!important;inset-inline-end:8px!important;margin:0!important}
