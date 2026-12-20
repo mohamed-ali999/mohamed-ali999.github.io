@@ -235,3 +235,7 @@ html[data-th] #bottomNav *{color:var(--th-txt)!important}
 html[data-th] #composer{background:var(--th-bar)!important}
 html[data-th] #micSeatsWrap,html[data-th] #micSeats{background:var(--th-bar2)!important}
 html[data-th] #btnMe{background:var(--th-bar2)!important;border:1px solid var(--th-acc)!important;color:var(--th-txt)!important}
+
+/* admin panel: section headings inside a tab */
+.adminsec .asec-h{font-size:12px;font-weight:800;color:var(--dim);margin:14px 2px 6px;letter-spacing:.2px}
+.adminsec .asec-h:first-child{margin-top:2px}

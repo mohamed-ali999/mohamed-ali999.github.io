@@ -757,17 +757,12 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
     <div class="admhead" id="adminHead"></div>
     <div class="adm-tabs" id="adminTabs">
       <button data-atab="overview" class="on">نظرة عامة</button>
-      <button data-atab="members">الأعضاء</button>
-      <button data-atab="rooms">الغرف</button>
-      <button data-atab="msgs">الرسايل</button>
-      <button data-atab="reports">البلاغات</button>
-      <button data-atab="roles">الرتب والصلاحيات</button>
-      <button data-atab="look">المظهر</button>
-      <button data-atab="shop">الهدايا والنقط</button>
-      <button data-atab="bot">البوت والردود</button>
-      <button data-atab="notifs">إشعارات</button>
-      <button data-atab="stickers">الملصقات</button>
-      <button data-atab="log">السجل</button>
+      <button data-atab="members_all">الأعضاء والرتب</button>
+      <button data-atab="msgs_rooms">الرسايل والغرف</button>
+      <button data-atab="store">الهدايا والمتجر</button>
+      <button data-atab="notifs">الإشعارات</button>
+      <button data-atab="settings">إعدادات الموقع</button>
+      <button data-atab="reports" hidden>البلاغات</button>
     </div>
 
     <div class="adminsec on" data-asec="overview">
@@ -793,7 +788,8 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
       </div>
     </div>
 
-    <div class="adminsec" data-asec="bot">
+    <div class="adminsec" data-asec="quiz">
+      <div class="asec-h">المسابقات</div>
       <div class="acard">
         <div class="acard-h">المسابقات<span>بنك الأسئلة والتصنيفات</span></div>
         <div class="acard-b">
@@ -809,6 +805,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
       </div>
     </div>
     <div class="adminsec" data-asec="members">
+      <div class="asec-h">الأعضاء</div>
       <div class="acard">
         <div class="acard-h">إرسال ذهب<span>الذهب بيتضاف للعضو من هنا بس</span></div>
         <div class="acard-b">
@@ -832,6 +829,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
     </div>
 
     <div class="adminsec" data-asec="rooms">
+      <div class="asec-h">الغرف</div>
       <div class="acard">
         <div class="acard-h">إضافة غرفة</div>
         <div class="acard-b">
@@ -854,6 +852,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
     </div>
 
     <div class="adminsec" data-asec="msgs">
+      <div class="asec-h">الرسايل</div>
       <div class="acard">
         <div class="acard-h">رسايل الغرف</div>
         <div class="acard-b">
@@ -864,12 +863,14 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
     </div>
 
     <div class="adminsec" data-asec="reports">
+      <div class="asec-h">البلاغات</div>
       <div class="acard">
         <div class="acard-h">البلاغات<span>بلاغات الأعضاء على رسايل أو حسابات</span></div>
         <div class="acard-b"><div id="adminReports"></div></div>
       </div>
     </div>
     <div class="adminsec" data-asec="roles">
+      <div class="asec-h">الرتب والصلاحيات</div>
       <div class="acard">
         <div class="acard-h">الصلاحيات لكل رتبة</div>
         <div class="acard-b">
@@ -882,6 +883,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
     </div>
 
     <div class="adminsec" data-asec="look">
+      <div class="asec-h">المظهر</div>
       <div class="acard">
         <div class="acard-h">هوية الموقع</div>
         <div class="acard-b">
@@ -982,6 +984,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
     </div>
 
     <div class="adminsec" data-asec="shop">
+      <div class="asec-h">الهدايا والنقط</div>
       <div class="acard">
         <div class="acard-h">الهدايا وأسعارها</div>
         <div class="acard-b">
@@ -1008,6 +1011,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
     </div>
 
     <div class="adminsec" data-asec="bot">
+      <div class="asec-h">البوت والردود</div>
       <div class="acard">
         <div class="acard-h">اسم البوت<span>كل رسايل النظام بتطلع بالاسم ده</span></div>
         <div class="acard-b">
@@ -1078,6 +1082,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
     </div>
 
     <div class="adminsec" data-asec="notifs">
+      <div class="asec-h">الإشعارات</div>
       <div class="acard">
         <div class="acard-h">إشعار من السيستم<span>يوصل لكل المستخدمين</span></div>
         <div class="acard-b">
@@ -1090,6 +1095,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
       </div>
     </div>
     <div class="adminsec" data-asec="stickers">
+      <div class="asec-h">الملصقات</div>
       <div class="acard">
         <div class="acard-h">ملصقات الموقع<span>تقدر تمسح أي ملصق وتضيف جديد</span></div>
         <div class="acard-b"><div id="admStkList"></div></div>
@@ -1097,6 +1103,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
     </div>
 
     <div class="adminsec" data-asec="log">
+      <div class="asec-h">السجل</div>
       <div class="acard">
         <div class="acard-h">سجل العمليات<span>الأحدث فوق</span></div>
         <div class="acard-b">
@@ -1521,7 +1528,7 @@ if(sp){if(uid&&mode==="account"){window.__minSplashUntil=Date.now()+1900}else{tr
 </div>
 
 <script src="frames-media.js?v=18"></script>
-<script type="module" src="core.cfc58789.js?v=16"></script>
+<script type="module" src="core.cfc58789.js?v=17"></script>
 <script>
 (function(){
  function hdrh(){try{var h=document.querySelector('#appScreen .topbar')||document.querySelector('.topbar');var v=(h&&h.offsetHeight)||0;document.documentElement.style.setProperty('--hdrh',(v?Math.round(v):0)+'px')}catch(e){}}
@@ -1868,7 +1875,7 @@ try{
 <div id="stickerGrid"></div>
 <div id="stkRec"></div>
 </div>
-<link rel="stylesheet" href="themes.css?v=38">
+<link rel="stylesheet" href="themes.css?v=39">
   <script src="themes.js?v=8"></script>
 </body>
 </html>
