@@ -79,7 +79,7 @@
     else if (reason === "timeout" && item) {
       announce("⌛ انتهى الوقت — الإجابة: " + (item.tail || item.ar));
     }
-    try { app.dbSet("rooms/" + r + "/quiz", null).catch(function () {}); } catch (e) {}
+    try { app.dbSet("quiz/" + r, null).catch(function () {}); } catch (e) {}
     cur = null;
   }
 
@@ -152,14 +152,14 @@
     ensureData(kind).then(function (list) {
       var item = list[Math.floor(Math.random() * list.length)];
       var now = app.nowTs();
-      var node = { kind: kind, id: item.id || item.c, startedAt: now, endsAt: now + ROUND_MS, by: u.uid, byName: u.name || "" };
-      return app.dbSet("rooms/" + roomId + "/quiz", node).then(function () { return item; });
+      var node = { kind: kind, idx: 1, q: kind, id: item.id || item.c, startedAt: now, endsAt: now + ROUND_MS, by: u.uid, byName: u.name || "" };
+      return app.dbSet("quiz/" + roomId, node).then(function () { return item; });
     }).catch(unavailable);
   }
   function stop() {
     var app = A(), roomId = room();
     if (!roomId) return;
-    try { app.dbSet("rooms/" + roomId + "/quiz", null).catch(function () {}); } catch (e) {}
+    try { app.dbSet("quiz/" + roomId, null).catch(function () {}); } catch (e) {}
     clearRow(); cur = null; say("اللعبة اتوقفت");
   }
 
@@ -170,7 +170,7 @@
     if (watch.room === roomId && watch.unsub) return;
     if (watch.unsub) { try { watch.unsub(); } catch (e) {} }
     watch.room = roomId;
-    watch.unsub = app.onValue(app.dbRef("rooms/" + roomId + "/quiz"), function (snap) {
+    watch.unsub = app.onValue(app.dbRef("quiz/" + roomId), function (snap) {
       var q = snap.val();
       if (!q || !q.kind) { clearRow(); cur = null; return; }
       if (q.winner) return;
