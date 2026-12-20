@@ -44,13 +44,23 @@
   }
   function styleBar(bar) {
     var t = theme();
-    bar.style.cssText = [
-      "display:block", "box-sizing:border-box", "margin:6px 8px 0", "padding:9px 11px",
-      "min-height:66px", "max-height:74px", "overflow:hidden",
-      "border-radius:16px", "background:" + t.bg,
-      "border:1px solid " + t.line,
-      "box-shadow:" + t.shadow, "white-space:normal", "text-align:start"
-    ].join(";");
+    bar.style.cssText = "";
+    var imp = function (k, v) { try { bar.style.setProperty(k, v, "important"); } catch (e) { bar.style[k] = v; } };
+    imp("display", "block");
+    imp("box-sizing", "border-box");
+    imp("margin", "6px 8px 0");
+    imp("padding", "9px 11px");
+    imp("min-height", "66px");
+    imp("max-height", "74px");
+    imp("overflow", "hidden");
+    imp("border-radius", "16px");
+    imp("background", t.bg);
+    imp("border", "1px solid " + t.line);
+    imp("border-bottom", "1px solid " + t.line);
+    imp("box-shadow", t.shadow);
+    imp("white-space", "normal");
+    imp("text-align", "start");
+    imp("color", t.txt);
   }
 
   function render(ann) {
@@ -89,8 +99,8 @@
 
     var nm = document.createElement("span");
     nm.textContent = name;
-    nm.style.cssText = "font:700 12.5px Cairo,sans-serif;color:" + theme().txt + ";" +
-      "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62%";
+    nm.style.cssText = "font:700 12.5px Cairo,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62%";
+    try { nm.style.setProperty("color", theme().txt, "important"); } catch (e) { nm.style.color = theme().txt; }
 
     var badge = document.createElement("span");
     badge.textContent = "إعلان";
@@ -103,9 +113,8 @@
     var tx = document.createElement("div");
     tx.id = "annText";
     tx.textContent = text;
-    tx.style.cssText = "font:500 12px/1.35 Cairo,sans-serif;color:" + theme().txt2 + ";" +
-      "display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;" +
-      "word-break:break-word";
+    tx.style.cssText = "font:500 12px/1.35 Cairo,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;white-space:normal";
+    try { tx.style.setProperty("color", theme().txt2, "important"); } catch (e) { tx.style.color = theme().txt2; }
 
     main.appendChild(top);
     main.appendChild(tx);
