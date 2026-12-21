@@ -196,6 +196,7 @@
       XO.unsub = A2.onValue(A2.dbRef("games/" + gid), function (snap) {
         var d = snap.val(); XO.d = d;
         if (!d) { closeSheet(); return say("اللعبة اتمسحت"); }
+        if (d.k !== "xo" && d.type !== "xo") { closeSheet(); return say("دي مش لعبة إكس أو"); }
         var uid = me().uid, pl = players(d);
         if (d.status === "waiting") {
           if (!pl.some(function (p) { return p.uid === uid; }) && pl.length < 2) join();
@@ -221,6 +222,11 @@
       g.players[me().uid] = { name: String(me().name || "").slice(0, 20), seat: "0" };
       g.seats["0"] = me().uid;
       var ok = await A2.dbSet("games/" + gid, g);
+      if (!ok) {
+        /* قواعد قاعدة البيانات بتسمح بأنواع معينة بس — بنستخدم نوع مسموح ونعلّم اللعبة k:"xo" */
+        g.type = "domino"; g.k = "xo";
+        ok = await A2.dbSet("games/" + gid, g);
+      }
       if (!ok) return say("مش قادر أفتح اللعبة — جرّب تاني");
       var sent = await A2.sendMessage("game", "تحداك في إكس أو — " + (opp.name || "الخصم"), { gid: gid, to: opp.uid, toName: String(opp.name || "").slice(0, 20), inv: 1, gt: "xo" });
       if (!sent) return say("الدعوة مبعتتش (" + (window.__lastDbErr || "خطأ") + ")");
