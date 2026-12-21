@@ -66,6 +66,7 @@
     if (!sheet) return;
     var top = el("profTop");
     if (!top) return;
+    sheet.classList.add("pfx");
     if (!top.querySelector(".pfx-acts")) {
       var acts = document.createElement("div");
       acts.className = "pfx-acts";
