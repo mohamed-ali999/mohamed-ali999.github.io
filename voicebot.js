@@ -12,7 +12,7 @@
   var BOT_UID = "bot_voice";
   /* عنوان Worker الصوت (جيمناي). بيتقرأ من settings.ttsProxy ولو مش موجود يستخدم الثابت ده */
   var TTS_PROXY = "https://mafia-tts.max62076207.workers.dev";
-  var VB = { on: false, seat: null, room: null, seen: {}, lastAct: 0, speaking: false, off: false, guard: 0, based: 0, wowEnabled: false, audio: null, queue: 0 };
+  var VB = { on: false, seat: null, room: null, seen: {}, lastAct: 0, speaking: false, off: false, guard: 0, based: 0, wowEnabled: false, audio: null, queue: 0, gen: 0, spoken: {}, plays: 0 };
   try { VB.engine = localStorage.getItem("md_vb_engine") || "auto"; } catch (e) { VB.engine = "auto"; }
   function normalizeEngine() {
     if (VB.engine !== "auto") return;
@@ -122,10 +122,19 @@
     return googleUrl(chunk);
   }
   function stopAudio() {
-    try { if (VB.audio) { VB.audio.pause(); VB.audio.src = ""; } } catch (e) {}
+    try {
+      if (VB.audio) {
+        VB.audio.onended = null;
+        VB.audio.onerror = null;
+        VB.audio.pause();
+        VB.audio.src = "";
+      }
+    } catch (e) {}
     VB.audio = null;
   }
-  function playChunks(list, i) {
+  function playChunks(list, i, gen) {
+    if (gen === undefined) gen = VB.gen;
+    if (gen !== VB.gen) return;              /* اتلغى: جملة أحدث بدأت */
     if (VB.off) { VB.speaking = false; pill(); return; }
     if (i >= list.length) { VB.speaking = false; VB.audio = null; pill(); return; }
     var a;
@@ -133,27 +142,35 @@
     a.preload = "auto";
     a.src = engineUrl(list[i]);
     VB.audio = a;
-    a.onended = function () { playChunks(list, i + 1); };
+    a.onended = function () { if (gen === VB.gen) playChunks(list, i + 1, gen); };
     a.onerror = function () {
       VB.audio = null;
+      if (gen !== VB.gen) return;
       /* لو الصوت العصبي فشل: جوجل، وبعدين صوت الجهاز */
-      if (/^gemini/.test(VB.engine)) { VB.engine = "azure:shakir"; playChunks(list, i); return; }
-      if (/^azure/.test(VB.engine)) { VB.engine = "google"; playChunks(list, i); return; }
+      if (/^gemini/.test(VB.engine)) { VB.engine = "azure:shakir"; playChunks(list, i, gen); return; }
+      if (/^azure/.test(VB.engine)) { VB.engine = "google"; playChunks(list, i, gen); return; }
       speakDevice(list.slice(i).join(" "));
     };
     var pr = a.play();
-    if (pr && pr.catch) pr.catch(function () { VB.audio = null; speakDevice(list.slice(i).join(" ")); });
+    if (pr && pr.catch) pr.catch(function () { VB.audio = null; if (gen === VB.gen) speakDevice(list.slice(i).join(" ")); });
     VB.speaking = true; pill();
   }
-  function speak(text) {
+  function speak(text, id) {
     if (VB.off) return;
     var t = clampText(text);
     if (!t) return;
+    var key = String(id || (t.slice(0, 40) + "|" + t.length));
+    if (VB.spoken[key]) return;               /* نفس الرسالة متتقراش تاني أبدًا */
+    VB.spoken[key] = 1;
+    var keys = Object.keys(VB.spoken);
+    if (keys.length > 400) { for (var q = 0; q < 150; q++) delete VB.spoken[keys[q]]; }
+    VB.gen++;                                  /* يلغي أي جملة شغالة */
     quietOthers();
     try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
     stopAudio();
+    VB.plays++;
     normalizeEngine();
-    if (VB.engine !== "device" && !/^v:/.test(VB.engine)) { playChunks(splitText(t, 220), 0); return; }
+    if (VB.engine !== "device" && !/^v:/.test(VB.engine)) { playChunks(splitText(t, 220), 0, VB.gen); return; }
     speakDevice(t);
   }
   /* ---------- احتياطي: صوت الجهاز ---------- */
@@ -316,12 +333,16 @@
     var st = S(), room = st.room, F = A();
     if (!room || !F) return;
     try {
-      F.push(F.dbRef("rooms/" + room + "/messages"), {
+      var r = F.push(F.dbRef("rooms/" + room + "/messages"), {
         uid: BOT_UID, name: botName(), role: "bot", color: "#8b5cf6",
         type: "sys", bot: 1, vb: 1, text: String(text).slice(0, 300), ts: F.nowTs()
       });
+      /* بنعلّمه مقروء عشان tick مايقراهوش تاني — البوت بيتكلم مرة واحدة بس */
+      try {
+        if (r && r.key) VB.seen[r.key] = 1;
+      } catch (e) {}
     } catch (e) {}
-    speak(text);
+    speak(text, "vb:" + String(text).slice(0, 40) + ":" + (S().room || "") + ":" + Date.now());
   }
   function say(t) { try { A().toast(t); } catch (e) {} }
 
@@ -396,7 +417,7 @@
         var m = ms[k] || {};
         if (VB.seen[k]) return;
         VB.seen[k] = 1;
-        if (m.bot && m.vb) { speak(m.text || ""); return; }
+        if (m.bot && m.vb) { speak(m.text || "", "msg:" + k); return; }
         if (m.bot || m.type === "sys") return;
         var t = String(m.text || "").trim();
         if (!t || t.length > 60) return;
