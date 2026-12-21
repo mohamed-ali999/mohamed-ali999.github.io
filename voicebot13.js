@@ -641,6 +641,10 @@
     } catch (e) {}
   }
   setTimeout(testBtnBoot, 1200);
+  /* إبقاء الـSpace صاحي: ping كل 4 دقايق (بدون توليد) */
+  setInterval(function () {
+    try { fetch(ttsProxy() + "/warm", { mode: "cors" }).catch(function () {}); } catch (e) {}
+  }, 240000);
   window.__vbTick = setInterval(tick, 1200);
   /* مقعد البوت عند التحميل يتمسح — البوت ميقعدش على المايك لوحده */
   setTimeout(function () { try { purgeStale(true); } catch (e) {} }, 1500);
