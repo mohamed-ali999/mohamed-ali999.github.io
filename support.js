@@ -1,10 +1,10 @@
 /* ===== الدعم والاقتراحات: زر للعضو + صندوق للأدمن على مسار support ===== */
 (function () {
   "use strict";
+  /* الأنواع مطابقة لقواعد Firebase: idea أو issue بس */
   var TYPES = [
-    { id: "suggest", label: "اقتراح", ico: "💡" },
-    { id: "problem", label: "مشكلة", ico: "🛠️" },
-    { id: "complaint", label: "شكوى", ico: "⚠️" }
+    { id: "idea", label: "اقتراح", ico: "💡" },
+    { id: "issue", label: "مشكلة", ico: "🛠️" }
   ];
   function fn() { return window.__fn || {}; }
   function app() { return window.__app || {}; }
@@ -60,7 +60,7 @@
     return id || "—";
   }
 
-  var picked = "suggest";
+  var picked = "idea";
 
   function build() {
     if (document.getElementById("mdSupBox")) return;
@@ -73,7 +73,7 @@
           '<div class="mdSupTypes">' +
             TYPES.map(function (t) { return '<button type="button" data-t="' + t.id + '">' + t.ico + " " + t.label + "</button>"; }).join("") +
           "</div>" +
-          '<textarea id="mdSupText" maxlength="600" placeholder="اكتب اقتراحك أو المشكلة بالتفصيل…"></textarea>' +
+          '<textarea id="mdSupText" maxlength="1200" placeholder="اكتب اقتراحك أو المشكلة بالتفصيل…"></textarea>' +
           '<div class="mdSupRow"><button type="button" id="mdSupClose">إلغاء</button><button type="button" id="mdSupSend">إرسال</button></div>' +
         "</div>" +
         '<div id="mdSupList" style="display:none"></div>' +
@@ -109,13 +109,13 @@
     if (txt.length < 4) return toast("اكتب رسالة أطول شوية");
     var f = fn(), uid = myUid(), p = me();
     var key = (f.push ? f.push(f.dbRef("support")).key : String(Date.now()));
+    /* نفس حقول القواعد بالحرف: uid, name, type, text, ts — ومفيش أي حقل زيادة */
     var row = {
       uid: uid,
-      name: String(p.name || "").slice(0, 24),
+      name: String(p.name || "عضو").slice(0, 40),
       type: picked,
-      text: txt.slice(0, 600),
-      ts: (f.nowTs ? f.nowTs() : Date.now()),
-      status: "new"
+      text: txt.slice(0, 1200),
+      ts: (f.nowTs ? f.nowTs() : Date.now())
     };
     Promise.resolve(f.dbSet("support/" + key, row)).then(function (ok) {
       if (ok === false) { toast("الخدمة لسه مش متاحة — جرّب بعدين"); return; }
@@ -145,10 +145,10 @@
         var when = "";
         try { when = new Date(r.ts || 0).toLocaleString("ar-EG", { hour12: true }); } catch (e) { when = ""; }
         return '<div class="mdSupTicket" data-k="' + r.__k + '">' +
-          '<div class="t1">' + typeLabel(r.type) + " · " + String(r.name || r.uid || "").slice(0, 24) + (r.status === "done" ? " · ✅ تم" : "") + "</div>" +
+          '<div class="t1">' + typeLabel(r.type) + " · " + String(r.name || r.uid || "").slice(0, 24) +  + "</div>" +
           '<div class="t2">' + String(r.text || "").replace(/[<>&]/g, function (c) { return { "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]; }) + "</div>" +
           '<div class="t3">' + when + "</div>" +
-          '<div style="margin-top:8px"><button data-a="done">تم</button><button data-a="del">حذف</button></div>' +
+          '<div style="margin-top:8px"><button data-a="del">حذف</button></div>' +
         "</div>";
       }).join("");
       list.querySelectorAll("button[data-a]").forEach(function (b) {
@@ -156,8 +156,8 @@
           var card = b.closest(".mdSupTicket");
           var k = card.getAttribute("data-k");
           var act = b.getAttribute("data-a");
-          var pr = act === "del" ? f.dbSet("support/" + k, null) : f.dbUpdate("support/" + k, { status: "done" });
-          Promise.resolve(pr).then(function (ok) { if (ok === false) { toast("مش قادر — صلاحيات القواعد"); return; } card.remove(); toast(act === "del" ? "اتحذفت" : "اتعلّمت تم"); },
+          var pr = f.dbSet("support/" + k, null);
+          Promise.resolve(pr).then(function (ok) { if (ok === false) { toast("مش قادر — صلاحيات القواعد"); return; } card.remove(); toast("اتحذفت"); },
             function () { toast("مش قادر — صلاحيات القواعد"); });
         };
       });
