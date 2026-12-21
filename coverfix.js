@@ -125,7 +125,22 @@
     "box-shadow:none!important;border:0!important;background:transparent!important;font-weight:900!important;text-decoration:none!important}",
     "#sheetProfile #profTop #profTabs button::after,#sheetProfile #profTop #profTabs button.on::after{content:none!important;display:none!important;background:none!important;box-shadow:none!important}",
     "#sheetProfile #profTop #profTabs button:not(.on){opacity:.68!important;font-weight:600!important}",
-    "#sheetProfile #profTop #profTabs button.on svg{stroke:#fff!important}"
+    "#sheetProfile #profTop #profTabs button.on svg{stroke:#fff!important}",
+    /* v28: شريط التابات الحقيقي (divs جوه #profTabs) فوق آخر صورة المحتوى — مفيش أي شريط أبيض */
+    "#sheetProfile .panel.glass,#sheetProfile .panel{background:#171423!important;background-image:none!important}",
+    "#sheetProfile #profTabs{margin:-46px 0 0!important;height:46px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:22px!important;position:relative!important;z-index:6!important;background:linear-gradient(180deg,rgba(23,20,35,0) 0%,rgba(23,20,35,.55) 45%,rgba(23,20,35,.94) 100%)!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0 12px!important;overflow:visible!important}",
+    "#sheetProfile #profTabs>*{color:#fff!important;-webkit-text-fill-color:#fff!important;background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;opacity:.75!important;font-weight:600!important;padding:6px 2px!important;position:relative!important;display:flex!important;align-items:center!important;gap:6px!important;font-size:13px!important;line-height:1!important}",
+    "#sheetProfile #profTabs>*.on{opacity:1!important;font-weight:800!important}",
+    "#sheetProfile #profTabs>*.on::after{content:\"\"!important;position:absolute!important;left:0!important;right:0!important;bottom:1px!important;height:2.5px!important;border-radius:3px!important;background:#a78bfa!important;box-shadow:0 0 8px rgba(167,139,250,.95)!important}",
+    "#sheetProfile #profTabs>*.hidden{display:none!important}",
+    "#sheetProfile #profTabs svg{stroke:#fff!important;color:#fff!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))!important}",
+    /* نص البروفايل فاتح على الخلفية الداكنة */
+    "#sheetProfile #profName,#sheetProfile .profname{color:#fff!important;-webkit-text-fill-color:#fff!important}",
+    "#sheetProfile #profStats,#sheetProfile #profStats *,#sheetProfile #profDetails,#sheetProfile #profDetails *{color:#ece8f8!important}",
+    "#sheetProfile .ptiles>*, #sheetProfile #profStats>div{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.10)!important}",
+    "#sheetProfile #profLevelBtn,#sheetProfile #profShopBtn{background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important}",
+    "#sheetProfile #profDmClosed{background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important}",
+    "#sheetProfile #profTop #profTabs{margin-top:-46px!important}"
   ].join("");
   function inject() {
     if (document.getElementById("mdCoverFix")) return;
