@@ -209,79 +209,21 @@
   /* ---------- شريط صغير فوق الشيتات (z-index 58) ---------- */
   function pill() {
     var el = document.getElementById("vbPill");
-    var show = VB.speaking || VB.on;
-    if (!show) { if (el) el.remove(); return; }
+    /* مفيش مستطيل أسود: أيقونة إيقاف صغيرة جدًا وشفافة، وبتظهر بس وقت الكلام */
+    if (!VB.speaking) { if (el) el.remove(); return; }
     if (!el) {
       el = document.createElement("div");
       el.id = "vbPill";
-      el.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:128px;z-index:58;display:flex;align-items:center;gap:6px;" +
-        "background:rgba(23,20,35,.92);color:#fff;border:1px solid rgba(124,58,237,.55);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800;max-width:92vw";
+      el.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:132px;z-index:58;display:flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0";
       document.body.appendChild(el);
     }
     el.textContent = "";
-    var t = document.createElement("span");
-    t.textContent = (VB.speaking ? "🎙️ " + botName() + " بيتكلم…" : "🎙️ " + botName() + " على المايك") + (VB.seat ? "" : "");
-    el.appendChild(t);
     var b = document.createElement("button");
     b.type = "button"; b.textContent = "⏹";
-    b.style.cssText = "background:#7c3aed;color:#fff;border:0;border-radius:999px;width:26px;height:26px;font-size:12px;line-height:1";
+    b.title = "إيقاف صوت البوت";
+    b.style.cssText = "background:rgba(23,20,35,.55);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;width:30px;height:30px;font-size:12px;line-height:1;opacity:.85";
     b.onclick = function (ev) { ev.stopPropagation(); stopSpeech(); };
     el.appendChild(b);
-    var m = document.createElement("button");
-    m.type = "button"; m.textContent = VB.off ? "🔇" : "🔊";
-    m.style.cssText = "background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;width:26px;height:26px;font-size:12px;line-height:1";
-    m.onclick = function (ev) {
-      ev.stopPropagation();
-      VB.off = !VB.off;
-      try { localStorage.setItem("md_vb_off", VB.off ? "1" : "0"); } catch (e) {}
-      if (VB.off) stopSpeech();
-      pill();
-    };
-    el.appendChild(m);
-    /* اختيار الصوت: جوجل الطبيعي + أي أصوات عربية على الجهاز */
-    try {
-      var opts = [];
-      if (ttsProxy()) opts.push({ id: "gemini", label: "جيمناي" });
-      opts = opts.concat([
-        { id: "azure:shakir", label: "عواطلي (مصري)" },
-        { id: "azure:salma", label: "سلمى (مصري)" },
-        { id: "azure:hamed", label: "حامد (سعودي)" },
-        { id: "google", label: "جوجل" },
-        { id: "device", label: "صوت الجهاز" }
-      ]);
-      var vs = arVoices();
-      for (var q = 0; q < vs.length; q++) opts.push({ id: "v:" + vs[q].name, label: String(vs[q].name).slice(0, 12) });
-      var curIdx = 0;
-      for (var z0 = 0; z0 < opts.length; z0++) if (opts[z0].id === VB.engine) curIdx = z0;
-      var vb2 = document.createElement("button");
-      vb2.type = "button";
-      vb2.textContent = "🔉 " + opts[curIdx].label + (opts.length > 1 ? " (" + (curIdx + 1) + "/" + opts.length + ")" : "");
-      vb2.title = "غيّر صوت البوت";
-      vb2.style.cssText = "background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;height:26px;padding:0 8px;font-size:11px;line-height:1;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
-      vb2.onclick = function (ev) {
-        ev.stopPropagation();
-        var list = [];
-        if (ttsProxy()) list.push({ id: "gemini", label: "جيمناي" });
-        list = list.concat([
-          { id: "azure:shakir", label: "عواطلي (مصري)" },
-          { id: "azure:salma", label: "سلمى (مصري)" },
-          { id: "azure:hamed", label: "حامد (سعودي)" },
-          { id: "google", label: "جوجل" },
-          { id: "device", label: "صوت الجهاز" }
-        ]);
-        var vv = arVoices();
-        for (var i2 = 0; i2 < vv.length; i2++) list.push({ id: "v:" + vv[i2].name, label: String(vv[i2].name).slice(0, 12) });
-        var k2 = 0;
-        for (var j2 = 0; j2 < list.length; j2++) if (list[j2].id === VB.engine) k2 = j2;
-        var next = list[(k2 + 1) % list.length];
-        VB.engine = next.id;
-        try { localStorage.setItem("md_vb_engine", VB.engine); } catch (e) {}
-        stopSpeech();
-        speak("أهلاً بيك، ده صوتي الجديد");
-        setTimeout(pill, 60);
-      };
-      el.appendChild(vb2);
-    } catch (e) {}
   }
 
   /* ---------- مايك ---------- */
