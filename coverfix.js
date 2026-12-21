@@ -262,6 +262,7 @@
       if (box) box.style.setProperty("display", "none", "important");
       var have = !!url;
       pan.classList.toggle("md-c2bg", have);
+      if (have) pan.classList.remove("md-light");   /* فوق صورة: النص أبيض دايمًا */
       sec.classList.toggle("md-c2bg", have);
       if (!have) {
         sec.style.removeProperty("background-image");
