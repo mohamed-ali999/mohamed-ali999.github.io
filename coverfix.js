@@ -58,8 +58,18 @@
     "#sheetProfile #profTop #profAvatar{margin-top:0!important;position:relative!important;z-index:4!important;",
     "border:2px solid rgba(255,255,255,.38)!important;box-shadow:0 10px 22px rgba(0,0,0,.5)!important}",
     /* صورة المحتوى تحت التابات بعرض كامل بدون فراغ أبيض */
-    "#sheetProfile #mdCover2{margin:0!important;border-radius:0!important;width:100%!important;height:132px!important;display:block!important;",
-    "background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;box-shadow:none!important}"
+    "#sheetProfile #mdCover2{margin:0!important;border-radius:0!important;width:100%!important;display:block!important;line-height:0!important;",
+    "background:none!important;background-image:none!important;box-shadow:none!important;overflow:hidden!important}",
+    "#sheetProfile #mdCover2 img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;margin:0!important;border-radius:0!important}",
+    /* شريط التابات شفاف فوق الصور */
+    "#sheetProfile #profTop #profTabs{background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;",
+    "-webkit-backdrop-filter:none!important;backdrop-filter:none!important;position:relative!important;z-index:5!important;margin:0!important}",
+    "#sheetProfile #profTop #profTabs button{background:transparent!important;box-shadow:none!important;border:0!important;color:#fff!important;",
+    "-webkit-text-fill-color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.8)!important;opacity:.92!important}",
+    "#sheetProfile #profTop #profTabs button svg{stroke:#fff!important;filter:drop-shadow(0 1px 4px rgba(0,0,0,.8))!important}",
+    "#sheetProfile #profTop #profTabs button.on{color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;",
+    "box-shadow:inset 0 -3px 0 0 #c4b5fd!important;font-weight:900!important}",
+    "#sheetProfile #profTop #profTabs button.on svg{stroke:#fff!important}"
   ].join("");
   function inject() {
     if (document.getElementById("mdCoverFix")) return;
@@ -124,10 +134,17 @@
         tabs.parentNode.insertBefore(box, tabs.nextSibling);
       }
       box.style.setProperty("display", "block", "important");
-      if (box.getAttribute("data-bg") !== url) {
-        box.setAttribute("data-bg", url);
-        box.style.setProperty("background-image", "url(\"" + url + "\")", "important");
+      var im = box.querySelector("img");
+      if (!im) {
+        im = document.createElement("img");
+        im.alt = "";
+        box.appendChild(im);
       }
+      if (im.getAttribute("src") !== url) im.setAttribute("src", url);
+      /* الصورة تبدأ من نفس نقطة نهاية الغلاف: شريط التابات فوقها مش بينهم */
+      var th = Math.round(tabs.getBoundingClientRect().height) || 0;
+      var mt = th ? "-" + th + "px" : "0px";
+      if (box.style.getPropertyValue("margin-top") !== mt) box.style.setProperty("margin-top", mt, "important");
     } catch (e) {}
   }
   function boot() {
