@@ -76,6 +76,7 @@
   var SEL = "button, .iconbtn, .tbbtn, .tab, .panetab, .plmini, .ab-play, .ab-x, .tx, .x, .mini, [role=button], .linkbtn, .pillbtn";
   function apply(root) {
     var scope = root && root.querySelectorAll ? root : document;
+    if (!scope.querySelector) return 0;
     var els = scope.querySelectorAll(SEL);
     var n = 0;
     for (var i = 0; i < els.length; i++) {
@@ -87,7 +88,6 @@
       var name = nameFor(e.textContent);
       if (!name) continue;
       var size = 20;
-      try { var r = e.getBoundingClientRect(); if (r.width >= 44 || r.height >= 44) size = 24; } catch (err) {}
       var label = e.getAttribute("aria-label") || e.getAttribute("title") || "";
       e.setAttribute("data-icon", name);
       if (label) e.setAttribute("aria-label", label);
@@ -122,7 +122,7 @@
       var mo = new MutationObserver(function (muts) {
         var need = false;
         for (var i = 0; i < muts.length; i++) { if (muts[i].addedNodes && muts[i].addedNodes.length) { need = true; break; } }
-        if (need) { clearTimeout(boot._t); boot._t = setTimeout(function () { apply(document); }, 60); }
+        if (need) { clearTimeout(boot._t); boot._t = setTimeout(function () { apply(document); }, 200); }
       });
       mo.observe(document.body, { childList: true, subtree: true });
     } catch (e) {}
