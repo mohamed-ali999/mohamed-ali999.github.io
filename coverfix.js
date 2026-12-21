@@ -82,7 +82,9 @@
     "-webkit-text-fill-color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.8)!important;opacity:.92!important}",
     "#sheetProfile #profTop #profTabs button svg{stroke:#fff!important;filter:drop-shadow(0 1px 4px rgba(0,0,0,.8))!important}",
     "#sheetProfile #profTop #profTabs button.on{color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;",
-    "box-shadow:inset 0 -3px 0 0 #c4b5fd!important;font-weight:900!important}",
+    "box-shadow:none!important;border:0!important;background:transparent!important;font-weight:900!important;text-decoration:none!important}",
+    "#sheetProfile #profTop #profTabs button::after,#sheetProfile #profTop #profTabs button.on::after{content:none!important;display:none!important;background:none!important;box-shadow:none!important}",
+    "#sheetProfile #profTop #profTabs button:not(.on){opacity:.68!important;font-weight:600!important}",
     "#sheetProfile #profTop #profTabs button.on svg{stroke:#fff!important}"
   ].join("");
   function inject() {
