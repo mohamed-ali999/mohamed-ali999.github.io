@@ -670,9 +670,9 @@
     var wrap = document.createElement("div");
     wrap.id = "vbVoiceSheet";
     wrap.setAttribute("dir", "rtl");
-    wrap.style.cssText = "position:fixed;inset:0;z-index:61;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;-webkit-tap-highlight-color:transparent";
+    wrap.style.cssText = "position:fixed;inset:0;z-index:61;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;-webkit-tap-highlight-color:transparent";
     var sheet = document.createElement("div");
-    sheet.style.cssText = "width:100%;max-height:78vh;overflow:auto;background:#171423;color:#fff;border-radius:20px 20px 0 0;padding:12px 12px 20px;box-sizing:border-box;box-shadow:0 -8px 30px rgba(0,0,0,.5);font-family:inherit";
+    sheet.style.cssText = "width:100%;max-width:430px;margin:0 auto;max-height:78vh;overflow:auto;background:#171423;color:#fff;border-radius:20px 20px 0 0;padding:12px 12px 20px;box-sizing:border-box;box-shadow:0 -8px 30px rgba(0,0,0,.5);font-family:inherit";
     var h = document.createElement("div");
     h.style.cssText = "display:flex;align-items:center;gap:8px;padding:2px 4px 10px";
     h.innerHTML = '<div style="flex:1;min-width:0"><div style="font-weight:800;font-size:15px">صوت عواطلي 🎙️</div>' +
