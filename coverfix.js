@@ -471,7 +471,7 @@
   try{
     var st=document.createElement('style'); st.id='__cfV46css';
     st.textContent = [
-      '#dmList{box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important;padding:8px 10px!important;display:flex!important;flex-direction:column!important;gap:6px!important}',
+      '#dmList{box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important;scrollbar-gutter:stable!important;padding:8px 10px!important;display:flex!important;flex-direction:column!important;gap:6px!important}',
       '#dmList .m{max-width:100%!important;min-width:0!important;align-self:stretch!important;width:100%!important;box-sizing:border-box!important;display:flex!important;gap:8px!important;padding:0!important;margin:0!important;transition:none!important;animation:none!important;transform:none!important}',
       '#dmList .m.mine .bub{margin-left:auto!important;margin-right:0!important}',
       '#dmList .m:not(.mine) .bub{margin-right:auto!important;margin-left:0!important}',
