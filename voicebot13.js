@@ -571,7 +571,7 @@
     VB.room = S().room;
     if (!VB.on) VB.on = true;
     if (!VB.seat) await takeSeat();
-    VB.hold = false;
+    /* منلمسش VB.hold: لو فيه أمر طلوع صريح البوت يفضل على المايك */
     pill();
     VB.busy = true; pill();
     var q = String(text || "").trim() || "هاي";
