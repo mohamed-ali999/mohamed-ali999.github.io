@@ -209,7 +209,7 @@
         try {
           a.src = azureUrl(list[i]);
           var pr2 = a.play();
-          if (pr2 && pr2.catch) pr2.catch(function () { VB.audio = null; if (gen === VB.gen) { VB.speaking = false; pill(); } });
+          if (pr2 && pr2.catch) pr2.catch(function () { VB.audio = null; if (gen === VB.gen) { VB.speaking = false; pill(); drainQ(); } });
           return;
         } catch (e) {}
       }
@@ -227,8 +227,8 @@
         if (gen !== VB.gen) return;
         try {
           var p2 = a.play();
-          if (p2 && p2.catch) p2.catch(function () { VB.audio = null; if (gen === VB.gen) { VB.speaking = false; pill(); } });
-        } catch (e) { VB.speaking = false; pill(); }
+          if (p2 && p2.catch) p2.catch(function () { VB.audio = null; if (gen === VB.gen) { VB.speaking = false; pill(); drainQ(); } });
+        } catch (e) { VB.speaking = false; pill(); drainQ(); }
       }, 400);
     });
     VB.speaking = true; pill();
@@ -691,6 +691,7 @@
   /* ---------- متابعة الشات ---------- */
   function tick() {
     try {
+      if (!VB.speaking && VB.q.length) drainQ();
       var st = S(), room = st.room, ms = st.msgs || {};
       if (!room) return;
       /* صوت البوت بيتزامن من الإعدادات: أي واحد يختار صوت، الكل يسمعه فورًا */
