@@ -80,11 +80,25 @@
 
   function boot() {
     apply();
-    try {
-      var mo = new MutationObserver(function () { apply(); });
-      mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "src"] });
-    } catch (e) {}
-    setInterval(apply, 800);
+    var obs = null;
+    function attach() {
+      var sheet = document.getElementById("sheetProfile");
+      if (!sheet) { setTimeout(attach, 800); return; }
+      if (obs) return;
+      try {
+        obs = new MutationObserver(function (muts) {
+          for (var i = 0; i < muts.length; i++) {
+            var m = muts[i];
+            if (m.type === "attributes" && m.target && m.target.id === "profCover") { apply(); return; }
+            if (m.type === "attributes" && m.target === sheet && sheet.classList.contains("open")) { apply(); return; }
+            if (m.addedNodes && m.addedNodes.length) { if (sheet.classList.contains("open")) apply(); return; }
+          }
+        });
+        obs.observe(sheet, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "src"] });
+      } catch (e) {}
+      apply();
+    }
+    attach();
   }
   window.__profile = { apply: apply, luminance: luminance };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
