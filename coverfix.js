@@ -26,6 +26,13 @@
     /* شريط التمرير في RTL بيظهر على الشمال كشريط فاتح — نخفيه (السحب باللمس شغال) */
     "#sheetProfile,#sheetProfile .panel{scrollbar-width:none!important;-ms-overflow-style:none!important}",
     "#sheetProfile::-webkit-scrollbar,#sheetProfile .panel::-webkit-scrollbar{width:0!important;height:0!important;display:none!important;background:transparent!important}",
+    /* ثيم فاتح: كل نصوص صفحة الملف تبقى غامقة (مش الاسم والتابات بس) */
+    "#sheetProfile .panel.md-light #profStats,#sheetProfile .panel.md-light #profStats *,",
+    "#sheetProfile .panel.md-light #profDetails,#sheetProfile .panel.md-light #profDetails *,",
+    "#sheetProfile .panel.md-light #profBioBlock,#sheetProfile .panel.md-light #profBioBlock *,",
+    "#sheetProfile .panel.md-light #profAchRow,#sheetProfile .panel.md-light #profAchRow *,",
+    "#sheetProfile .panel.md-light .adminsec .sechead,#sheetProfile .panel.md-light .adminsec .tiny,",
+    "#sheetProfile .panel.md-light .adminsec label{color:#171423!important;-webkit-text-fill-color:#171423!important;text-shadow:none!important}",
     "#sheetProfile .adminsec{margin:0!important;border-radius:0!important;padding:10px 12px 14px!important;background-image:none!important}",
     "#sheetProfile .tabbar{margin:0!important;border-radius:0!important}",
     "#sheetProfile #profTop{position:relative!important;overflow:hidden!important;border-radius:18px 18px 0 0!important;",
@@ -140,6 +147,8 @@
     try {
       var top = document.getElementById("profTop");
       if (!top) return;
+      var pan = document.querySelector("#sheetProfile .panel");
+      if (pan) pan.classList.toggle("md-light", panelIsLight());
       var hasCover = top.classList.contains("md-hascover");
       var col = hasCover ? "#ffffff" : (panelIsLight() ? "#171423" : "#ffffff");
       var ids = ["profName", "profRoleBig", "profUser", "profXpLabel", "profStatusLine", "profLevelChip", "profTitleChip", "profVerify"];
