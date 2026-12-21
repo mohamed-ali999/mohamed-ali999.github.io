@@ -157,7 +157,7 @@
       var top = document.getElementById("profTop");
       if (!top) return;
       var pan = document.querySelector("#sheetProfile .panel");
-      if (pan) pan.classList.toggle("md-light", panelIsLight());
+      if (pan) pan.classList.toggle("md-light", panelIsLight() && !pan.classList.contains("md-c2bg"));
       var hasCover = top.classList.contains("md-hascover");
       var col = hasCover ? "#ffffff" : (panelIsLight() ? "#171423" : "#ffffff");
       var ids = ["profName", "profRoleBig", "profUser", "profXpLabel", "profStatusLine", "profLevelChip", "profTitleChip", "profVerify"];
