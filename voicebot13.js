@@ -34,12 +34,20 @@
     return !!(b && String(b.rec.iid || "") === IID);
   }
   var VB = { on: false, seat: null, room: null, seen: {}, lastAct: 0, speaking: false, off: false, guard: 0, based: 0, wowEnabled: false, audio: null, queue: 0, gen: 0, spoken: {}, plays: 0, hold: false, busy: false, lastSay: "", purged: {}, aiDown: 0 };
-  try { VB.engine = localStorage.getItem("md_vb_engine") || "auto"; } catch (e) { VB.engine = "auto"; }
+  VB.engine = "auto";
+  try { localStorage.removeItem("md_vb_engine"); } catch (e) {}
   function normalizeEngine() {
     if (VB.engine !== "auto") return;
     VB.engine = ttsProxy() ? "gemini" : "azure:shakir";
   }
-  try { VB.off = localStorage.getItem("md_vb_off") === "1"; } catch (e) {}
+  /* الصوت مش مكتوم افتراضيًا — أي مفتاح كتم قديم بيتمسح */
+  VB.off = false;
+  try {
+    localStorage.removeItem("md_vb_off");
+    localStorage.removeItem("md_vb_muted");
+    localStorage.removeItem("botMuted");
+    localStorage.removeItem("audioMuted");
+  } catch (e) {}
   /* صوت البوت: القرار الرسمي «Charon» — وبيتغيّر من settings/botVoice (بيسمعه كل الموجودين) */
   VB.geminiVoice = "Charon";
   try { var _sv = localStorage.getItem("md_vb_voice2"); if (_sv) VB.geminiVoice = _sv; } catch (e) {}
@@ -168,6 +176,7 @@
       a = VB.el;
     } catch (e) { return speakDevice(list.slice(i).join(" ")); }
     a.preload = "auto";
+    try { a.muted = false; a.volume = 1; } catch (e) {}
     a.__fb = 0;
     a.src = engineUrl(list[i]);
     VB.audio = a;
@@ -313,6 +322,29 @@
     b.onclick = function (ev) { ev.stopPropagation(); stopSpeech(); };
     el.appendChild(b);
   }
+
+  /* ---------- زر «جرّب الصوت» ---------- */
+  function testBtn() {
+    if (document.getElementById("vbTest")) return;
+    var b = document.createElement("button");
+    b.id = "vbTest"; b.type = "button"; b.textContent = "🔊";
+    b.title = "جرّب صوت البوت";
+    b.style.cssText = "position:fixed;left:10px;bottom:186px;z-index:57;width:34px;height:34px;border-radius:999px;" +
+      "background:rgba(23,20,35,.72);color:#fff;border:1px solid rgba(167,139,250,.55);font-size:15px;line-height:1;" +
+      "display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)";
+    b.onclick = function (ev) {
+      ev.stopPropagation(); ev.preventDefault();
+      unlockAudio();
+      try {
+        VB.gen++;
+        stopAudio();
+        VB.speaking = false;
+        playChunks(splitText("أهلاً بيك، أنا عواطلي، الصوت شغال كده", 120), 0, VB.gen);
+      } catch (e) {}
+    };
+    document.body.appendChild(b);
+  }
+  function testBtnBoot() { try { testBtn(); } catch (e) {} }
 
   /* ---------- مايك ---------- */
   function micSeats() {
@@ -598,6 +630,7 @@
       });
     } catch (e) {}
   }
+  setTimeout(testBtnBoot, 1200);
   window.__vbTick = setInterval(tick, 1200);
   /* مقعد البوت عند التحميل يتمسح — البوت ميقعدش على المايك لوحده */
   setTimeout(function () { try { purgeStale(true); } catch (e) {} }, 1500);
@@ -770,5 +803,5 @@
     } catch (e) {}
   }, true);
 
-  window.__voicebot = { activate: activate, deactivate: deactivate, speak: speak, stop: stopSpeech, voices: arVoices, seat: takeSeat, url: engineUrl, azure: azureUrl, gemini: geminiUrl, setProxy: function (u) { TTS_PROXY = String(u || ""); normalizeEngine(); }, state: function () { return { on: VB.on, seat: VB.seat, speaking: VB.speaking, off: VB.off, engine: VB.engine, plays: VB.plays, spokenCount: Object.keys(VB.spoken).length, voice: (arVoice() || {}).name || null, botVoice: VB.geminiVoice, hold: VB.hold, busy: VB.busy, lastSay: VB.lastSay }; }, askAI: askAI, ask: function (t) { try { return replyVoice(String(t || ""), { name: (me().name || "") }); } catch (e) {} }, picker: openSheet, setVoice: chooseVoice, voices2: VOICES };
+  window.__voicebot = { activate: activate, deactivate: deactivate, speak: speak, stop: stopSpeech, voices: arVoices, seat: takeSeat, url: engineUrl, azure: azureUrl, gemini: geminiUrl, setProxy: function (u) { TTS_PROXY = String(u || ""); normalizeEngine(); }, state: function () { return { on: VB.on, seat: VB.seat, speaking: VB.speaking, off: VB.off, engine: VB.engine, plays: VB.plays, spokenCount: Object.keys(VB.spoken).length, voice: (arVoice() || {}).name || null, botVoice: VB.geminiVoice, hold: VB.hold, busy: VB.busy, lastSay: VB.lastSay }; }, askAI: askAI, test: function () { unlockAudio(); VB.gen++; stopAudio(); playChunks(splitText("أهلاً بيك، أنا عواطلي، الصوت شغال كده", 120), 0, VB.gen); }, ask: function (t) { try { return replyVoice(String(t || ""), { name: (me().name || "") }); } catch (e) {} }, picker: openSheet, setVoice: chooseVoice, voices2: VOICES };
 })();
