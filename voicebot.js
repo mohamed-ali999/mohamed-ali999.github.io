@@ -243,6 +243,35 @@
     setTimeout(function () { pill(); }, 2500);
   }
 
+  /* ---------- رد البوت بالصوت على «عواطلي <رسالة>» ---------- */
+  function pickReply(text, who) {
+    var t = String(text || "").trim().replace(/[!؟.,،]+$/g, "");
+    var n = who || "يا صاحبي";
+    if (!t || /^(هاي|هلا|سلام|أهلاً|اهلا|ازيك|إزيك|عامل ايه|إيه أخبارك|اخبارك|صباح الخير|مساء الخير)/.test(t))
+      return "أهلاً بيك يا " + n + "، أنا عواطلي. تمام والحمد لله، إنت عامل إيه؟";
+    if (/اسمك|مين انت|مين إنت|انت مين|بتعمل ايه|بتعمل إيه/.test(t))
+      return "أنا عواطلي، بوت الغرفة. بسمعك وبكلمك على المايك، ونازل بأمرك.";
+    if (/شكرا|شكرًا|تسلم|ربنا يخليك/.test(t)) return "العفو يا " + n + "، تحت أمرك في أي وقت.";
+    if (/سلام|باي|مع السلامة|تصبح على خير/.test(t)) return "سلام يا " + n + "، في رعاية الله.";
+    if (/نكتة|ضحكني|اضحك/.test(t)) return "مرة واحد ركب أتوبيس، لاقى الكمسري بيقول له: شباك ولا ممر؟ قال له: أنا جاي أتفرج.";
+    if (/غني|أغنية|اغنية/.test(t)) return "مش هغني أحسن ما الناس تزعل مني يا " + n + " 😄";
+    if (/كورة|ماتش|الأهلي|الزمالك/.test(t)) return "الكورة حلوة يا " + n + "، بس أنا بوت مبعرفش ألعب.";
+    if (/ازيك|إزيك|عامل ايه/.test(t)) return "أنا تمام يا " + n + "، وإنت؟";
+    return "سمعتك يا " + n + ". " + t + " — قوللي أكتر وأنا معاك.";
+  }
+  function whoName(m) {
+    var n = String((m && m.name) || "").trim();
+    return n ? n.split(" ")[0].slice(0, 16) : "يا صاحبي";
+  }
+  async function replyVoice(text, m) {
+    VB.room = S().room;
+    if (!VB.seat) await takeSeat();
+    VB.on = true;
+    pill();
+    var out = pickReply(text, whoName(m));
+    setTimeout(function () { speak(out); }, 120);
+  }
+
   /* ---------- متابعة الشات ---------- */
   function tick() {
     try {
@@ -270,8 +299,14 @@
         var t = String(m.text || "").trim();
         if (!t || t.length > 60) return;
         var low = t.replace(/[!؟.,،]/g, "").trim();
-        if (/^(بوت|البوت|يا بوت)$/.test(low) || /(^|\s)بوت(\s|$)/.test(low)) { activate(); return; }
-        if (/^(انزل|انزل من المايك|انزل يا بوت)$/.test(low)) { deactivate(); return; }
+        /* كلمة التشغيل بقت «عواطلي» — و«بوت» سايبينها للغباء الاصطناعي */
+        var atMe = /^(يا\s+)?عواطلي(\s|$)/.test(low) || low === "عواطلي";
+        if (atMe) {
+          var rest = low.replace(/^(يا\s+)?عواطلي\s*/, "").trim();
+          if (/انزل|نزل|قوم|اطلع برة|اطلع بره/.test(rest)) { deactivate(); return; }
+          if (/اطلع|طلع|على المايك|عالمايك|المايك/.test(rest)) { activate(); return; }
+          replyVoice(rest || "هاي", m); return;
+        }
         /* جاهز ومقفول: «بوت دبل واو» — محمد لسه بيأكد المعنى، بنشغّله لما يقول */
         if (VB.wowEnabled && /^بوت\s+دبل\s*واو$/.test(low)) { botSay("دبل واو 🔥"); return; }
       });
