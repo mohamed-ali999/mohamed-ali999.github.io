@@ -26,6 +26,15 @@
     /* شريط التمرير في RTL بيظهر على الشمال كشريط فاتح — نخفيه (السحب باللمس شغال) */
     "#sheetProfile,#sheetProfile .panel{scrollbar-width:none!important;-ms-overflow-style:none!important}",
     "#sheetProfile::-webkit-scrollbar,#sheetProfile .panel::-webkit-scrollbar{width:0!important;height:0!important;display:none!important;background:transparent!important}",
+    /* بلوك المعلومات فوق صورة المحتوى: نص أبيض بظل، ومفيش أي خلفية بيضا */
+    "#sheetProfile .panel.md-c2bg{background-color:#171423!important;background-image:none!important}",
+    "#sheetProfile .panel.md-c2bg [data-psec=info],#sheetProfile [data-psec=info].md-c2bg{background-color:transparent!important;border:0!important}",
+    "#sheetProfile .panel.md-c2bg [data-psec=info] *,#sheetProfile [data-psec=info].md-c2bg *{color:#fff!important;-webkit-text-fill-color:#fff!important;",
+    "text-shadow:0 1px 6px rgba(0,0,0,.85)!important}",
+    "#sheetProfile .panel.md-c2bg [data-psec=info] .sechead,#sheetProfile .panel.md-c2bg [data-psec=info] .tiny{color:rgba(255,255,255,.82)!important}",
+    "#sheetProfile .panel.md-c2bg [data-psec=info] > div,#sheetProfile .panel.md-c2bg [data-psec=info] > div > div{background-color:transparent!important;background-image:none!important;border-color:rgba(255,255,255,.18)!important}",
+    "#sheetProfile .panel.md-c2bg #mdSupBtn{background:rgba(124,58,237,.92)!important;border-color:rgba(255,255,255,.4)!important;color:#fff!important}",
+    "#sheetProfile .panel.md-c2bg #mdSupInbox{background:rgba(31,122,77,.92)!important;border-color:rgba(255,255,255,.4)!important;color:#fff!important}",
     /* ثيم فاتح: كل نصوص صفحة الملف تبقى غامقة (مش الاسم والتابات بس) */
     "#sheetProfile .panel.md-light #profStats,#sheetProfile .panel.md-light #profStats *,",
     "#sheetProfile .panel.md-light #profDetails,#sheetProfile .panel.md-light #profDetails *,",
@@ -240,33 +249,39 @@
   /* صورة المحتوى (cover2): كانت بتتحط في --pbg2 ومش بتظهر — بنعرضها تحت التابات */
   function cover2() {
     try {
-      var pan = document.querySelector("#sheetProfile .panel") || document.querySelector("#sheetProfile .adminsec");
+      var pan = document.querySelector("#sheetProfile .panel");
       if (!pan) return;
       var v = String(getComputedStyle(pan).getPropertyValue("--pbg2") || "").trim();
       var url = normUrl(v);
       var tabs = document.getElementById("profTabs");
       if (!tabs) return;
+      var sec = document.querySelector('#sheetProfile [data-psec="info"]');
+      if (!sec) return;
+      /* الصورة بقت خلفية للبلوك كله — مفيش صندوق في المسار ولا مساحة بيضا */
       var box = document.getElementById("mdCover2");
-      if (!url) { if (box) box.style.setProperty("display", "none", "important"); return; }
-      if (!box) {
-        box = document.createElement("div");
-        box.id = "mdCover2";
-        tabs.parentNode.insertBefore(box, tabs.nextSibling);
+      if (box) box.style.setProperty("display", "none", "important");
+      var have = !!url;
+      pan.classList.toggle("md-c2bg", have);
+      sec.classList.toggle("md-c2bg", have);
+      if (!have) {
+        sec.style.removeProperty("background-image");
+        sec.style.removeProperty("min-height");
+        return;
       }
-      box.style.setProperty("display", "block", "important");
-      var im = box.querySelector("img");
-      if (!im) {
-        im = document.createElement("img");
-        im.alt = "";
-        box.appendChild(im);
+      var want = "linear-gradient(180deg, rgba(8,5,16,.30) 0%, rgba(8,5,16,.55) 35%, rgba(8,5,16,.82) 100%), url(\"" + url + "\")";
+      if (sec.style.getPropertyValue("background-image") !== want) {
+        sec.style.setProperty("background-image", want, "important");
+        sec.style.setProperty("background-size", "cover, cover", "important");
+        sec.style.setProperty("background-position", "center top, center top", "important");
+        sec.style.setProperty("background-repeat", "no-repeat, no-repeat", "important");
       }
-      if (im.getAttribute("src") !== url) im.setAttribute("src", url);
-      /* الصورة تبدأ من نفس نقطة نهاية الغلاف: شريط التابات فوقها مش بينهم */
-      var th = Math.round(tabs.getBoundingClientRect().height) || 0;
-      var mt = th ? "-" + th + "px" : "0px";
-      if (box.style.getPropertyValue("margin-top") !== mt) box.style.setProperty("margin-top", mt, "important");
+      /* الصورة تاخد باقي الشاشة من التابات لتحت */
+      var tr = tabs.getBoundingClientRect();
+      var need = Math.max(320, Math.round(window.innerHeight - tr.bottom));
+      if (sec.style.getPropertyValue("min-height") !== need + "px") sec.style.setProperty("min-height", need + "px", "important");
     } catch (e) {}
   }
+
   function boot() {
     inject();
     sync();
