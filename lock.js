@@ -1,0 +1,423 @@
+/* lock.js v1 — «حماية حسابك»: باسورد إضافي قبل الدخول للحساب.
+   - الباسورد مش متخزن زي ما هو: SHA-256 مع salt عشوائي لكل مستخدم (Web Crypto).
+   - التخزين: locks/<uid> = {salt, hash, enabled, lastOk} — قراءة وكتابة لصاحب الحساب بس (قواعد Firebase v36).
+   - القفل بيظهر قبل الغرفة وقبل أي بيانات لو آخر دخول ناجح عدّى عليه أكتر من ساعة.
+   - مفيش استرجاع: لا كود ولا أدمن. التعطيل بس من داخل الحساب بالباسورد الصح.
+   - ملف مستقل: مش بيلمس منطق الموقع، بيضيف كارت في الإعدادات وشاشة قفل بس. */
+(function () {
+  if (window.__acctLockGuard) return;
+
+  var HOUR = 3600000, MINLEN = 6, PATH = "locks/", MAXTRY = 5, COOL = 30000;
+  var HINT = "خد سكرين، من غير الباس مش هتعرف تدخل حسابك";
+
+  var S = { uid: null, lock: null, released: false, tries: 0, coolUntil: 0, el: null };
+
+  /* ---------- أدوات ---------- */
+  function $(id) { return document.getElementById(id); }
+  function hex(buf) {
+    var o = "", i, v;
+    for (i = 0; i < buf.length; i++) { v = buf[i].toString(16); o += v.length < 2 ? "0" + v : v; }
+    return o;
+  }
+  function saltHex() {
+    var a = new Uint8Array(16);
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    return hex(a);
+  }
+  async function hashPw(pw, salt) {
+    var data = new TextEncoder().encode(salt + ":" + pw);
+    var d = await window.crypto.subtle.digest("SHA-256", data);
+    return hex(new Uint8Array(d));
+  }
+  function api() { return window.S && window.S.auth ? window : null; }
+  async function readLock(uid) {
+    try {
+      var snap = await window.get(window.dbRef(PATH + uid));
+      return { ok: true, val: snap.val() };
+    } catch (e) {
+      return { ok: false, err: (e && (e.code || e.message)) || "ERR" };
+    }
+  }
+  async function writeLock(uid, obj) {
+    try { await window.set(window.dbRef(PATH + uid), obj); return { ok: true }; }
+    catch (e) { return { ok: false, err: (e && (e.code || e.message)) || "ERR" }; }
+  }
+  function rulesMsg(err) {
+    return /permission|denied/i.test(String(err || ""))
+      ? "قواعد Firebase الجديدة (v36) لسه مترفعتش — لازم تترفع الأول عشان الميزة تشتغل."
+      : "مش قادر أحفظ دلوقتي — جرّب تاني بعد شوية.";
+  }
+  function say(el, msg) { if (el) { el.textContent = msg || ""; } }
+
+  /* ---------- الشكل ---------- */
+  function css() {
+    if ($("mdlkCSS")) return;
+    var st = document.createElement("style");
+    st.id = "mdlkCSS";
+    st.textContent =
+      "body.mdlk-gate #authScreen,body.mdlk-gate #appScreen{visibility:hidden!important}" +
+      "#mdlkV{position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;background:#f7f6fb;color:#1a1330;direction:rtl;font-family:inherit}" +
+      "#mdlkV .sp{width:28px;height:28px;border-radius:50%;border:3px solid rgba(139,92,246,.22);border-top-color:#8b5cf6;animation:mdlkSpin .8s linear infinite}" +
+      "@keyframes mdlkSpin{to{transform:rotate(360deg)}}" +
+      "#mdlkS{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:22px;background:linear-gradient(160deg,#f6f2ff,#efe9fb);color:#1a1430;direction:rtl;font-family:inherit;text-align:center}" +
+      "#mdlkS .card{max-width:420px;width:100%;background:#fff;border:1px solid #e3dcf3;border-radius:18px;padding:26px 20px;box-shadow:0 10px 30px rgba(56,32,110,.10)}" +
+      "#mdlkS .ic{width:56px;height:56px;margin:0 auto 12px;border-radius:16px;background:#f3edff;display:flex;align-items:center;justify-content:center}" +
+      "#mdlkS .ic svg{width:30px;height:30px;stroke:#7c3aed;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}" +
+      "#mdlkS h2{margin:0 0 6px;font-size:20px;font-weight:800;color:#1a1430}" +
+      "#mdlkS .who{display:inline-block;margin:0 0 12px;padding:3px 10px;border-radius:999px;background:#f3edff;color:#6d28d9;font-size:12px;font-weight:700;direction:ltr}" +
+      "#mdlkS p{margin:0 0 14px;font-size:13.5px;line-height:1.8;color:#6b6484}" +
+      "#mdlkS input{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #ddd4f0;border-radius:12px;background:#fbfaff;font:inherit;font-size:15px;color:#1a1430;direction:ltr;text-align:left;outline:none}" +
+      "#mdlkS input:focus{border-color:#a78bfa;box-shadow:0 0 0 3px rgba(139,92,246,.14)}" +
+      "#mdlkS .go{width:100%;margin-top:10px;padding:12px;border:0;border-radius:12px;background:#8b5cf6;color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer}" +
+      "#mdlkS .go:disabled{opacity:.6}" +
+      "#mdlkS .er{min-height:18px;margin-top:8px;font-size:12.5px;font-weight:700;color:#dc2626}" +
+      "#mdlkS .out{display:block;width:100%;margin-top:14px;padding:10px;border:1px solid #e3dcf3;border-radius:12px;background:transparent;color:#6b6484;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}" +
+      "#mdlkS.shake .card{animation:mdlkShake .32s}" +
+      "@keyframes mdlkShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}" +
+      ".mdlk-ok{color:#16a34a;font-size:12.5px;font-weight:700;margin-top:6px}";
+    document.head.appendChild(st);
+  }
+
+  var LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.6"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.6" r="1.3" fill="#7c3aed" stroke="none"/></svg>';
+
+  function veil(on) {
+    var v = $("mdlkV");
+    if (!on) { if (v) v.remove(); return; }
+    if (v) return;
+    v = document.createElement("div");
+    v.id = "mdlkV";
+    var s = document.createElement("div");
+    s.className = "sp";
+    v.appendChild(s);
+    document.body.appendChild(v);
+  }
+
+  function gate(on) {
+    if (!document.body) return;
+    document.body.classList.toggle("mdlk-gate", !!on);
+  }
+
+  /* ---------- شاشة القفل ---------- */
+  function buildLock() {
+    if ($("mdlkS")) return $("mdlkS");
+    var w = document.createElement("div");
+    w.id = "mdlkS";
+    w.setAttribute("role", "dialog");
+    w.setAttribute("aria-modal", "true");
+
+    var card = document.createElement("div");
+    card.className = "card";
+
+    var ic = document.createElement("div");
+    ic.className = "ic";
+    ic.innerHTML = LOCK_SVG;
+
+    var h = document.createElement("h2");
+    h.textContent = "حماية حسابك";
+
+    var who = document.createElement("div");
+    who.className = "who";
+    who.id = "mdlkWho";
+    who.style.display = "none";
+
+    var p = document.createElement("p");
+    p.textContent = "اكتب باسورد الحماية عشان تدخل حسابك. من غير الباس مش هتقدر تكمل.";
+
+    var inp = document.createElement("input");
+    inp.id = "mdlkPass";
+    inp.type = "password";
+    inp.dir = "ltr";
+    inp.autocomplete = "current-password";
+    inp.placeholder = "باسورد الحماية";
+    inp.setAttribute("aria-label", "باسورد الحماية");
+
+    var go = document.createElement("button");
+    go.className = "go";
+    go.id = "mdlkGo";
+    go.type = "button";
+    go.textContent = "دخول";
+
+    var er = document.createElement("div");
+    er.className = "er";
+    er.id = "mdlkErr";
+
+    var out = document.createElement("button");
+    out.className = "out";
+    out.id = "mdlkOut";
+    out.type = "button";
+    out.textContent = "مش حسابك؟ خروج";
+
+    card.appendChild(ic); card.appendChild(h); card.appendChild(who); card.appendChild(p);
+    card.appendChild(inp); card.appendChild(go); card.appendChild(er); card.appendChild(out);
+    w.appendChild(card);
+    document.body.appendChild(w);
+
+    go.onclick = submit;
+    out.onclick = doLogout;
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); submit(); } });
+    return w;
+  }
+
+  function showLock() {
+    var w = buildLock();
+    w.style.display = "flex";
+    var who = $("mdlkWho");
+    if (who) {
+      var uname = (window.S && window.S.prof && window.S.prof.username) || "";
+      if (uname) { who.textContent = "@" + uname; who.style.display = "inline-block"; }
+      else if (S.uid) {
+        window.get(window.dbRef("users/" + S.uid + "/username")).then(function (snap) {
+          var u = snap.val();
+          if (u && $("mdlkWho")) { $("mdlkWho").textContent = "@" + u; $("mdlkWho").style.display = "inline-block"; }
+        }).catch(function () {});
+      }
+    }
+    say($("mdlkErr"), "");
+    var i = $("mdlkPass");
+    if (i) { i.value = ""; setTimeout(function () { try { i.focus(); } catch (e) {} }, 120); }
+  }
+
+  function hideLock() {
+    var w = $("mdlkS");
+    if (w) w.style.display = "none";
+    var i = $("mdlkPass");
+    if (i) i.value = "";
+  }
+
+  async function submit() {
+    var inp = $("mdlkPass"), er = $("mdlkErr"), go = $("mdlkGo");
+    if (!inp || !S.lock) return;
+    if (Date.now() < S.coolUntil) {
+      say(er, "استنى " + Math.ceil((S.coolUntil - Date.now()) / 1000) + " ثانية وجرّب تاني.");
+      return;
+    }
+    var pw = inp.value || "";
+    if (!pw) { say(er, "اكتب الباسورد الأول."); return; }
+    go.disabled = true; say(er, "");
+    var h = await hashPw(pw, S.lock.salt);
+    go.disabled = false;
+    if (h === S.lock.hash) {
+      S.tries = 0;
+      try { await window.set(window.dbRef(PATH + S.uid + "/lastOk"), Date.now()); } catch (e) {}
+      S.released = true;
+      hideLock();
+      release();
+      try { if (window.toast) window.toast("أهلاً بيك 👋"); } catch (e) {}
+      return;
+    }
+    S.tries++;
+    if (S.tries >= MAXTRY) { S.coolUntil = Date.now() + COOL; S.tries = 0; }
+    inp.value = "";
+    try { inp.focus(); } catch (e) {}
+    var w = $("mdlkS");
+    if (w) { w.classList.remove("shake"); void w.offsetWidth; w.classList.add("shake"); }
+    say(er, S.coolUntil > Date.now()
+      ? "باسورد غلط. استنى " + Math.round(COOL / 1000) + " ثانية."
+      : "الباسورد غلط. جرّب تاني.");
+  }
+
+  function doLogout() {
+    try {
+      var auth = window.S && window.S.auth;
+      import("https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js").then(function (m) {
+        return m.signOut(auth);
+      }).then(function () {
+        try { localStorage.removeItem("md_authuid"); localStorage.removeItem("md_authmode"); } catch (e) {}
+        location.reload();
+      }).catch(function () {
+        try { localStorage.removeItem("md_authuid"); localStorage.removeItem("md_authmode"); } catch (e) {}
+        location.reload();
+      });
+    } catch (e) { location.reload(); }
+  }
+
+  /* ---------- البوابة ---------- */
+  function release() {
+    gate(false);
+    veil(false);
+  }
+
+  async function check(user) {
+    if (!user) { S.uid = null; S.lock = null; S.released = false; release(); return; }
+    if (S.uid === user.uid && (S.released || (S.lock && $("mdlkS") && $("mdlkS").style.display === "flex"))) return;
+    var switched = S.uid !== user.uid;
+    S.uid = user.uid;
+    if (switched) { S.released = false; S.lock = null; S.tries = 0; S.coolUntil = 0; }
+    gate(true);
+    var r = await readLock(user.uid);
+    if (!r.ok) { release(); return; }               /* مقدرتش أقرأ → مش هقفل حد بره */
+    var lk = r.val;
+    if (!lk || !lk.enabled || !lk.hash || !lk.salt) { S.lock = null; S.released = true; release(); return; }
+    S.lock = lk;
+    if (Date.now() - (Number(lk.lastOk) || 0) < HOUR) { S.released = true; hideLock(); release(); return; }
+    S.released = false;
+    veil(false);
+    showLock();
+    gate(true);
+  }
+
+  function watch() {
+    var started = Date.now(), lastUid = "\u0000";
+    (function tick() {
+      var auth = window.S && window.S.auth;
+      if (!auth) {
+        if (Date.now() - started > 12000) { release(); return; }   /* مفيش فايربيز → متقفلش الموقع */
+        setTimeout(tick, 150); return;
+      }
+      var u = auth.currentUser || null;
+      var id = u ? u.uid : "";
+      if (id !== lastUid) { lastUid = id; check(u); }
+      setTimeout(tick, 1200);
+    })();
+  }
+
+  /* ---------- كارت الإعدادات ---------- */
+  function cardHTML() {
+    var w = document.createElement("div");
+    w.className = "acard";
+    w.id = "setLockCard";
+    w.innerHTML =
+      '<div class="acard-h">حماية حسابك<span id="setLockState">—</span></div>' +
+      '<div class="acard-b">' +
+        '<div class="hint" style="margin-bottom:8px">باسورد إضافي بيتطلب قبل دخول حسابك لو آخر دخول عدّى عليه أكتر من ساعة. الباسورد مش متخزن زي ما هو.</div>' +
+        '<div id="setLockOffBox">' +
+          '<label class="tiny" for="setLkP1">باسورد الحماية (6 أحرف على الأقل)</label>' +
+          '<input id="setLkP1" class="field" type="password" dir="ltr" autocomplete="new-password" placeholder="••••••">' +
+          '<label class="tiny" for="setLkP2" style="display:block;margin-top:8px">تأكيد الباسورد</label>' +
+          '<input id="setLkP2" class="field" type="password" dir="ltr" autocomplete="new-password" placeholder="••••••">' +
+          '<div class="hint" style="margin-top:6px;font-size:11px">' + HINT + '</div>' +
+          '<button class="btn small" id="setLkOn" type="button" style="margin-top:8px">تفعيل الحماية</button>' +
+          '<div class="err" id="setLkErr"></div>' +
+        '</div>' +
+        '<div id="setLockOnBox" class="hidden">' +
+          '<div class="hint" style="margin-bottom:8px">الحماية مفعّلة. مفيش استرجاع لباسورد الحماية — التعطيل بس من هنا بعد ما تكتبه.</div>' +
+          '<label class="tiny" for="setLkCur">باسورد الحماية الحالي</label>' +
+          '<input id="setLkCur" class="field" type="password" dir="ltr" autocomplete="current-password" placeholder="••••••">' +
+          '<button class="btn small ghost" id="setLkDis" type="button" style="margin-top:8px">تعطيل الحماية</button>' +
+          '<div class="err" id="setLkErr2"></div>' +
+        '</div>' +
+      '</div>';
+    return w;
+  }
+
+  function mountCard() {
+    if ($("setLockCard")) return;
+    var panel = document.querySelector("#sheetSettings .panel");
+    if (!panel) return;
+    var card = cardHTML();
+    var cards = panel.querySelectorAll(".acard");
+    var anchor = null, i;
+    for (i = 0; i < cards.length; i++) {
+      var hd = cards[i].querySelector(".acard-h");
+      if (hd && /الحساب/.test(hd.textContent || "")) { anchor = cards[i]; break; }
+    }
+    if (anchor && anchor.parentNode === panel) panel.insertBefore(card, anchor.nextSibling);
+    else panel.appendChild(card);
+
+    $("setLkOn").onclick = enable;
+    $("setLkDis").onclick = disable;
+    var p2 = $("setLkP2");
+    if (p2) p2.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); enable(); } });
+  }
+
+  function paintCard() {
+    mountCard();
+    if (!$("setLockCard")) return;
+    var on = !!(S.lock && S.lock.enabled);
+    var st = $("setLockState");
+    if (st) { st.textContent = on ? "مفعّلة" : "مقفولة"; st.style.color = on ? "#16a34a" : ""; }
+    var off = $("setLockOffBox"), onb = $("setLockOnBox");
+    if (off) off.classList.toggle("hidden", on);
+    if (onb) onb.classList.toggle("hidden", !on);
+  }
+
+  async function refresh() {
+    var uid = (window.S && window.S.prof && window.S.prof.uid) || (window.S && window.S.user && window.S.user.uid);
+    if (!uid) return;
+    S.uid = uid;
+    var r = await readLock(uid);
+    S.lock = r.ok && r.val && r.val.enabled ? r.val : null;
+    paintCard();
+  }
+
+  async function enable() {
+    var uid = (window.S && window.S.prof && window.S.prof.uid) || S.uid;
+    var p1 = ($("setLkP1") || {}).value || "", p2 = ($("setLkP2") || {}).value || "";
+    var er = $("setLkErr");
+    if (!uid) { say(er, "مش قادر أحدد حسابك — حدّث الصفحة."); return; }
+    if (p1.length < MINLEN) { say(er, "الباسورد لازم " + MINLEN + " أحرف على الأقل."); return; }
+    if (p1 !== p2) { say(er, "الباسوردين مش زي بعض."); return; }
+    var btn = $("setLkOn");
+    if (btn) btn.disabled = true;
+    say(er, "");
+    var salt = saltHex(), hash = await hashPw(p1, salt);
+    var w = await writeLock(uid, { salt: salt, hash: hash, enabled: true, lastOk: Date.now() });
+    if (btn) btn.disabled = false;
+    if (!w.ok) { say(er, rulesMsg(w.err)); return; }
+    S.lock = { salt: salt, hash: hash, enabled: true, lastOk: Date.now() };
+    S.released = true;
+    if ($("setLkP1")) $("setLkP1").value = "";
+    if ($("setLkP2")) $("setLkP2").value = "";
+    paintCard();
+    try { if (window.toast) window.toast("حماية حسابك اتفعّلت"); } catch (e) {}
+  }
+
+  async function disable() {
+    var uid = (window.S && window.S.prof && window.S.prof.uid) || S.uid;
+    var er = $("setLkErr2");
+    var pw = ($("setLkCur") || {}).value || "";
+    if (!uid) { say(er, "مش قادر أحدد حسابك — حدّث الصفحة."); return; }
+    if (!pw) { say(er, "اكتب باسورد الحماية الأول."); return; }
+    if (!S.lock) await refresh();
+    if (!S.lock) { say(er, "الحماية مش مفعّلة أصلاً."); return; }
+    var h = await hashPw(pw, S.lock.salt);
+    if (h !== S.lock.hash) { say(er, "الباسورد غلط."); return; }
+    var btn = $("setLkDis");
+    if (btn) btn.disabled = true;
+    var w = await writeLock(uid, { enabled: false });
+    if (btn) btn.disabled = false;
+    if (!w.ok) { say(er, rulesMsg(w.err)); return; }
+    S.lock = null;
+    S.released = true;
+    if ($("setLkCur")) $("setLkCur").value = "";
+    paintCard();
+    try { if (window.toast) window.toast("حماية الحساب اتقفلت (اتعطّلت)"); } catch (e) {}
+  }
+
+  /* ---------- تشغيل ---------- */
+  function bindOpen() {
+    ["moreSettings", "profSettingsBtn"].forEach(function (id) {
+      var b = $(id);
+      if (b && !b.dataset.mdlock) {
+        b.dataset.mdlock = "1";
+        b.addEventListener("click", function () {
+          setTimeout(function () { refresh(); }, 180);
+        });
+      }
+    });
+  }
+
+  function boot() {
+    css();
+    gate(true);
+    veil(true);
+    try { mountCard(); } catch (e) {}
+    bindOpen();
+    watch();
+    setTimeout(function () { try { bindOpen(); } catch (e) {} }, 2500);
+  }
+
+  window.__acctLockGuard = {
+    v: 1,
+    state: function () { return { uid: S.uid, enabled: !!(S.lock && S.lock.enabled), released: S.released }; },
+    check: function (u) { return check(u); },
+    submit: submit,
+    enable: enable,
+    disable: disable,
+    refresh: refresh,
+    paint: paintCard
+  };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
