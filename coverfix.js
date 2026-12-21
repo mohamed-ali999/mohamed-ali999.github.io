@@ -23,6 +23,9 @@
     "#sheetProfile #profTop{border-radius:0!important;padding:0!important;width:100vw!important;max-width:100vw!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important}",
     "#sheetProfile #profCover{border-radius:0!important}",
     "#sheetProfile #mdCover2{width:100vw!important;max-width:100vw!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;border-radius:0!important}",
+    /* شريط التمرير في RTL بيظهر على الشمال كشريط فاتح — نخفيه (السحب باللمس شغال) */
+    "#sheetProfile,#sheetProfile .panel{scrollbar-width:none!important;-ms-overflow-style:none!important}",
+    "#sheetProfile::-webkit-scrollbar,#sheetProfile .panel::-webkit-scrollbar{width:0!important;height:0!important;display:none!important;background:transparent!important}",
     "#sheetProfile .adminsec{margin:0!important;border-radius:0!important;padding:10px 12px 14px!important;background-image:none!important}",
     "#sheetProfile .tabbar{margin:0!important;border-radius:0!important}",
     "#sheetProfile #profTop{position:relative!important;overflow:hidden!important;border-radius:18px 18px 0 0!important;",
