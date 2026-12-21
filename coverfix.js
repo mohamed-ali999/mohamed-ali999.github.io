@@ -5,7 +5,8 @@
     "#sheetProfile #profTop{padding:0!important;background-image:none!important;background-color:transparent!important;position:relative!important}",
     "#sheetProfile #profCover{height:152px!important;min-height:152px!important;max-height:152px!important;position:relative!important;display:block!important;",
     "border-radius:18px 18px 0 0!important;overflow:hidden!important;padding:0!important;background-size:cover!important;background-position:center center!important;",
-    "background-repeat:no-repeat!important;background-color:#241f38!important;box-shadow:inset 0 -34px 40px -26px rgba(0,0,0,.55)!important}",
+    "background-repeat:no-repeat!important;box-shadow:inset 0 -34px 40px -26px rgba(0,0,0,.55)!important}",
+    "#sheetProfile #profCover.md-hascover{background-color:#241f38!important}",
     "#sheetProfile #profCover .covbtn,#sheetProfile #profCover .covbtn2{position:absolute!important;top:10px!important;width:auto!important;max-width:46%!important;",
     "height:30px!important;line-height:28px!important;padding:0 12px!important;margin:0!important;font-size:11px!important;font-weight:800!important;border-radius:999px!important;",
     "background:rgba(17,14,28,.5)!important;color:#fff!important;border:1px solid rgba(255,255,255,.5)!important;",
@@ -20,7 +21,7 @@
     "html[data-th] #sheetProfile #profCover .covbtn,html[data-th] #sheetProfile #profCover .covbtn2,",
     "#sheetProfile #profCover .covbtn,#sheetProfile #profCover .covbtn2{background:rgba(17,14,28,.55)!important;color:#fff!important;",
     "border:1px solid rgba(255,255,255,.55)!important;display:block!important;opacity:1!important;visibility:visible!important;text-shadow:0 1px 2px rgba(0,0,0,.5)!important}",
-    "html[data-theme=\"light\"] #sheetProfile #profCover{background-color:#241f38!important}"
+    "html[data-theme=\"light\"] #sheetProfile #profCover.md-hascover{background-color:#241f38!important}"
   ].join("");
   function inject() {
     if (document.getElementById("mdCoverFix")) return;
@@ -39,6 +40,7 @@
         if (cov.style.getPropertyValue("background-image") !== bg) cov.style.setProperty("background-image", bg, "important");
         top.style.setProperty("background-image", "none", "important");
         cov.classList.remove("nophoto");
+        cov.classList.add("md-hascover");
       }
     } catch (e) {}
   }
