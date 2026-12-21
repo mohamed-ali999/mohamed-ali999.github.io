@@ -1824,14 +1824,14 @@ try{
    var old=document.getElementById("snInviteCard");old&&old.remove();
    var card=document.createElement("div");card.id="snInviteCard";card.className="sninvite";
    var txt=document.createElement("div");txt.className="sninvtxt";
-   txt.textContent=(it.fromName||"عضو")+" تحدّاك في السلم والثعبان";
+   txt.textContent=(it.fromName||"عضو")+" تحدّاك في "+("xo"===it.gt?"إكس أو":"السلم والثعبان");
    var row=document.createElement("div");row.className="sninvrow";
    var ok=document.createElement("button");ok.type="button";ok.className="btn small";ok.textContent="اقبل";
    var no=document.createElement("button");no.type="button";no.className="btn small ghost";no.textContent="رفض";
    ok.onclick=async function(){
     card.remove();INV.shown[gid]=1;
     try{if(it.nid)await window.dbSet("notifs/"+S.prof.uid+"/"+it.nid,null)}catch(e){}
-    try{window.gameOpen(gid)}catch(e){toast("مش قادر أفتح اللعبة")}
+    try{if("xo"===it.gt&&window.xoOpen)window.xoOpen(gid);else window.gameOpen(gid)}catch(e){toast("مش قادر أفتح اللعبة")}
    };
    no.onclick=async function(){
     card.remove();INV.shown[gid]=1;
@@ -1861,11 +1861,11 @@ try{
       if(m.uid===uid)return;
       if(meta.declinedBy)return;
       if(INV.shown[k])return;
-      if(!best||Number(m.ts||0)>Number(best.ts||0))best={k:k,gid:gid,name:m.name||"عضو",ts:m.ts};
+      if(!best||Number(m.ts||0)>Number(best.ts||0))best={k:k,gid:gid,name:m.name||"عضو",ts:m.ts,gt:meta.gt||""};
      });
      if(best&&(!INV.cur||INV.cur!==best.gid)){
       INV.cur=best.gid;INV.shown[best.k]=1;
-      showInvite(best.gid,{fromName:best.name,nid:best.k});
+      showInvite(best.gid,{fromName:best.name,nid:best.k,gt:best.gt});
      }
      Object.keys(ms).forEach(function(k){
       var m=ms[k]||{},meta=m.meta||{};
@@ -1914,5 +1914,6 @@ try{
 <script src="nostory.js?v=2" defer></script>
 <script src="proffix.js?v=1" defer></script>
 <script src="athkar.js?v=3" defer></script>
+<script src="xo.js?v=1" defer></script>
 </body>
 </html>
