@@ -84,10 +84,11 @@
     return list[0];
   }
   function clampText(t) {
+    /* للنطق: أول 120 حرف بس — الصوت بياخد وقت طويل كل ما الجملة تطول */
     t = String(t || "").replace(/\s+/g, " ").trim();
-    if (t.length <= 300) return t;
-    var c = t.slice(0, 290), k = Math.max(c.lastIndexOf(" "), c.lastIndexOf("،"), c.lastIndexOf("."));
-    return (k > 150 ? c.slice(0, k) : c) + "…";
+    if (t.length <= 120) return t;
+    var c = t.slice(0, 120), k = Math.max(c.lastIndexOf(" "), c.lastIndexOf("،"), c.lastIndexOf("."), c.lastIndexOf("؟"));
+    return k > 60 ? c.slice(0, k) : c;
   }
   function quietOthers() {
     try { window.__quranRadio && window.__quranRadio.stop && window.__quranRadio.stop(); } catch (e) {}
@@ -224,7 +225,7 @@
     stopAudio();
     VB.plays++;
     normalizeEngine();
-    if (VB.engine !== "device" && !/^v:/.test(VB.engine)) { playChunks(splitText(t, 220), 0, VB.gen); return; }
+    if (VB.engine !== "device" && !/^v:/.test(VB.engine)) { playChunks(splitText(t, 120), 0, VB.gen); return; }
     speakDevice(t);
   }
   /* ---------- احتياطي: صوت الجهاز ---------- */
