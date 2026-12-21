@@ -33,7 +33,25 @@
     var b = botSeatRec();
     return !!(b && String(b.rec.iid || "") === IID);
   }
-  var VB = { on: false, seat: null, room: null, seen: {}, lastAct: 0, speaking: false, off: false, guard: 0, based: 0, wowEnabled: false, audio: null, queue: 0, gen: 0, spoken: {}, plays: 0, hold: false, busy: false, lastSay: "", purged: {}, aiDown: 0 };
+  /* قفل بين التابات: أول تاب ياخد الرسالة هو اللي ينطقها — مش لازم يكون «القائد» */
+  function claim(key) {
+    try {
+      var raw = localStorage.getItem("md_vb_claim");
+      if (raw) { var o = JSON.parse(raw); if (o && o.k === key && Date.now() - (o.ts || 0) < 8000) return false; }
+      localStorage.setItem("md_vb_claim", JSON.stringify({ k: key, ts: Date.now() }));
+      return true;
+    } catch (e) { return true; }
+  }
+  /* طابور النطق: لو فيه صوت شغال، الرد الجديد يستنى دوره بدل ما يضيع */
+  function drainQ() {
+    try {
+      while (VB.q.length && !VB.speaking && !VB.off) {
+        var nx = VB.q.shift();
+        if (nx && nx.t && !VB.spoken[nx.k] && !playedBefore(nx.k)) { speak(nx.t, nx.k); break; }
+      }
+    } catch (e) {}
+  }
+  var VB = { on: false, seat: null, room: null, seen: {}, lastAct: 0, speaking: false, off: false, guard: 0, based: 0, wowEnabled: false, audio: null, queue: 0, gen: 0, spoken: {}, plays: 0, hold: false, busy: false, lastSay: "", purged: {}, aiDown: 0, q: [] };
   VB.engine = "auto";
   try { localStorage.removeItem("md_vb_engine"); } catch (e) {}
   function normalizeEngine() {
@@ -145,9 +163,7 @@
     return String(st.ttsProxy || TTS_PROXY || "").replace(/\/+$/, "");
   }
   function geminiUrl(chunk) {
-    var base = ttsProxy();
-    if (!base) return "";
-    return base + "/tts?voice=" + encodeURIComponent(VB.geminiVoice || "Charon") + "&text=" + encodeURIComponent(chunk);
+    return ttsUrlFor(VB.geminiVoice, chunk);
   }
   function engineUrl(chunk) {
     normalizeEngine();                       /* auto → gemini لو فيه Worker */
@@ -170,7 +186,7 @@
     if (gen === undefined) gen = VB.gen;
     if (gen !== VB.gen) return;              /* اتلغى: جملة أحدث بدأت */
     if (VB.off) { VB.speaking = false; pill(); return; }
-    if (i >= list.length) { VB.speaking = false; VB.audio = null; pill(); return; }
+    if (i >= list.length) { VB.speaking = false; VB.audio = null; pill(); drainQ(); return; }
     var a;
     try {
       if (!VB.el) VB.el = new Audio();
@@ -198,6 +214,7 @@
       /* مفيش إعادة تشغيل ولا loop: بنقفل الصوت الحالي وخلاص */
       VB.speaking = false;
       pill();
+      drainQ();
     };
     var pr = a.play();
     if (pr && pr.catch) pr.catch(function () {
@@ -214,7 +231,7 @@
     VB.speaking = true; pill();
     /* شبكة أمان: لو onended ماجاش (ملف تالف/متصفح) منسيبش البوت مقفول للأبد */
     clearTimeout(VB.safeT);
-    VB.safeT = setTimeout(function () { if (gen === VB.gen && VB.speaking) { VB.speaking = false; VB.audio = null; pill(); } }, 45000);
+    VB.safeT = setTimeout(function () { if (gen === VB.gen && VB.speaking) { VB.speaking = false; VB.audio = null; pill(); drainQ(); } }, 45000);
   }
   function playedBefore(key) {
     try {
@@ -236,8 +253,12 @@
     if (!t) return;
     var key = String(id || (t.slice(0, 40) + "|" + t.length));
     if (VB.spoken[key] || playedBefore(key)) return;   /* نفس الرسالة متتقراش تاني أبدًا */
-    if (!isLeader()) return;                            /* القائد بس هو اللي ينطق */
-    if (VB.speaking) return;                            /* فيه صوت شغال: مفيش تشغيل جديد */
+    if (!claim(key)) return;                            /* تاب تاني سبقنا على نفس الرسالة */
+    if (VB.speaking) {                                  /* فيه صوت شغال: طابور بدل ما الرد يضيع */
+      VB.q.push({ t: t, k: key });
+      if (VB.q.length > 3) VB.q.shift();
+      return;
+    }
     VB.spoken[key] = 1;
     markPlayed(key);
     var keys = Object.keys(VB.spoken);
@@ -614,6 +635,7 @@
   }
 
   async function replyVoice(text, m) {
+    var k1 = "";
     VB.room = S().room;
     if (!VB.on) VB.on = true;
     if (!VB.seat) await takeSeat();
@@ -627,7 +649,7 @@
       if (firstSpoken) return;
       firstSpoken = t;
       VB.busy = false;
-      var k1 = botSay(t);
+      k1 = botSay(t);
       try { if (k1) { VB.seen[k1] = 1; speak(t, "msg:" + k1); } } catch (e) {}
     }
     var full = null;
@@ -643,7 +665,7 @@
     try {
       if (full && firstSpoken && full.length > firstSpoken.length + 8) {
         var rest = full.slice(full.indexOf(firstSpoken) + firstSpoken.length).trim();
-        if (rest && rest.length > 3) botSay(rest);
+        if (rest && rest.length > 3) { botSay(rest); try { speak(rest, "rest:" + k1); } catch (e) {} }
       }
     } catch (e) {}
     VB.busy = false;
@@ -744,8 +766,25 @@
 
   /* ---------- اختيار صوت البوت (أدمن/مالك بس) ---------- */
   var VOICES = [
-    ["chatbot-eg", "صوت البوت (مصري)", "Chatterbox — لهجة مصرية"]
+    ["chatbot-eg", "صوت البوت (مصري)", "Chatterbox — لهجة مصرية · الأسرع", "", ""],
+    ["el-george", "چورچ", "ElevenLabs — عربي بلكنة أجنبية", "eleven", "JBFqnCBsd6RMkjVDRZzb"],
+    ["el-adam", "آدم", "ElevenLabs — عربي بلكنة أجنبية", "eleven", "pNInz6obpgDQGcFmaJgB"],
+    ["el-brian", "برايان", "ElevenLabs — عربي بلكنة أجنبية", "eleven", "nPczCjzI2devNBz1zQrb"],
+    ["el-charlie", "تشارلي", "ElevenLabs — عربي بلكنة أجنبية", "eleven", "IKne3meq5aSn9XLyUdCD"],
+    ["el-roger", "روجر", "ElevenLabs — عربي بلكنة أجنبية", "eleven", "CwhRBWXzGAHq8TQ4Fs17"]
   ];
+  function voiceEntry(id) {
+    var s = String(id || "");
+    for (var i = 0; i < VOICES.length; i++) if (VOICES[i][0] === s) return VOICES[i];
+    return null;
+  }
+  function ttsUrlFor(id, chunk) {
+    var base = ttsProxy();
+    if (!base) return "";
+    var e = voiceEntry(id) || VOICES[0];
+    var eng = String(e[3] || ""), vid = String(e[4] || e[0]);
+    return base + "/tts?voice=" + encodeURIComponent(vid) + "&text=" + encodeURIComponent(chunk) + (eng ? "&engine=" + eng : "");
+  }
   var PV = null, PVID = null;
   function vName(id) {
     for (var i = 0; i < VOICES.length; i++) if (VOICES[i][0] === id) return VOICES[i][1];
@@ -764,7 +803,7 @@
     stopSpeech();
     stopPreview();
     try {
-      PV = new Audio(sampleUrl(id));
+      PV = new Audio(ttsUrlFor(id, "أهلاً، أنا عواطلي، كده صوتي"));
       PVID = id;
       PV.onended = function () { stopPreview(); paintRows(); };
       var pr = PV.play();
@@ -886,5 +925,5 @@
     } catch (e) {}
   }, true);
 
-  window.__voicebot = { activate: activate, deactivate: deactivate, speak: speak, stop: stopSpeech, voices: arVoices, seat: takeSeat, url: engineUrl, azure: azureUrl, gemini: geminiUrl, setProxy: function (u) { TTS_PROXY = String(u || ""); normalizeEngine(); }, state: function () { return { on: VB.on, seat: VB.seat, speaking: VB.speaking, off: VB.off, engine: VB.engine, plays: VB.plays, spokenCount: Object.keys(VB.spoken).length, voice: (arVoice() || {}).name || null, botVoice: VB.geminiVoice, hold: VB.hold, busy: VB.busy, lastSay: VB.lastSay }; }, askAI: askAI, test: function () { unlockAudio(); VB.gen++; stopAudio(); playChunks(splitText("أهلاً بيك، أنا عواطلي، الصوت شغال كده", 120), 0, VB.gen); }, ask: function (t) { try { return replyVoice(String(t || ""), { name: (me().name || "") }); } catch (e) {} }, picker: openSheet, setVoice: chooseVoice, voices2: VOICES };
+  window.__voicebot = { activate: activate, deactivate: deactivate, speak: speak, stop: stopSpeech, voices: arVoices, seat: takeSeat, url: engineUrl, azure: azureUrl, gemini: geminiUrl, setProxy: function (u) { TTS_PROXY = String(u || ""); normalizeEngine(); }, state: function () { return { on: VB.on, seat: VB.seat, speaking: VB.speaking, off: VB.off, engine: VB.engine, plays: VB.plays, spokenCount: Object.keys(VB.spoken).length, voice: (arVoice() || {}).name || null, botVoice: VB.geminiVoice, hold: VB.hold, busy: VB.busy, lastSay: VB.lastSay, q: VB.q.length }; }, askAI: askAI, test: function () { unlockAudio(); VB.gen++; stopAudio(); playChunks(splitText("أهلاً بيك، أنا عواطلي، الصوت شغال كده", 120), 0, VB.gen); }, ask: function (t) { try { return replyVoice(String(t || ""), { name: (me().name || "") }); } catch (e) {} }, picker: openSheet, setVoice: chooseVoice, voices2: VOICES };
 })();
