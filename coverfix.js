@@ -71,7 +71,7 @@
       var url = normUrl(raw);
       var img = document.getElementById("mdCoverImg");
       if (url) {
-        top.style.setProperty("background-image", "none", "important");
+        if (top.style.getPropertyValue("background-image") !== "none") top.style.setProperty("background-image", "none", "important");
         if (!img) {
           img = document.createElement("img");
           img.id = "mdCoverImg";
@@ -90,7 +90,7 @@
       if (tabs) {
         var tr = tabs.getBoundingClientRect(), cr = cov.getBoundingClientRect();
         var h = Math.round(tr.top - cr.top);
-        if (h > 140 && h < 1400) cov.style.setProperty("height", h + "px", "important");
+        if (h > 140 && h < 1400 && cov.style.getPropertyValue("height") !== h + "px") cov.style.setProperty("height", h + "px", "important");
       }
       cover2();
     } catch (e) {}
@@ -122,10 +122,6 @@
     inject();
     sync();
     setInterval(sync, 350);
-    try {
-      var top = document.getElementById("profTop");
-      if (top && window.MutationObserver) new MutationObserver(sync).observe(top, { attributes: true, attributeFilter: ["style", "class"] });
-    } catch (e) {}
     document.addEventListener("click", function () { setTimeout(sync, 60); setTimeout(sync, 320); }, true);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
