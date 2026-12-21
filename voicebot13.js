@@ -535,9 +535,9 @@
     });
     contents.push({ role: "user", parts: [{ text: q }] });
     var body = {
-      system_instruction: { parts: [{ text: "انت «عواطلي باشا»، بوت في شات جروب مصري. اتكلم بالعامية المصرية وبطبيعة، وبتمون على اللي بيكلمك. ردودك قصيرة (سطر أو اتنين، أقل من 180 حرف) لأنها بتتقرا بصوت. جاوب على موضوع آخر الرسايل بالتحديد: لو سؤال جاوب، لو هزار رد في نفس الروح، لو حد بيسلم سلّم عليه. متكررش نفس الرد، ومتقولش انك نموذج لغوي." }] },
+      system_instruction: { parts: [{ text: "بوت شات مصري اسمه عواطلي. رد بالعامية المصرية، سطر واحد قصير (أقل من 100 حرف)، على موضوع آخر رسالة بالتحديد. ممنوع تكرر رد أو تقول انك نموذج لغوي." }] },
       contents: contents,
-      generationConfig: { temperature: 0.95, maxOutputTokens: 120, topP: 0.95 }
+      generationConfig: { temperature: 0.95, maxOutputTokens: 90, topP: 0.95 }
     };
     var ctrl = null, timer = 0, res = null;
     try {
