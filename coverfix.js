@@ -2,8 +2,8 @@
 (function () {
   "use strict";
   var CSS = [
-    "#sheetProfile #profTop{padding:0!important;background-image:none!important;background-color:transparent!important;position:relative!important}",
-    "#sheetProfile #profCover{height:152px!important;min-height:152px!important;max-height:152px!important;position:relative!important;display:block!important;",
+    "#sheetProfile #profTop{padding:0!important;background-image:none!important;background-color:transparent!important;position:relative!important;overflow:hidden!important;border-radius:18px 18px 0 0!important}",
+    "#sheetProfile #profCover{position:absolute!important;top:0!important;left:0!important;right:0!important;bottom:0!important;height:auto!important;min-height:100%!important;max-height:none!important;display:block!important;",
     "border-radius:18px 18px 0 0!important;overflow:hidden!important;padding:0!important;background-size:cover!important;background-position:center center!important;",
     "background-repeat:no-repeat!important;box-shadow:inset 0 -34px 40px -26px rgba(0,0,0,.55)!important}",
     "#sheetProfile #profCover.md-hascover{background-color:#241f38!important}",
@@ -14,7 +14,14 @@
     "z-index:3!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}",
     "#sheetProfile #profCover #coverBtn{left:10px!important;right:auto!important}",
     "#sheetProfile #profCover #cover2Btn{right:10px!important;left:auto!important}",
-    "#sheetProfile .profhero{position:relative!important;z-index:2!important;margin-top:0!important;padding-top:12px!important}",
+    "#sheetProfile .profhero{position:relative!important;z-index:2!important;margin-top:0!important;padding-top:12px!important;background:transparent!important;background-image:none!important;background-color:transparent!important}",
+    "html[data-theme=\"light\"] #sheetProfile .profhero{background:transparent!important;background-image:none!important}",
+    "html[data-th] #sheetProfile .profhero{background:transparent!important;background-image:none!important}",
+    "#sheetProfile .profhero::before{content:\"\"!important;position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:0!important;z-index:-1!important;",
+    "background:linear-gradient(180deg,rgba(6,4,12,.06) 0%,rgba(6,4,12,.34) 34%,rgba(6,4,12,.62) 66%,rgba(6,4,12,.82) 100%)!important;pointer-events:none!important}",
+    "#sheetProfile #profName,#sheetProfile #profRoleBig,#sheetProfile #profUser,#sheetProfile #profXpLabel,#sheetProfile #profStatusLine{color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.65)!important}",
+    "#sheetProfile #profVerify{color:#fff!important}",
+    "#sheetProfile #mdCover2{height:112px!important;margin:8px 10px 2px!important;border-radius:14px!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;box-shadow:0 6px 18px rgba(0,0,0,.25)!important}",
     "#sheetProfile #profAvatar{margin-top:-56px!important;position:relative!important;z-index:4!important;border:3px solid rgba(255,255,255,.94)!important}",
     /* الثيم الفاتح عنده قواعد !important بتخلي الزرارين شفافين وبخط أسود — بنرجّعهم فوق الصورة */
     "html[data-theme=\"light\"] #sheetProfile #profCover .covbtn,html[data-theme=\"light\"] #sheetProfile #profCover .covbtn2,",
@@ -41,6 +48,31 @@
         top.style.setProperty("background-image", "none", "important");
         cov.classList.remove("nophoto");
         cov.classList.add("md-hascover");
+      }
+      cover2();
+    } catch (e) {}
+  }
+  /* صورة المحتوى (cover2): كانت بتتحط في متغير CSS --pbg2 ومش باينة — بنعرضها تحت التابات */
+  function cover2() {
+    try {
+      var pan = document.querySelector("#sheetProfile .panel") || document.querySelector("#sheetProfile .adminsec");
+      if (!pan) return;
+      var v = String(getComputedStyle(pan).getPropertyValue("--pbg2") || "").trim();
+      var url = v.replace(/^url\(["']?/, "").replace(/["']?\)$/, "");
+      if (url === "none") url = "";
+      var tabs = document.getElementById("profTabs");
+      if (!tabs) return;
+      var box = document.getElementById("mdCover2");
+      if (!url) { if (box) box.style.setProperty("display", "none", "important"); return; }
+      if (!box) {
+        box = document.createElement("div");
+        box.id = "mdCover2";
+        tabs.parentNode.insertBefore(box, tabs.nextSibling);
+      }
+      box.style.setProperty("display", "block", "important");
+      if (box.getAttribute("data-bg") !== url) {
+        box.setAttribute("data-bg", url);
+        box.style.setProperty("background-image", "url(" + url + ")", "important");
       }
     } catch (e) {}
   }
