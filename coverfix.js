@@ -347,7 +347,7 @@
     imp(top,'position','relative'); imp(top,'display','flex'); imp(top,'flex-direction','column');
     imp(top,'min-height','318px'); imp(top,'overflow','hidden'); imp(top,'border-radius','0 0 22px 22px');
     var hasPhoto = !!(cov && /url\(/.test(cov.style.backgroundImage||''));
-    imp(top,'background', hasPhoto?'transparent':'linear-gradient(160deg,#7c3aed 0%,#a855f7 55%,#c084fc 100%)');
+    try{ top.classList.toggle('has-photo', hasPhoto); }catch(e){}
     if(cov){ imp(cov,'position','absolute'); imp(cov,'inset','0'); imp(cov,'width','100%'); imp(cov,'height','100%');
              imp(cov,'z-index','0'); if(!hasPhoto) imp(cov,'background-color','transparent'); }
     var sc=document.getElementById('__cfScrim');
@@ -478,7 +478,12 @@
       '#dmList .m .bub{width:fit-content!important;max-width:78%!important;min-width:0!important;flex:0 0 auto!important;box-sizing:border-box!important;word-break:break-word!important;overflow-wrap:anywhere!important;white-space:pre-wrap!important;transition:none!important;animation:none!important;transform:none!important}',
       '#dmList .m .bub .txt{display:block!important;overflow-wrap:anywhere!important;word-break:break-word!important;transition:none!important;animation:none!important}',
       '#dmList .m .bub .meta{display:block!important;white-space:nowrap!important;margin-top:3px!important;font-size:11px!important;opacity:.85!important;transition:none!important}',
-      '#dmList .m .bub *{transition:none!important;animation:none!important}'
+      '#dmList .m .bub *{transition:none!important;animation:none!important}',
+      '#profTop{background-image:linear-gradient(160deg,#7c3aed 0%,#a855f7 55%,#c084fc 100%)!important;background-color:transparent!important}',
+      '#profTop.has-photo{background-image:none!important}',
+      '#profDetails .kv,#profStats .ptile{background:#fff!important;border:1px solid rgba(23,20,35,.08)!important;border-radius:16px!important}',
+      'html[data-theme="dark"] #profDetails .kv,html[data-theme="dark"] #profStats .ptile{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.12)!important}',
+      'html[data-theme="dark"] #profDetails .kv span,html[data-theme="dark"] #profStats .ptile span,html[data-theme="dark"] #profStats .ptile b{color:#f2eefb!important;-webkit-text-fill-color:#f2eefb!important}'
     ].join('');
     (document.head||document.documentElement).appendChild(st);
   }catch(e){}
