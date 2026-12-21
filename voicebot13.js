@@ -520,12 +520,12 @@
       arr.push({ k: k, ts: Number(m.ts) || 0, who: String(m.uid || ""), name: String(m.name || ""), text: t });
     });
     arr.sort(function (a, b) { return a.ts - b.ts; });
-    return arr.slice(-(limit || 4));
+    return arr.slice(-(limit || 6));
   }
   async function askAI(q, short, ms) {
     var proxy = aiProxy();
     if (!proxy) return { err: "no proxy" };
-    var hist = roomHistory(4), contents = [];
+    var hist = roomHistory(6), contents = [];
     hist.forEach(function (h) {
       var role = "user";
       var line = (h.name ? h.name + ": " : "") + h.text.slice(0, 150);
@@ -537,7 +537,7 @@
     var body = {
       system_instruction: { parts: [{ text: short
         ? "بوت مصري اسمه عواطلي. رد بكلمة أو سطر قصير جدًا بالعامية على آخر رسالة."
-        : "بوت شات مصري اسمه عواطلي. رد بالعامية المصرية في سطر واحد قصير جدًا على آخر رسالة. ممنوع تكرر رد." }] },
+        : "انت عواطلي، بوت في شات جروب مصري. اتكلم عامية مصرية. رد على آخر رسالة بس في سطر واحد قصير (أقل من 100 حرف). لو سؤال جاوب، لو هزار اهزر، لو سلام سلّم. متتكلمش عن رسايل قديمة ومتكررش رد." }] },
       contents: contents,
       generationConfig: { temperature: 0.95, maxOutputTokens: short ? 40 : 70, topP: 0.95 }
     };
@@ -574,7 +574,7 @@
   async function askAIStream(q, onFirst) {
     var proxy = aiProxy();
     if (!proxy) return null;
-    var hist = roomHistory(4), contents = [];
+    var hist = roomHistory(6), contents = [];
     hist.forEach(function (h) {
       var line = (h.name ? h.name + ": " : "") + h.text.slice(0, 150);
       var last = contents[contents.length - 1];
@@ -583,7 +583,7 @@
     });
     contents.push({ role: "user", parts: [{ text: q }] });
     var body = {
-      system_instruction: { parts: [{ text: "بوت شات مصري اسمه عواطلي. رد بالعامية المصرية في سطر واحد قصير جدًا على آخر رسالة. ممنوع تكرر رد." }] },
+      system_instruction: { parts: [{ text: "انت عواطلي، بوت في شات جروب مصري. اتكلم عامية مصرية. رد على آخر رسالة بس في سطر واحد قصير (أقل من 100 حرف). لو سؤال جاوب، لو هزار اهزر، لو سلام سلّم. متتكلمش عن رسايل قديمة ومتكررش رد." }] },
       contents: contents,
       generationConfig: { temperature: 0.95, maxOutputTokens: 70, topP: 0.95 }
     };
@@ -648,7 +648,8 @@
     /* منلمسش VB.hold: لو فيه أمر طلوع صريح البوت يفضل على المايك */
     pill();
     VB.busy = true; pill();
-    var q = String(text || "").trim() || "هاي";
+    var who = String((m && m.name) || "").trim().split(" ")[0].slice(0, 16);
+    var q = (who ? who + ": " : "") + (String(text || "").trim() || "هاي");
     var firstSpoken = "";
     function sayFirst(t) {
       if (firstSpoken) return;
