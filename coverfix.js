@@ -3,7 +3,7 @@
   "use strict";
   var CSS = [
     "#sheetProfile #profTop{padding:0!important;background-image:none!important;background-color:transparent!important;position:relative!important;overflow:hidden!important;border-radius:18px 18px 0 0!important}",
-    "#sheetProfile #profCover{position:absolute!important;top:0!important;left:0!important;right:0!important;bottom:0!important;height:auto!important;min-height:100%!important;max-height:none!important;display:block!important;",
+    "#sheetProfile #profCover{position:absolute!important;top:0!important;left:0!important;right:0!important;bottom:auto!important;height:320px!important;min-height:0!important;max-height:none!important;display:block!important;",
     "border-radius:18px 18px 0 0!important;overflow:hidden!important;padding:0!important;background-size:cover!important;background-position:center center!important;",
     "background-repeat:no-repeat!important;box-shadow:inset 0 -34px 40px -26px rgba(0,0,0,.55)!important}",
     "#sheetProfile #profCover.md-hascover{background-color:#241f38!important}",
@@ -22,7 +22,7 @@
     "#sheetProfile #profName,#sheetProfile #profRoleBig,#sheetProfile #profUser,#sheetProfile #profXpLabel,#sheetProfile #profStatusLine{color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.65)!important}",
     "#sheetProfile #profVerify{color:#fff!important}",
     "#sheetProfile #mdCover2{height:112px!important;margin:8px 10px 2px!important;border-radius:14px!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;box-shadow:0 6px 18px rgba(0,0,0,.25)!important}",
-    "#sheetProfile #profAvatar{margin-top:-56px!important;position:relative!important;z-index:4!important;border:3px solid rgba(255,255,255,.94)!important}",
+    "#sheetProfile #profAvatar{margin-top:0!important;position:relative!important;z-index:4!important;border:3px solid rgba(255,255,255,.94)!important}",
     /* الثيم الفاتح عنده قواعد !important بتخلي الزرارين شفافين وبخط أسود — بنرجّعهم فوق الصورة */
     "html[data-theme=\"light\"] #sheetProfile #profCover .covbtn,html[data-theme=\"light\"] #sheetProfile #profCover .covbtn2,",
     "html[data-th] #sheetProfile #profCover .covbtn,html[data-th] #sheetProfile #profCover .covbtn2,",
@@ -48,6 +48,12 @@
         top.style.setProperty("background-image", "none", "important");
         cov.classList.remove("nophoto");
         cov.classList.add("md-hascover");
+      }
+      var tabs = document.getElementById("profTabs");
+      if (tabs) {
+        var tr = tabs.getBoundingClientRect(), cr = cov.getBoundingClientRect();
+        var h = Math.round(tr.top - cr.top);
+        if (h > 140 && h < 1200) cov.style.setProperty("height", h + "px", "important");
       }
       cover2();
     } catch (e) {}
