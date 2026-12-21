@@ -135,7 +135,8 @@
     "#sheetProfile #profTabs>*.hidden{display:none!important}",
     "#sheetProfile #profTabs svg{stroke:#fff!important;color:#fff!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))!important}",
     /* نص البروفايل فاتح على الخلفية الداكنة */
-    "#sheetProfile .kv{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.10)!important;color:#ece8f8!important}",
+    "html[data-th] #sheetProfile #profDetails .kv,html[data-th] #sheetProfile #profStats .kv,html #sheetProfile #profDetails .kv,html #sheetProfile #profStats .kv,#sheetProfile #profDetails .kv,#sheetProfile #profStats .kv,#sheetProfile .adminsec .kv{background:transparent!important;background-color:transparent!important;border-color:rgba(255,255,255,.10)!important}",
+    "html[data-th] #sheetProfile .adminsec,html #sheetProfile .adminsec,#sheetProfile .adminsec{background:transparent!important;background-color:transparent!important}",
     "#sheetProfile .kv *{color:#ece8f8!important}",
     "#sheetProfile .adminsec,#sheetProfile .adminsec.on{background:transparent!important;background-color:transparent!important;border-color:rgba(255,255,255,.10)!important;color:#ece8f8!important}",
     "#sheetProfile .adminsec *{color:#ece8f8!important}",
