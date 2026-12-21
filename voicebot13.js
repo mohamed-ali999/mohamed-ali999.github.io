@@ -569,6 +569,78 @@
     VB.aiDown = now;
     return "الرد الذكي واقف مؤقتًا (الخدمة مش متاحة دلوقتي) — هحاول تاني بعد شوية.";
   }
+
+  /* ---------- رد متدفق: ننطق أول جملة بمجرد وصولها ---------- */
+  async function askAIStream(q, onFirst) {
+    var proxy = aiProxy();
+    if (!proxy) return null;
+    var hist = roomHistory(4), contents = [];
+    hist.forEach(function (h) {
+      var line = (h.name ? h.name + ": " : "") + h.text.slice(0, 150);
+      var last = contents[contents.length - 1];
+      if (last && last.role === "user") last.parts[0].text += "\n" + line;
+      else contents.push({ role: "user", parts: [{ text: line }] });
+    });
+    contents.push({ role: "user", parts: [{ text: q }] });
+    var body = {
+      system_instruction: { parts: [{ text: "بوت شات مصري اسمه عواطلي. رد بالعامية المصرية في سطر واحد قصير جدًا على آخر رسالة. ممنوع تكرر رد." }] },
+      contents: contents,
+      generationConfig: { temperature: 0.95, maxOutputTokens: 70, topP: 0.95 }
+    };
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 9000);
+    var res;
+    try {
+      res = await fetch(proxy + "/stream", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ model: AI_MODEL, body: body }), signal: ctrl.signal
+      });
+    } catch (e) { clearTimeout(timer); return null; }
+    if (!res.ok || !res.body || !res.body.getReader) { clearTimeout(timer); return null; }
+    var ct = String(res.headers.get("content-type") || "");
+    if (!/event-stream/.test(ct)) {
+      clearTimeout(timer);
+      var j = null;
+      try { j = await res.json(); } catch (e) { return null; }
+      var t0 = ((((j || {}).candidates || [])[0] || {}).content || {}).parts || [];
+      var txt0 = t0.map(function (x) { return x.text || ""; }).join("").trim();
+      if (!txt0) return null;
+      if (onFirst) { try { onFirst(txt0); } catch (e) {} }
+      return txt0;
+    }
+    var reader = res.body.getReader(), dec = new TextDecoder(), buf = "", full = "", spoke = false, spokeLen = 0;
+    try {
+      for (;;) {
+        var rd = await reader.read();
+        if (rd.done) break;
+        buf += dec.decode(rd.value, { stream: true });
+        var idx;
+        while ((idx = buf.indexOf("\n")) >= 0) {
+          var line = buf.slice(0, idx).trim();
+          buf = buf.slice(idx + 1);
+          if (line.indexOf("data:") !== 0) continue;
+          var raw = line.slice(5).trim();
+          if (!raw || raw === "[DONE]") continue;
+          var jj = null;
+          try { jj = JSON.parse(raw); } catch (e) { continue; }
+          var parts = (((jj.candidates || [])[0] || {}).content || {}).parts || [];
+          for (var i = 0; i < parts.length; i++) full += (parts[i].text || "");
+          if (!spoke) {
+            var mm = full.match(/^[\s\S]{10,}?[.!؟\n]/);
+            if (mm && mm[0].trim().length >= 10) {
+              spoke = true;
+              spokeLen = full.length;
+              if (onFirst) { try { onFirst(mm[0].trim()); } catch (e) {} }
+            }
+          }
+        }
+      }
+    } catch (e) {}
+    clearTimeout(timer);
+    if (!full.trim()) return null;
+    return full.trim();
+  }
+
   async function replyVoice(text, m) {
     VB.room = S().room;
     if (!VB.on) VB.on = true;
@@ -577,15 +649,33 @@
     pill();
     VB.busy = true; pill();
     var q = String(text || "").trim() || "هاي";
-    var r = null;
-    try { r = await askAI(q, false, 4000); } catch (e) { r = { err: "throw" }; }
-    /* محاولة واحدة سريعة بس (بدون أي رد جاهز) — لو فشلت نسكت */
-    if (!r || !r.text) {
-      try { var r2 = await askAI(q, true, 3000); if (r2 && r2.text) r = r2; } catch (e) {}
+    var firstSpoken = "";
+    function sayFirst(t) {
+      if (firstSpoken) return;
+      firstSpoken = t;
+      VB.busy = false;
+      var k1 = botSay(t);
+      try { if (k1) { VB.seen[k1] = 1; speak(t, "msg:" + k1); } } catch (e) {}
     }
+    var full = null;
+    try { full = await askAIStream(q, sayFirst); } catch (e) { full = null; }
+    if (full && !firstSpoken) sayFirst(full);
+    if (!full) {
+      /* المسار المتدفق فشل: نداء عادي بمهلة قصيرة */
+      var r = null;
+      try { r = await askAI(q, false, 4000); } catch (e) { r = { err: "throw" }; }
+      if (r && r.text) { if (!firstSpoken) sayFirst(r.text); }
+    }
+    /* باقي الرد (بعد أول جملة) يتكتب نص في الشات من غير نطق */
+    try {
+      if (full && firstSpoken && full.length > firstSpoken.length + 8) {
+        var rest = full.slice(full.indexOf(firstSpoken) + firstSpoken.length).trim();
+        if (rest && rest.length > 3) botSay(rest);
+      }
+    } catch (e) {}
     VB.busy = false;
-    if (r && r.text) {
-      if (r.text === VB.lastSay) { return; }       /* ممنوع نفس النص مرتين ورا بعض */
+    if (false && r && r.text) {
+      if (r.text === VB.lastSay) { return; }
       VB.lastSay = r.text;
       var kk = botSay(r.text);
       /* نطق فورًا (من غير انتظار tick 1.2s) — وبنعلّمه مقروء للـtick */
