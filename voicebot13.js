@@ -94,8 +94,8 @@
   function clampText(t) {
     /* للنطق: أول 120 حرف بس — الصوت بياخد وقت طويل كل ما الجملة تطول */
     t = String(t || "").replace(/\s+/g, " ").trim();
-    if (t.length <= 80) return t;
-    var c = t.slice(0, 80), k = Math.max(c.lastIndexOf(" "), c.lastIndexOf("،"), c.lastIndexOf("."), c.lastIndexOf("؟"));
+    if (t.length <= 110) return t;
+    var c = t.slice(0, 110), k = Math.max(c.lastIndexOf(" "), c.lastIndexOf("،"), c.lastIndexOf("."), c.lastIndexOf("؟"));
     return k > 60 ? c.slice(0, k) : c;
   }
   function quietOthers() {
@@ -250,7 +250,7 @@
     VB.busy = false;
     try { clearTimeout(VB.busyT); } catch (e) {}
     normalizeEngine();
-    if (VB.engine !== "device" && !/^v:/.test(VB.engine)) { playChunks(splitText(t, 80), 0, VB.gen); return; }
+    if (VB.engine !== "device" && !/^v:/.test(VB.engine)) { playChunks(splitText(t, 110), 0, VB.gen); return; }
     speakDevice(t);
   }
   /* ---------- احتياطي: صوت الجهاز ---------- */
@@ -536,10 +536,10 @@
     contents.push({ role: "user", parts: [{ text: q }] });
     var body = {
       system_instruction: { parts: [{ text: short
-        ? "بوت مصري اسمه عواطلي. رد بكلمة أو سطر قصير جدًا بالعامية على آخر رسالة."
-        : "انت عواطلي، بوت في شات جروب مصري. اتكلم عامية مصرية. رد على آخر رسالة بس في سطر واحد قصير (أقل من 100 حرف). لو سؤال جاوب، لو هزار اهزر، لو سلام سلّم. متتكلمش عن رسايل قديمة ومتكررش رد." }] },
+        ? "انت «عواطلي»، بوت في شات اسمه «قروب العواطلية». اتكلم مصري طبيعي، سطر أو اتنين (أقل من 140 حرف). لو حد سأل عن الموقع: قول إنه شات فيه غرف ومايكات صوتية وألعاب وهدايا. لو سؤال ديني أو علمي: إجابة قصيرة صحيحة ومحترمة، ولو مش متأكد قول «مش متأكد يا صاحبي». لو هزار شارك فيه. ممنوع تتهرب من السؤال أو ترد بكلام مالوش علاقة. متقولش انك بوت إداري."
+        : "انت «عواطلي»، بوت في شات اسمه «قروب العواطلية». اتكلم مصري طبيعي، سطر أو اتنين (أقل من 140 حرف). لو حد سأل عن الموقع: قول إنه شات فيه غرف ومايكات صوتية وألعاب وهدايا. لو سؤال ديني أو علمي: إجابة قصيرة صحيحة ومحترمة، ولو مش متأكد قول «مش متأكد يا صاحبي». لو هزار شارك فيه. ممنوع تتهرب من السؤال أو ترد بكلام مالوش علاقة. متقولش انك بوت إداري." }] },
       contents: contents,
-      generationConfig: { temperature: 0.95, maxOutputTokens: short ? 40 : 70, topP: 0.95 }
+      generationConfig: { temperature: 0.95, maxOutputTokens: short ? 60 : 120, topP: 0.95 }
     };
     var ctrl = null, timer = 0, res = null;
     try {
@@ -583,9 +583,9 @@
     });
     contents.push({ role: "user", parts: [{ text: q }] });
     var body = {
-      system_instruction: { parts: [{ text: "انت عواطلي، بوت في شات جروب مصري. اتكلم عامية مصرية. رد على آخر رسالة بس في سطر واحد قصير (أقل من 100 حرف). لو سؤال جاوب، لو هزار اهزر، لو سلام سلّم. متتكلمش عن رسايل قديمة ومتكررش رد." }] },
+      system_instruction: { parts: [{ text: "انت «عواطلي»، بوت في شات اسمه «قروب العواطلية». اتكلم مصري طبيعي، سطر أو اتنين (أقل من 140 حرف). لو حد سأل عن الموقع: قول إنه شات فيه غرف ومايكات صوتية وألعاب وهدايا. لو سؤال ديني أو علمي: إجابة قصيرة صحيحة ومحترمة، ولو مش متأكد قول «مش متأكد يا صاحبي». لو هزار شارك فيه. ممنوع تتهرب من السؤال أو ترد بكلام مالوش علاقة. متقولش انك بوت إداري." }] },
       contents: contents,
-      generationConfig: { temperature: 0.95, maxOutputTokens: 70, topP: 0.95 }
+      generationConfig: { temperature: 0.95, maxOutputTokens: 120, topP: 0.95 }
     };
     var ctrl = new AbortController();
     var timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 9000);
