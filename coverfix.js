@@ -26,7 +26,9 @@
     "content:\"\"!important;background:linear-gradient(180deg,rgba(8,5,16,.05) 0%,rgba(8,5,16,.32) 42%,rgba(8,5,16,.58) 100%)!important;opacity:1!important;display:block!important}",
     "html[data-theme=\"light\"] #sheetProfile #profTop .profhero::after,html[data-th] #sheetProfile #profTop .profhero::after{display:none!important;background:none!important}",
     /* نص أبيض مقروء فوق الغلاف (أو فوق الخلفية الغامقة لو مفيش غلاف) */
-    "#sheetProfile #profTop.md-hascover #profName,#sheetProfile #profTop.md-nocover #profName,",
+    "#sheetProfile #profTop.md-hascover #profName,#sheetProfile #profTop.md-nocover #profName{",
+    "-webkit-text-fill-color:#fff!important;background-image:none!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important;text-shadow:0 2px 10px rgba(0,0,0,.75)!important}",
+    "#sheetProfile #profTop.md-hascover #profRoleBig,#sheetProfile #profTop.md-nocover #profRoleBig,",
     "#sheetProfile #profTop.md-hascover #profRoleBig,#sheetProfile #profTop.md-nocover #profRoleBig,",
     "#sheetProfile #profTop.md-hascover #profUser,#sheetProfile #profTop.md-nocover #profUser,",
     "#sheetProfile #profTop.md-hascover #profXpLabel,#sheetProfile #profTop.md-nocover #profXpLabel,",
