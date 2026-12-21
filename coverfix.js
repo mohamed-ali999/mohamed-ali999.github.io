@@ -1,34 +1,45 @@
-/* ===== غلاف الملف الشخصي: صورة كاملة في الأعلى وزرارين عايمين فوقها ===== */
+/* ===== الملف الشخصي: الغلاف صورة حقيقية تغطي الجزء العلوي كله لحد التابات ===== */
 (function () {
   "use strict";
   var CSS = [
-    "#sheetProfile #profTop{padding:0!important;background-image:none!important;background-color:transparent!important;position:relative!important;overflow:hidden!important;border-radius:18px 18px 0 0!important}",
-    "#sheetProfile #profCover{position:absolute!important;top:0!important;left:0!important;right:0!important;bottom:auto!important;height:320px!important;min-height:0!important;max-height:none!important;display:block!important;",
-    "border-radius:18px 18px 0 0!important;overflow:hidden!important;padding:0!important;background-size:cover!important;background-position:center center!important;",
-    "background-repeat:no-repeat!important;box-shadow:inset 0 -34px 40px -26px rgba(0,0,0,.55)!important}",
-    "#sheetProfile #profCover.md-hascover{background-color:#241f38!important}",
-    "#sheetProfile #profCover .covbtn,#sheetProfile #profCover .covbtn2{position:absolute!important;top:10px!important;width:auto!important;max-width:46%!important;",
+    /* الحاوية العلوية */
+    "#sheetProfile #profTop{position:relative!important;overflow:hidden!important;border-radius:18px 18px 0 0!important;",
+    "background-image:none!important;background-color:transparent!important;padding:0!important;isolation:isolate!important}",
+    /* شريط الغلاف = صورة <img> حقيقية (مش background) عشان قواعد الثيم ماتلغيهاش */
+    "#sheetProfile #profTop #profCover{position:absolute!important;top:0!important;left:0!important;right:0!important;bottom:auto!important;height:320px!important;",
+    "border-radius:18px 18px 0 0!important;overflow:hidden!important;padding:0!important;background:none!important;background-image:none!important;background-color:transparent!important;z-index:0!important}",
+    "#sheetProfile #profCover #mdCoverImg{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;object-fit:cover!important;",
+    "object-position:center center!important;display:block!important;z-index:0!important;pointer-events:none!important}",
+    /* مفيش غلاف: خلفية غامقة من الثيم مش أبيض */
+    "#sheetProfile #profTop.md-nocover #profCover{background-image:linear-gradient(160deg,#241f38 0%,#3b2a63 58%,#241f38 100%)!important}",
+    /* الهيرو فوق الصورة */
+    "#sheetProfile #profTop .profhero{position:relative!important;z-index:2!important;margin-top:0!important;padding-top:14px!important;",
+    "background:transparent!important;background-image:none!important;background-color:transparent!important}",
+    "html[data-theme=\"light\"] #sheetProfile #profTop .profhero,html[data-th] #sheetProfile #profTop .profhero{",
+    "background:transparent!important;background-image:none!important;background-color:transparent!important}",
+    "#sheetProfile #profTop .profhero::before{content:\"\"!important;position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:0!important;z-index:-1!important;",
+    "pointer-events:none!important;background:linear-gradient(180deg,rgba(8,5,16,.08) 0%,rgba(8,5,16,.40) 38%,rgba(8,5,16,.74) 100%)!important}",
+    /* نص أبيض مقروء فوق الغلاف (أو فوق الخلفية الغامقة لو مفيش غلاف) */
+    "#sheetProfile #profTop.md-hascover #profName,#sheetProfile #profTop.md-nocover #profName,",
+    "#sheetProfile #profTop.md-hascover #profRoleBig,#sheetProfile #profTop.md-nocover #profRoleBig,",
+    "#sheetProfile #profTop.md-hascover #profUser,#sheetProfile #profTop.md-nocover #profUser,",
+    "#sheetProfile #profTop.md-hascover #profXpLabel,#sheetProfile #profTop.md-nocover #profXpLabel,",
+    "#sheetProfile #profTop.md-hascover #profStatusLine,#sheetProfile #profTop.md-nocover #profStatusLine,",
+    "#sheetProfile #profTop.md-hascover #profVerify{color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.6)!important}",
+    /* الزرارين عايمين فوق الصورة */
+    "#sheetProfile #profTop #profCover .covbtn,#sheetProfile #profTop #profCover .covbtn2{position:absolute!important;top:10px!important;width:auto!important;max-width:46%!important;",
     "height:30px!important;line-height:28px!important;padding:0 12px!important;margin:0!important;font-size:11px!important;font-weight:800!important;border-radius:999px!important;",
-    "background:rgba(17,14,28,.5)!important;color:#fff!important;border:1px solid rgba(255,255,255,.5)!important;",
-    "-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important;box-shadow:0 4px 12px rgba(0,0,0,.28)!important;",
-    "z-index:3!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}",
-    "#sheetProfile #profCover #coverBtn{left:10px!important;right:auto!important}",
-    "#sheetProfile #profCover #cover2Btn{right:10px!important;left:auto!important}",
-    "#sheetProfile .profhero{position:relative!important;z-index:2!important;margin-top:0!important;padding-top:12px!important;background:transparent!important;background-image:none!important;background-color:transparent!important}",
-    "html[data-theme=\"light\"] #sheetProfile .profhero{background:transparent!important;background-image:none!important}",
-    "html[data-th] #sheetProfile .profhero{background:transparent!important;background-image:none!important}",
-    "#sheetProfile #profTop.md-hascover .profhero::before{content:\"\"!important;position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:0!important;z-index:-1!important;",
-    "background:linear-gradient(180deg,rgba(6,4,12,.06) 0%,rgba(6,4,12,.34) 34%,rgba(6,4,12,.62) 66%,rgba(6,4,12,.82) 100%)!important;pointer-events:none!important}",
-    "#sheetProfile #profTop.md-hascover #profName,#sheetProfile #profTop.md-hascover #profRoleBig,#sheetProfile #profTop.md-hascover #profUser,#sheetProfile #profTop.md-hascover #profXpLabel,#sheetProfile #profTop.md-hascover #profStatusLine{color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.65)!important}",
-    "#sheetProfile #profTop.md-hascover #profVerify{color:#fff!important}",
-    "#sheetProfile #mdCover2{height:112px!important;margin:8px 10px 2px!important;border-radius:14px!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;box-shadow:0 6px 18px rgba(0,0,0,.25)!important}",
-    "#sheetProfile #profAvatar{margin-top:0!important;position:relative!important;z-index:4!important;border:3px solid rgba(255,255,255,.94)!important}",
-    /* الثيم الفاتح عنده قواعد !important بتخلي الزرارين شفافين وبخط أسود — بنرجّعهم فوق الصورة */
-    "html[data-theme=\"light\"] #sheetProfile #profCover .covbtn,html[data-theme=\"light\"] #sheetProfile #profCover .covbtn2,",
-    "html[data-th] #sheetProfile #profCover .covbtn,html[data-th] #sheetProfile #profCover .covbtn2,",
-    "#sheetProfile #profCover .covbtn,#sheetProfile #profCover .covbtn2{background:rgba(17,14,28,.55)!important;color:#fff!important;",
-    "border:1px solid rgba(255,255,255,.55)!important;display:block!important;opacity:1!important;visibility:visible!important;text-shadow:0 1px 2px rgba(0,0,0,.5)!important}",
-    "html[data-theme=\"light\"] #sheetProfile #profCover.md-hascover{background-color:#241f38!important}"
+    "background:rgba(17,14,28,.55)!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important;",
+    "-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important;box-shadow:0 4px 12px rgba(0,0,0,.3)!important;",
+    "z-index:3!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important;opacity:1!important;visibility:visible!important;text-shadow:0 1px 2px rgba(0,0,0,.5)!important}",
+    "#sheetProfile #profTop #profCover #coverBtn{left:10px!important;right:auto!important}",
+    "#sheetProfile #profTop #profCover #cover2Btn{right:10px!important;left:auto!important}",
+    /* الأفاتار: حلقة خفيفة بدل الهالة البيضاء */
+    "#sheetProfile #profTop #profAvatar{margin-top:0!important;position:relative!important;z-index:4!important;",
+    "border:2px solid rgba(255,255,255,.38)!important;box-shadow:0 10px 22px rgba(0,0,0,.5)!important}",
+    /* صورة المحتوى تحت التابات بعرض كامل بدون فراغ أبيض */
+    "#sheetProfile #mdCover2{margin:0!important;border-radius:0!important;width:100%!important;height:132px!important;display:block!important;",
+    "background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;box-shadow:none!important}"
   ].join("");
   function inject() {
     if (document.getElementById("mdCoverFix")) return;
@@ -37,36 +48,52 @@
     st.textContent = CSS;
     (document.head || document.documentElement).appendChild(st);
   }
-  /* الكوفر بيتحط على #profTop كـbackground — بننقله لشريط الغلاف نفسه */
+  function normUrl(u) {
+    u = String(u || "").trim().replace(/^url\(["']?/, "").replace(/["']?\)$/, "");
+    if (!u || u === "none") return "";
+    if (/^data:/i.test(u) || /^https?:/i.test(u) || u.charAt(0) === "/") return u;
+    if (u.length > 200 && /^[A-Za-z0-9+\/=]+$/.test(u.slice(0, 80))) return "data:image/jpeg;base64," + u;
+    return u;
+  }
   function sync() {
     try {
       var top = document.getElementById("profTop"), cov = document.getElementById("profCover");
       if (!top || !cov) return;
-      var bg = top.style.backgroundImage || "";
-      if (bg && bg !== "none" && bg.indexOf("url(") === 0) {
-        if (cov.style.getPropertyValue("background-image") !== bg) cov.style.setProperty("background-image", bg, "important");
+      var raw = (top.style.backgroundImage || "").replace(/^url\(["']?/, "").replace(/["']?\)$/, "");
+      var url = normUrl(raw);
+      var img = document.getElementById("mdCoverImg");
+      if (url) {
         top.style.setProperty("background-image", "none", "important");
-        cov.classList.remove("nophoto");
-        cov.classList.add("md-hascover");
-        top.classList.add("md-hascover");
+        if (!img) {
+          img = document.createElement("img");
+          img.id = "mdCoverImg";
+          img.alt = "";
+          img.onload = function () { top.classList.add("md-hascover"); top.classList.remove("md-nocover"); cov.classList.add("md-hascover"); };
+          img.onerror = function () { top.classList.remove("md-hascover"); top.classList.add("md-nocover"); cov.classList.remove("md-hascover"); };
+          cov.insertBefore(img, cov.firstChild);
+        }
+        if (img.getAttribute("src") !== url) img.setAttribute("src", url);
+        else if (img.complete && img.naturalWidth > 0) { top.classList.add("md-hascover"); top.classList.remove("md-nocover"); }
+      } else if (!img) {
+        top.classList.add("md-nocover");
+        cov.classList.add("md-nocover");
       }
       var tabs = document.getElementById("profTabs");
       if (tabs) {
         var tr = tabs.getBoundingClientRect(), cr = cov.getBoundingClientRect();
         var h = Math.round(tr.top - cr.top);
-        if (h > 140 && h < 1200) cov.style.setProperty("height", h + "px", "important");
+        if (h > 140 && h < 1400) cov.style.setProperty("height", h + "px", "important");
       }
       cover2();
     } catch (e) {}
   }
-  /* صورة المحتوى (cover2): كانت بتتحط في متغير CSS --pbg2 ومش باينة — بنعرضها تحت التابات */
+  /* صورة المحتوى (cover2): كانت بتتحط في --pbg2 ومش بتظهر — بنعرضها تحت التابات */
   function cover2() {
     try {
       var pan = document.querySelector("#sheetProfile .panel") || document.querySelector("#sheetProfile .adminsec");
       if (!pan) return;
       var v = String(getComputedStyle(pan).getPropertyValue("--pbg2") || "").trim();
-      var url = v.replace(/^url\(["']?/, "").replace(/["']?\)$/, "");
-      if (url === "none") url = "";
+      var url = normUrl(v);
       var tabs = document.getElementById("profTabs");
       if (!tabs) return;
       var box = document.getElementById("mdCover2");
@@ -79,7 +106,7 @@
       box.style.setProperty("display", "block", "important");
       if (box.getAttribute("data-bg") !== url) {
         box.setAttribute("data-bg", url);
-        box.style.setProperty("background-image", "url(" + url + ")", "important");
+        box.style.setProperty("background-image", "url(\"" + url + "\")", "important");
       }
     } catch (e) {}
   }
@@ -91,7 +118,7 @@
       var top = document.getElementById("profTop");
       if (top && window.MutationObserver) new MutationObserver(sync).observe(top, { attributes: true, attributeFilter: ["style", "class"] });
     } catch (e) {}
-    document.addEventListener("click", function () { setTimeout(sync, 60); setTimeout(sync, 300); }, true);
+    document.addEventListener("click", function () { setTimeout(sync, 60); setTimeout(sync, 320); }, true);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
