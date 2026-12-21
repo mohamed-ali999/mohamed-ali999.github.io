@@ -127,7 +127,7 @@
     "#sheetProfile #profTop #profTabs button:not(.on){opacity:.68!important;font-weight:600!important}",
     "#sheetProfile #profTop #profTabs button.on svg{stroke:#fff!important}",
     /* v28: شريط التابات الحقيقي (divs جوه #profTabs) فوق آخر صورة المحتوى — مفيش أي شريط أبيض */
-    "#sheetProfile .panel.glass,#sheetProfile .panel{background:#171423!important;background-image:none!important}",
+    "html[data-th] #sheetProfile .panel.glass,html[data-theme] #sheetProfile .panel.glass,html #sheetProfile .panel.glass,#sheetProfile .panel.glass,#sheetProfile .panel{background:#171423!important;background-image:none!important;background-color:#171423!important}",
     "#sheetProfile #profTabs{margin:-46px 0 0!important;height:46px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:22px!important;position:relative!important;z-index:6!important;background:linear-gradient(180deg,rgba(23,20,35,0) 0%,rgba(23,20,35,.55) 45%,rgba(23,20,35,.94) 100%)!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0 12px!important;overflow:visible!important}",
     "#sheetProfile #profTabs>*{color:#fff!important;-webkit-text-fill-color:#fff!important;background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;opacity:.75!important;font-weight:600!important;padding:6px 2px!important;position:relative!important;display:flex!important;align-items:center!important;gap:6px!important;font-size:13px!important;line-height:1!important}",
     "#sheetProfile #profTabs>*.on{opacity:1!important;font-weight:800!important}",
