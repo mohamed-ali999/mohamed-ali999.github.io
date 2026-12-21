@@ -10,7 +10,7 @@
     return String(st.botName || "").trim() || "عواطلي باشا (بوت)";
   }
   var BOT_UID = "bot_voice";
-  var VB = { on: false, seat: null, room: null, seen: {}, lastAct: 0, speaking: false, off: false, guard: 0 };
+  var VB = { on: false, seat: null, room: null, seen: {}, lastAct: 0, speaking: false, off: false, guard: 0, based: 0 };
   try { VB.off = localStorage.getItem("md_vb_off") === "1"; } catch (e) {}
 
   /* ---------- الصوت ---------- */
@@ -178,6 +178,12 @@
     try {
       var st = S(), room = st.room, ms = st.msgs || {};
       if (!room) return;
+      if (!VB.based) {
+        /* أول قراءة بعد التحميل: علّم كل الرسايل القديمة كمقروءة، عشان «بوت» قديمة متشغّلش البوت */
+        VB.based = 1;
+        Object.keys(ms).forEach(function (k) { VB.seen[k] = 1; });
+        return;
+      }
       if (VB.room && VB.room !== room) { VB.on = false; VB.seat = null; stopSpeech(); }
       Object.keys(ms).forEach(function (k) {
         var m = ms[k] || {};
