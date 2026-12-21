@@ -1,6 +1,10 @@
 /* ===== بوت يتكلم بصوت: ياخد مايك ويقرا كلامه بـspeechSynthesis ===== */
 (function () {
   "use strict";
+  /* لو الملف اتحمّل أكتر من مرة: نخرج فورًا ومانسيبش مستمع تاني */
+  if (window.__vbLoaded) { return; }
+  window.__vbLoaded = 1;
+  if (window.__vbTick) { try { clearInterval(window.__vbTick); } catch (e) {} }
   var A = function () { return window.__fn || null; };
   var ST = function () { return window.__app || {}; };
   function S() { try { return ST(); } catch (e) { return {}; } }
@@ -342,7 +346,7 @@
         if (r && r.key) VB.seen[r.key] = 1;
       } catch (e) {}
     } catch (e) {}
-    speak(text, "vb:" + String(text).slice(0, 40) + ":" + (S().room || "") + ":" + Date.now());
+    speak(text, "btext:" + String(text).slice(0, 80));
   }
   function say(t) { try { A().toast(t); } catch (e) {} }
 
@@ -417,7 +421,7 @@
         var m = ms[k] || {};
         if (VB.seen[k]) return;
         VB.seen[k] = 1;
-        if (m.bot && m.vb) { speak(m.text || "", "msg:" + k); return; }
+        if (m.bot && m.vb) { speak(m.text || "", "btext:" + String(m.text || "").slice(0, 80)); return; }
         if (m.bot || m.type === "sys") return;
         var t = String(m.text || "").trim();
         if (!t || t.length > 60) return;
@@ -435,7 +439,7 @@
       });
     } catch (e) {}
   }
-  setInterval(tick, 1200);
+  window.__vbTick = setInterval(tick, 1200);
   setInterval(function () { if (VB.on) keepSeat(); }, 6000);
 
   /* أي صوت تاني يشتغل يوقف كلام البوت */
