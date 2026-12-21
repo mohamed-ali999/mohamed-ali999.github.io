@@ -126,6 +126,10 @@
     "#sheetProfile #profTop #profTabs button::after,#sheetProfile #profTop #profTabs button.on::after{content:none!important;display:none!important;background:none!important;box-shadow:none!important}",
     "#sheetProfile #profTop #profTabs button:not(.on){opacity:.68!important;font-weight:600!important}",
     "#sheetProfile #profTop #profTabs button.on svg{stroke:#fff!important}",
+    /* v33: فقاعات الخاص — عرض حسب النص، لف عادي، ومن غير أي حركة/انزياح */
+    "#sheetDM .m .bub,#sheetDmList .m .bub,.m .bub{width:fit-content!important;max-width:78%!important;min-width:0!important;word-break:break-word!important;overflow-wrap:anywhere!important;white-space:pre-wrap!important;transition:none!important;animation:none!important;transform:none!important}",
+    ".m .bub *{transition:none!important;animation:none!important}",
+    "#sheetDM .m,#sheetDmList .m{transition:none!important;animation:none!important}",
     /* v28: شريط التابات الحقيقي (divs جوه #profTabs) فوق آخر صورة المحتوى — مفيش أي شريط أبيض */
     "html[data-th] #sheetProfile .panel.glass,html[data-theme] #sheetProfile .panel.glass,html #sheetProfile .panel.glass,#sheetProfile .panel.glass,#sheetProfile .panel{background:#171423!important;background-image:none!important;background-color:#171423!important}",
     "#sheetProfile #profTabs{margin:-46px 0 0!important;height:46px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:22px!important;position:relative!important;z-index:6!important;background:linear-gradient(180deg,rgba(23,20,35,0) 0%,rgba(23,20,35,.55) 45%,rgba(23,20,35,.94) 100%)!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0 12px!important;overflow:visible!important}",
