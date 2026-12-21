@@ -1,17 +1,15 @@
-/* profile.js v1 — يطبّق تصميم البروفايل الجديد على #sheetProfile:
-   full-bleed للغلاف، طبقة تظليل لما الصورة فاتحة، نقل زراير الهيدر فوق الصورة، أيقونات SVG.
-   مش بيلمس منطق الصفحة ولا بياناتها — الشكل بس. مفيش أي عنصر عائم. */
+/* profile.js v3 — تصميم البروفايل الجديد. مفيش MutationObserver ومفيش لوب:
+   بيتطبّق مرة واحدة كل ما الشيت يتفتح (مراقبة فتح/غلق بسيطة كل 800ms). */
 (function () {
   if (window.__profile) return;
-  var S = "#sheetProfile";
+  var wasOpen = false;
 
   function el(id) { return document.getElementById(id); }
 
-  /* متوسط سطوع الصورة: بيرجّع 0..1 (null لو مش قادر) */
   function luminance(img) {
     try {
       if (!img || !img.complete || !img.naturalWidth) return null;
-      var c = document.createElement("canvas"), n = 24;
+      var c = document.createElement("canvas"), n = 20;
       c.width = n; c.height = n;
       var x = c.getContext("2d");
       x.drawImage(img, 0, 0, n, n);
@@ -21,19 +19,29 @@
     } catch (e) { return null; }
   }
 
-  function moveActions(top) {
-    if (!top || top.querySelector(".pfx-acts")) return;
-    var acts = document.createElement("div");
-    acts.className = "pfx-acts";
-    ["profEditBtn", "profSettingsBtn", "profShareBtn"].forEach(function (id) {
-      var b = el(id);
-      if (b) acts.appendChild(b);
-    });
-    top.appendChild(acts);
-  }
-
-  function scrim(top) {
+  function apply() {
+    var sheet = el("sheetProfile");
+    if (!sheet) return;
+    var top = el("profTop");
     if (!top) return;
+    if (!top.querySelector(".pfx-acts")) {
+      var acts = document.createElement("div");
+      acts.className = "pfx-acts";
+      ["profEditBtn", "profSettingsBtn", "profShareBtn"].forEach(function (id) {
+        var b = el(id);
+        if (b) acts.appendChild(b);
+      });
+      if (acts.children.length) top.appendChild(acts);
+    }
+    if (!top.querySelector(".pfx-id")) {
+      var box = document.createElement("div");
+      box.className = "pfx-id";
+      ["profName", "profUser", "profRoleBig", "profStatusLine"].forEach(function (id) {
+        var e = el(id);
+        if (e) box.appendChild(e);
+      });
+      if (box.children.length) top.appendChild(box);
+    }
     if (!top.querySelector(".pfx-scrim")) {
       var d = document.createElement("div");
       d.className = "pfx-scrim";
@@ -44,62 +52,18 @@
     top.classList.toggle("pfx-nocover", !has);
     var lum = has ? luminance(cover) : null;
     top.classList.toggle("pfx-on-light", lum !== null && lum > 0.62);
+    try { if (window.__icons) window.__icons.apply(sheet); } catch (e) {}
   }
 
-  function idBlock(top) {
-    if (!top || top.querySelector(".pfx-id")) return;
-    var box = document.createElement("div");
-    box.className = "pfx-id";
-    ["profName", "profUser", "profRoleBig", "profStatusLine"].forEach(function (id) {
-      var e = el(id);
-      if (e && !box.contains(e)) box.appendChild(e);
-    });
-    top.appendChild(box);
-  }
-
-  function icons() {
-    try { if (window.__icons) window.__icons.apply(document.getElementById("sheetProfile")); } catch (e) {}
-  }
-
-  function apply() {
+  function watch() {
     var sheet = el("sheetProfile");
-    if (!sheet || !sheet.classList.contains("open")) return;
-    sheet.classList.add("pfx");
-    var top = el("profTop");
-    if (!top) return;
-    moveActions(top);
-    idBlock(top);
-    scrim(top);
-    icons();
-    var cover = el("profCover");
-    if (cover && !cover.__pfx) {
-      cover.__pfx = 1;
-      cover.addEventListener("load", function () { scrim(top); });
-    }
+    if (!sheet) return;
+    var open = sheet.classList.contains("open");
+    if (open && !wasOpen) setTimeout(apply, 120);
+    wasOpen = open;
   }
 
-  function boot() {
-    apply();
-    var obs = null;
-    function attach() {
-      var sheet = document.getElementById("sheetProfile");
-      if (!sheet) { setTimeout(attach, 800); return; }
-      if (obs) return;
-      try {
-        obs = new MutationObserver(function (muts) {
-          for (var i = 0; i < muts.length; i++) {
-            var m = muts[i];
-            if (m.type === "attributes" && m.target && m.target.id === "profCover") { apply(); return; }
-            if (m.type === "attributes" && m.target === sheet && sheet.classList.contains("open")) { apply(); return; }
-            if (m.addedNodes && m.addedNodes.length) { if (sheet.classList.contains("open")) apply(); return; }
-          }
-        });
-        obs.observe(sheet, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "src"] });
-      } catch (e) {}
-      apply();
-    }
-    attach();
-  }
   window.__profile = { apply: apply, luminance: luminance };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+  setInterval(watch, 800);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch();
 })();
