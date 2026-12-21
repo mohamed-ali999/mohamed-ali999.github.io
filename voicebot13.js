@@ -442,12 +442,12 @@
       arr.push({ k: k, ts: Number(m.ts) || 0, who: String(m.uid || ""), name: String(m.name || ""), text: t });
     });
     arr.sort(function (a, b) { return a.ts - b.ts; });
-    return arr.slice(-(limit || 6));
+    return arr.slice(-(limit || 8));
   }
   async function askAI(q) {
     var proxy = aiProxy();
     if (!proxy) return { err: "no proxy" };
-    var hist = roomHistory(6), contents = [];
+    var hist = roomHistory(8), contents = [];
     hist.forEach(function (h) {
       var role = "user";
       var line = (h.name ? h.name + ": " : "") + h.text.slice(0, 150);
@@ -457,7 +457,7 @@
     });
     contents.push({ role: "user", parts: [{ text: q }] });
     var body = {
-      system_instruction: { parts: [{ text: "انت «عواطلي باشا»، بوت غرفة شات مصري. اتكلم بالعامية المصرية وبطبيعة. ردودك قصيرة جدًا (سطر أو سطرين، أقل من 200 حرف) لأنها بتتقرا بصوت. جاوب على آخر رسالة بالتحديد، ومتكررش نفس الرد، ومتقولش انك نموذج لغوي أو مساعد افتراضي." }] },
+      system_instruction: { parts: [{ text: "انت «عواطلي باشا»، بوت في شات جروب مصري. اتكلم بالعامية المصرية وبطبيعة، وبتمون على اللي بيكلمك. ردودك قصيرة (سطر أو اتنين، أقل من 180 حرف) لأنها بتتقرا بصوت. جاوب على موضوع آخر الرسايل بالتحديد: لو سؤال جاوب، لو هزار رد في نفس الروح، لو حد بيسلم سلّم عليه. متكررش نفس الرد، ومتقولش انك نموذج لغوي." }] },
       contents: contents,
       generationConfig: { temperature: 0.95, maxOutputTokens: 120, topP: 0.95 }
     };
@@ -506,9 +506,8 @@
       botSay(r.text);
       return;
     }
-    /* فشل الرد الذكي: مفيش رد جاهز متكرر — رسالة صريحة (مرة كل دقيقتين) أو سكوت */
-    var line = aiDownLine();
-    if (line) botSay(line);
+    /* فشل الرد الذكي: مفيش أي رد جاهز — نسكت بدل ما نكرر نفس الجملة */
+    return;
   }
 
   /* ---------- متابعة الشات ---------- */
@@ -587,21 +586,7 @@
 
   /* ---------- اختيار صوت البوت (أدمن/مالك بس) ---------- */
   var VOICES = [
-    ["Charon", "شارون", "عميق وهادي"],
-    ["Zephyr", "زيفير", "مشرق وحيوي"],
-    ["Kore", "كوري", "ثابت ورسمي"],
-    ["Fenrir", "فنرير", "حماسي"],
-    ["Puck", "باك", "خفيف ومرح"],
-    ["Leda", "ليدا", "شبابي ناعم"],
-    ["Orus", "أوروس", "واثق"],
-    ["Aoede", "أويد", "دافي"],
-    ["Callirrhoe", "كاليوري", "راقي وهادي"],
-    ["Iapetus", "يابيتوس", "عميق جدًا"],
-    ["Gacrux", "جاكروكس", "متوازن"],
-    ["Schedar", "شيدار", "رصين"],
-    ["Sulafat", "سولافات", "ناعم"],
-    ["Achird", "أتشيرد", "ودود"],
-    ["Algieba", "ألجيبا", "مطمئن"]
+    ["chatbot-eg", "صوت البوت (مصري)", "Chatterbox — لهجة مصرية"]
   ];
   var PV = null, PVID = null;
   function vName(id) {
