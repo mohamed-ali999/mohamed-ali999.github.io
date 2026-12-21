@@ -308,52 +308,24 @@
   function pill() {
     var el = document.getElementById("vbPill");
     /* مفيش مستطيل أسود: أيقونة صغيرة شفافة — «بجهز الصوت…» وقت التحضير، ⏹ وقت الكلام */
-    if (!VB.speaking && !VB.busy) { if (el) el.remove(); return; }
+    if (!VB.speaking) { if (el) el.remove(); return; }
     if (!el) {
       el = document.createElement("div");
       el.id = "vbPill";
-      el.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:132px;z-index:58;display:flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0";
+      el.style.cssText = "position:fixed;right:12px;bottom:96px;z-index:58;display:flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0";
       document.body.appendChild(el);
     }
     el.textContent = "";
-    if (VB.busy && !VB.speaking) {
-      var w = document.createElement("span");
-      w.textContent = "🎙️ بجهز الصوت…";
-      w.style.cssText = "background:rgba(23,20,35,.72);color:#e9d5ff;border:1px solid rgba(167,139,250,.5);border-radius:999px;padding:5px 10px;font-size:11px;font-family:inherit";
-      el.appendChild(w);
-      return;
-    }
     var b = document.createElement("button");
     b.type = "button"; b.textContent = "⏹";
     b.title = "إيقاف صوت البوت";
-    b.style.cssText = "background:rgba(23,20,35,.55);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;width:30px;height:30px;font-size:12px;line-height:1;opacity:.85";
+    b.style.cssText = "background:rgba(23,20,35,.45);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;width:24px;height:24px;font-size:10px;line-height:1;opacity:.7";
     b.onclick = function (ev) { ev.stopPropagation(); stopSpeech(); };
     el.appendChild(b);
   }
 
-  /* ---------- زر «جرّب الصوت» ---------- */
-  function testBtn() {
-    if (document.getElementById("vbTest")) return;
-    var b = document.createElement("button");
-    b.id = "vbTest"; b.type = "button"; b.textContent = "🔊";
-    b.title = "جرّب صوت البوت";
-    b.style.cssText = "position:fixed;left:10px;bottom:186px;z-index:57;width:34px;height:34px;border-radius:999px;" +
-      "background:rgba(23,20,35,.72);color:#fff;border:1px solid rgba(167,139,250,.55);font-size:15px;line-height:1;" +
-      "display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)";
-    b.onclick = function (ev) {
-      ev.stopPropagation(); ev.preventDefault();
-      unlockAudio();
-      try {
-        VB.gen++;
-        stopAudio();
-        VB.speaking = false;
-        playChunks(splitText("أهلاً بيك، أنا عواطلي، الصوت شغال كده", 120), 0, VB.gen);
-      } catch (e) {}
-    };
-    document.body.appendChild(b);
-  }
-  function testBtnBoot() { try { testBtn(); } catch (e) {} }
-
+  /* زر التجربة بقى من غير أي عنصر عائم — بنستخدم window.__voicebot.test() */
+  function testBtnBoot() {}
   /* ---------- مايك ---------- */
   function micSeats() {
     var st = S(), room = st.room, out = [];
