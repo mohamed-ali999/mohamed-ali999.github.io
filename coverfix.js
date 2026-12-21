@@ -125,11 +125,47 @@
     if (u.length > 200 && /^[A-Za-z0-9+\/=]+$/.test(u.slice(0, 80))) return "data:image/jpeg;base64," + u;
     return u;
   }
+  function panelIsLight() {
+    try {
+      var el = document.querySelector("#sheetProfile .panel") || document.body;
+      var m = String(getComputedStyle(el).backgroundColor || "").match(/[\d.]+/g);
+      if (!m) return false;
+      var a = m[3] === undefined ? 1 : parseFloat(m[3]);
+      if (a < 0.5) return false;
+      return (0.299 * +m[0] + 0.587 * +m[1] + 0.114 * +m[2]) / 255 > 0.55;
+    } catch (e) { return false; }
+  }
+  /* نص الهيرو والتابات: أبيض فوق صورة الغلاف، ولون الثيم لو مفيش غلاف */
+  function paintTheme() {
+    try {
+      var top = document.getElementById("profTop");
+      if (!top) return;
+      var hasCover = top.classList.contains("md-hascover");
+      var col = hasCover ? "#ffffff" : (panelIsLight() ? "#171423" : "#ffffff");
+      var ids = ["profName", "profRoleBig", "profUser", "profXpLabel", "profStatusLine", "profLevelChip", "profTitleChip", "profVerify"];
+      for (var i = 0; i < ids.length; i++) {
+        var e = document.getElementById(ids[i]);
+        if (!e) continue;
+        e.style.setProperty("color", col, "important");
+        e.style.setProperty("-webkit-text-fill-color", col, "important");
+        e.style.setProperty("text-shadow", hasCover ? "0 1px 8px rgba(0,0,0,.7)" : "none", "important");
+      }
+      var btns = document.querySelectorAll("#profTop #profTabs button");
+      for (var j = 0; j < btns.length; j++) {
+        var b = btns[j];
+        b.style.setProperty("color", col, "important");
+        b.style.setProperty("-webkit-text-fill-color", col, "important");
+        b.style.setProperty("text-shadow", hasCover ? "0 1px 6px rgba(0,0,0,.8)" : "none", "important");
+        var sv = b.querySelector("svg");
+        if (sv) { sv.style.setProperty("stroke", col, "important"); sv.style.setProperty("filter", hasCover ? "drop-shadow(0 1px 4px rgba(0,0,0,.8))" : "none", "important"); }
+      }
+      var bar = document.querySelector("#profTop .profbar");
+      if (bar) bar.style.setProperty("background", hasCover ? "rgba(255,255,255,.28)" : (col === "#171423" ? "rgba(23,20,35,.16)" : "rgba(255,255,255,.28)"), "important");
+    } catch (e) {}
+  }
   function paintHead() {
     try {
-      var de = document.documentElement;
-      var th = String(de.getAttribute("data-theme") || de.getAttribute("data-th") || "dark");
-      var light = /light|day|white/i.test(th);
+      var light = panelIsLight();
       var col = light ? "#171423" : "#ffffff";
       var bd = light ? "rgba(23,20,35,.30)" : "rgba(255,255,255,.34)";
       var btns = document.querySelectorAll("#sheetProfile .phead .x");
@@ -161,6 +197,7 @@
   function sync() {
     try {
       paintHead();
+      paintTheme();
       var top = document.getElementById("profTop"), cov = document.getElementById("profCover");
       if (!top || !cov) return;
       var raw = (top.style.backgroundImage || "").replace(/^url\(["']?/, "").replace(/["']?\)$/, "");
