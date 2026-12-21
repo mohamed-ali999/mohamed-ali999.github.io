@@ -11,7 +11,7 @@
   }
   var BOT_UID = "bot_voice";
   var VB = { on: false, seat: null, room: null, seen: {}, lastAct: 0, speaking: false, off: false, guard: 0, based: 0, wowEnabled: false, audio: null, queue: 0 };
-  try { VB.engine = localStorage.getItem("md_vb_engine") || "google"; } catch (e) { VB.engine = "google"; }
+  try { VB.engine = localStorage.getItem("md_vb_engine") || "azure"; } catch (e) { VB.engine = "azure"; }
   try { VB.off = localStorage.getItem("md_vb_off") === "1"; } catch (e) {}
 
   /* ---------- الصوت ---------- */
@@ -88,6 +88,23 @@
     return "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&textlen=" +
       chunk.length + "&q=" + encodeURIComponent(chunk);
   }
+  /* أصوات مايكروسوفت العصبية (Azure) — مصرية، مجانية وبدون أي مفتاح */
+  var AZURE_VOICES = {
+    shakir: { id: "2be99df8-e6df-5019-8b85-af9ef9e1c8d3", label: "عواطلي (مصري)" },
+    salma: { id: "9e446139-7e4d-59de-a3b5-62f564f3a1b2", label: "سلمى (مصري)" },
+    hamed: { id: "e5055158-7754-5f22-978d-12e90ec9c118", label: "حامد (سعودي)" }
+  };
+  function azureKey() {
+    var k = String(VB.engine || "").replace(/^azure:/, "");
+    return AZURE_VOICES[k] ? k : "shakir";
+  }
+  function azureUrl(chunk) {
+    return "https://api.flowery.pw/v1/tts?text=" + encodeURIComponent(chunk) + "&voice=" + AZURE_VOICES[azureKey()].id;
+  }
+  function engineUrl(chunk) {
+    if (/^azure/.test(VB.engine)) return azureUrl(chunk);
+    return googleUrl(chunk);
+  }
   function stopAudio() {
     try { if (VB.audio) { VB.audio.pause(); VB.audio.src = ""; } } catch (e) {}
     VB.audio = null;
@@ -98,10 +115,15 @@
     var a;
     try { a = new Audio(); } catch (e) { return speakDevice(list.slice(i).join(" ")); }
     a.preload = "auto";
-    a.src = googleUrl(list[i]);
+    a.src = engineUrl(list[i]);
     VB.audio = a;
     a.onended = function () { playChunks(list, i + 1); };
-    a.onerror = function () { VB.audio = null; speakDevice(list.slice(i).join(" ")); };
+    a.onerror = function () {
+      VB.audio = null;
+      /* لو الصوت العصبي فشل: جوجل، وبعدين صوت الجهاز */
+      if (/^azure/.test(VB.engine)) { VB.engine = "google"; playChunks(list, i); return; }
+      speakDevice(list.slice(i).join(" "));
+    };
     var pr = a.play();
     if (pr && pr.catch) pr.catch(function () { VB.audio = null; speakDevice(list.slice(i).join(" ")); });
     VB.speaking = true; pill();
@@ -113,7 +135,7 @@
     quietOthers();
     try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
     stopAudio();
-    if (VB.engine === "google") { playChunks(splitText(t, 190), 0); return; }
+    if (VB.engine !== "device" && !/^v:/.test(VB.engine)) { playChunks(splitText(t, 220), 0); return; }
     speakDevice(t);
   }
   /* ---------- احتياطي: صوت الجهاز ---------- */
@@ -179,7 +201,13 @@
     el.appendChild(m);
     /* اختيار الصوت: جوجل الطبيعي + أي أصوات عربية على الجهاز */
     try {
-      var opts = [{ id: "google", label: "جوجل (طبيعي)" }];
+      var opts = [
+        { id: "azure:shakir", label: "عواطلي (مصري)" },
+        { id: "azure:salma", label: "سلمى (مصري)" },
+        { id: "azure:hamed", label: "حامد (سعودي)" },
+        { id: "google", label: "جوجل" },
+        { id: "device", label: "صوت الجهاز" }
+      ];
       var vs = arVoices();
       for (var q = 0; q < vs.length; q++) opts.push({ id: "v:" + vs[q].name, label: String(vs[q].name).slice(0, 12) });
       var curIdx = 0;
@@ -191,7 +219,13 @@
       vb2.style.cssText = "background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;height:26px;padding:0 8px;font-size:11px;line-height:1;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
       vb2.onclick = function (ev) {
         ev.stopPropagation();
-        var list = [{ id: "google", label: "جوجل (طبيعي)" }];
+        var list = [
+          { id: "azure:shakir", label: "عواطلي (مصري)" },
+          { id: "azure:salma", label: "سلمى (مصري)" },
+          { id: "azure:hamed", label: "حامد (سعودي)" },
+          { id: "google", label: "جوجل" },
+          { id: "device", label: "صوت الجهاز" }
+        ];
         var vv = arVoices();
         for (var i2 = 0; i2 < vv.length; i2++) list.push({ id: "v:" + vv[i2].name, label: String(vv[i2].name).slice(0, 12) });
         var k2 = 0;
@@ -364,5 +398,5 @@
   /* أي صوت تاني يشتغل يوقف كلام البوت */
   document.addEventListener("play", function () { try { window.speechSynthesis && window.speechSynthesis.cancel(); VB.speaking = false; pill(); } catch (e) {} }, true);
   try { if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = function () { arVoice(); }; } catch (e) {}
-  window.__voicebot = { activate: activate, deactivate: deactivate, speak: speak, stop: stopSpeech, voices: arVoices, seat: takeSeat, url: googleUrl, state: function () { return { on: VB.on, seat: VB.seat, speaking: VB.speaking, off: VB.off, engine: VB.engine, voice: (arVoice() || {}).name || null }; } };
+  window.__voicebot = { activate: activate, deactivate: deactivate, speak: speak, stop: stopSpeech, voices: arVoices, seat: takeSeat, url: engineUrl, azure: azureUrl, state: function () { return { on: VB.on, seat: VB.seat, speaking: VB.speaking, off: VB.off, engine: VB.engine, voice: (arVoice() || {}).name || null }; } };
 })();
