@@ -12,7 +12,7 @@
     "html[data-th] #sheetProfile .panel.glass{background:var(--th-bar)!important}",
     /* أيقونات شريط الملف الشخصي: واضحة على أي خلفية */
     "#sheetProfile .phead .x{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.32)!important;",
-    "border-radius:12px!important;opacity:1!important;visibility:visible!important;-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important}",
+    "border-radius:12px!important;opacity:1!important;visibility:visible!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
     "#sheetProfile .phead .x svg{stroke:#fff!important;color:#fff!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))!important}",
     "#sheetProfile .phead h3{color:#fff!important;-webkit-text-fill-color:#fff!important}",
     "html[data-theme=\"light\"] #sheetProfile .phead .x,html[data-th=\"light\"] #sheetProfile .phead .x{",
@@ -139,6 +139,8 @@
         st.setProperty("color", col, "important");
         st.setProperty("-webkit-text-fill-color", col, "important");
         st.setProperty("opacity", "1", "important");
+        st.setProperty("-webkit-backdrop-filter", "none", "important");
+        st.setProperty("backdrop-filter", "none", "important");
         var svg = b.querySelector("svg");
         if (svg) {
           svg.style.setProperty("stroke", col, "important");
