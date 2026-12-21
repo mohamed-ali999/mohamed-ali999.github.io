@@ -441,5 +441,5 @@
   /* أي صوت تاني يشتغل يوقف كلام البوت */
   document.addEventListener("play", function () { try { window.speechSynthesis && window.speechSynthesis.cancel(); VB.speaking = false; pill(); } catch (e) {} }, true);
   try { if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = function () { arVoice(); }; } catch (e) {}
-  window.__voicebot = { activate: activate, deactivate: deactivate, speak: speak, stop: stopSpeech, voices: arVoices, seat: takeSeat, url: engineUrl, azure: azureUrl, gemini: geminiUrl, setProxy: function (u) { TTS_PROXY = String(u || ""); normalizeEngine(); }, state: function () { return { on: VB.on, seat: VB.seat, speaking: VB.speaking, off: VB.off, engine: VB.engine, voice: (arVoice() || {}).name || null }; } };
+  window.__voicebot = { activate: activate, deactivate: deactivate, speak: speak, stop: stopSpeech, voices: arVoices, seat: takeSeat, url: engineUrl, azure: azureUrl, gemini: geminiUrl, setProxy: function (u) { TTS_PROXY = String(u || ""); normalizeEngine(); }, state: function () { return { on: VB.on, seat: VB.seat, speaking: VB.speaking, off: VB.off, engine: VB.engine, plays: VB.plays, spokenCount: Object.keys(VB.spoken).length, voice: (arVoice() || {}).name || null }; } };
 })();
