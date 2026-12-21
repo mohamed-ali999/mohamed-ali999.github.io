@@ -464,3 +464,22 @@
     if(menu && !(e.target.closest && e.target.closest('#__cfMeMenu'))) closeMenu();
   },true);
 })();
+
+/* ===== v46: الخاص — فقاعات ثابتة، مش بتتحرك، ومش بتتقص ===== */
+(function(){
+  if(window.__cfV46) return; window.__cfV46=1;
+  try{
+    var st=document.createElement('style'); st.id='__cfV46css';
+    st.textContent = [
+      '#dmList{box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important;padding:8px 10px!important;display:flex!important;flex-direction:column!important;gap:6px!important}',
+      '#dmList .m{max-width:100%!important;min-width:0!important;align-self:stretch!important;width:100%!important;box-sizing:border-box!important;display:flex!important;gap:8px!important;padding:0!important;margin:0!important;transition:none!important;animation:none!important;transform:none!important}',
+      '#dmList .m.mine .bub{margin-left:auto!important;margin-right:0!important}',
+      '#dmList .m:not(.mine) .bub{margin-right:auto!important;margin-left:0!important}',
+      '#dmList .m .bub{width:fit-content!important;max-width:78%!important;min-width:0!important;flex:0 0 auto!important;box-sizing:border-box!important;word-break:break-word!important;overflow-wrap:anywhere!important;white-space:pre-wrap!important;transition:none!important;animation:none!important;transform:none!important}',
+      '#dmList .m .bub .txt{display:block!important;overflow-wrap:anywhere!important;word-break:break-word!important;transition:none!important;animation:none!important}',
+      '#dmList .m .bub .meta{display:block!important;white-space:nowrap!important;margin-top:3px!important;font-size:11px!important;opacity:.85!important;transition:none!important}',
+      '#dmList .m .bub *{transition:none!important;animation:none!important}'
+    ].join('');
+    (document.head||document.documentElement).appendChild(st);
+  }catch(e){}
+})();
