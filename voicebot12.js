@@ -427,7 +427,7 @@
         var m = ms[k] || {};
         if (VB.seen[k]) return;
         VB.seen[k] = 1;
-        if (m.bot && m.vb) { speak(m.text || "", "btext:" + String(m.text || "").slice(0, 80)); return; }
+        if (m.bot && m.vb) { speak(m.text || "", "msg:" + k); return; }
         if (m.bot || m.type === "sys") return;
         var t = String(m.text || "").trim();
         if (!t || t.length > 60) return;
