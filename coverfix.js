@@ -3,6 +3,20 @@
   "use strict";
   var CSS = [
     /* الحاوية العلوية */
+    /* الشيت كله full-bleed: من حرف الشاشة لحرفها */
+    "#sheetProfile{padding:0!important;background:rgba(6,4,14,.72)!important}",
+    "#sheetProfile .panel.glass,#sheetProfile .panel{width:100vw!important;max-width:100vw!important;margin:0!important;border-radius:0!important;",
+    "border:0!important;padding:0!important;box-shadow:none!important;background:#171423!important;max-height:100vh!important;overflow-x:hidden!important}",
+    "html[data-theme=\"light\"] #sheetProfile{background:rgba(20,14,40,.35)!important}",
+    "html[data-theme=\"light\"] #sheetProfile .panel{background:#f4f1fb!important}",
+    "html[data-th] #sheetProfile .panel{background:var(--th-bar)!important}",
+    "html[data-th=\"light\"] #sheetProfile .panel{background:#f4f1fb!important}",
+    "#sheetProfile .phead{padding:10px 12px!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important}",
+    "#sheetProfile #profTop{border-radius:0!important;margin:0!important;padding:0!important}",
+    "#sheetProfile #profCover{border-radius:0!important}",
+    "#sheetProfile #mdCover2{margin-left:0!important;margin-right:0!important;width:100%!important;border-radius:0!important}",
+    "#sheetProfile .adminsec{margin:0!important;border-radius:0!important;padding:10px 12px 14px!important;background-image:none!important}",
+    "#sheetProfile .tabbar{margin:0!important;border-radius:0!important}",
     "#sheetProfile #profTop{position:relative!important;overflow:hidden!important;border-radius:18px 18px 0 0!important;",
     "background-image:none!important;background-color:transparent!important;padding:0!important;isolation:isolate!important}",
     "html[data-theme=\"light\"] #sheetProfile #profTop,html[data-th] #sheetProfile #profTop,html[data-theme=\"light\"] #sheetProfile #profTop.profcoverwrap,html[data-th] #sheetProfile #profTop.profcoverwrap{",
