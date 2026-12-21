@@ -158,7 +158,7 @@
     "#sheetProfile .ptiles>*, #sheetProfile #profStats>div{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.10)!important}",
     "#sheetProfile #profLevelBtn,#sheetProfile #profShopBtn{background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important}",
     "#sheetProfile #profDmClosed{background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important}",
-    "#sheetProfile #profTop #profTabs{margin-top:-46px!important}"
+    "#sheetProfile #profTop #profTabs{margin-top:-46px!important}",
     /* ===== v38: تصميم البروفايل الجديد — فاتح، full-bleed، تابات شفافة على الصورة، كروت ===== */
     "#sheetProfile .panel{background:#f7f6fb!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0 0 28px!important;border-radius:0!important;width:100vw!important;max-width:100vw!important;margin:0!important}",
     "#sheetProfile .phead{position:absolute!important;top:0!important;right:0!important;left:0!important;z-index:6!important;background:transparent!important;border:0!important;padding:10px 12px!important;display:flex!important;align-items:center!important;justify-content:space-between!important}",
