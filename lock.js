@@ -1,4 +1,4 @@
-/* lock.js v3 — «حماية حسابك»: باسورد إضافي قبل الدخول للحساب.
+/* lock.js v4 — «حماية حسابك»: باسورد إضافي قبل الدخول للحساب.
    - الباسورد مش متخزن زي ما هو: SHA-256 مع salt عشوائي لكل مستخدم (Web Crypto).
    - التخزين: locks/<uid> = {salt, hash, enabled, lastOk} — قراءة وكتابة لصاحب الحساب بس (قواعد Firebase v36).
    - القفل بيظهر قبل الغرفة وقبل أي بيانات لو آخر دخول ناجح عدّى عليه أكتر من ساعة.
@@ -362,6 +362,14 @@
     var btn = $("setLkOn");
     if (btn) btn.disabled = true;
     say(er, "");
+    /* ممنوع تعيين باسورد جديد فوق واحد قديم من غير ما تعرف القديم — ده هيكون استرجاع من الباب الخلفي */
+    var cur = await readLock(uid);
+    if (cur.ok && cur.val && cur.val.enabled && cur.val.hash) {
+      if (btn) btn.disabled = false;
+      S.lock = cur.val; S.released = true; paintCard();
+      say(er, "الحماية مفعّلة بالفعل. عطّلها الأول بالباسورد الحالي لو عايز تغيّره.");
+      return;
+    }
     var salt = saltHex(), hash = await hashPw(p1, salt);
     var w = await writeLock(uid, { salt: salt, hash: hash, enabled: true, lastOk: Date.now() });
     if (btn) btn.disabled = false;
@@ -409,11 +417,23 @@
     });
   }
 
+  function watchSheet() {
+    var sheet = $("sheetSettings");
+    if (!sheet || sheet.__mdlockObs) return;
+    sheet.__mdlockObs = 1;
+    try {
+      new MutationObserver(function () {
+        if (sheet.classList.contains("open")) refresh();
+      }).observe(sheet, { attributes: true, attributeFilter: ["class"] });
+    } catch (e) {}
+  }
+
   function boot() {
     css();
     gate(true);
     veil(true);
     try { mountCard(); } catch (e) {}
+    try { watchSheet(); } catch (e) {}
     bindOpen();
     watch();
     setTimeout(function () { try { bindOpen(); } catch (e) {} }, 2500);
