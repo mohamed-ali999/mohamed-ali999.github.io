@@ -224,6 +224,8 @@
     try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
     stopAudio();
     VB.plays++;
+    VB.busy = false;
+    try { clearTimeout(VB.busyT); } catch (e) {}
     normalizeEngine();
     if (VB.engine !== "device" && !/^v:/.test(VB.engine)) { playChunks(splitText(t, 120), 0, VB.gen); return; }
     speakDevice(t);
@@ -505,6 +507,10 @@
       if (r.text === VB.lastSay) { return; }       /* ممنوع نفس النص مرتين ورا بعض */
       VB.lastSay = r.text;
       botSay(r.text);
+      /* مهم: نمسك المقعد لحد ما الصوت يبدأ — وإلا البوت ينزل قبل ما ينطق */
+      VB.busy = true;
+      clearTimeout(VB.busyT);
+      VB.busyT = setTimeout(function () { VB.busy = false; }, 20000);
       return;
     }
     /* فشل الرد الذكي: مفيش أي رد جاهز — نسكت بدل ما نكرر نفس الجملة */
@@ -567,7 +573,7 @@
     try {
       if (!VB.on || VB.hold || VB.speaking || VB.busy) { IDLE = 0; return; }
       if (!IDLE) { IDLE = Date.now(); return; }
-      if (Date.now() - IDLE > 1200) { IDLE = 0; deactivate(true); }
+      if (Date.now() - IDLE > 60000) { IDLE = 0; deactivate(true); }
     } catch (e) {}
   }, 700);
   /* heartbeat للقفل كل 5 ثواني */
