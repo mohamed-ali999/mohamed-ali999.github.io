@@ -135,6 +135,9 @@
     "#sheetProfile #profTabs>*.hidden{display:none!important}",
     "#sheetProfile #profTabs svg{stroke:#fff!important;color:#fff!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))!important}",
     /* نص البروفايل فاتح على الخلفية الداكنة */
+    "#sheetProfile .adminsec,#sheetProfile .adminsec.on{background:transparent!important;background-color:transparent!important;border-color:rgba(255,255,255,.10)!important;color:#ece8f8!important}",
+    "#sheetProfile .adminsec *{color:#ece8f8!important}",
+    "#sheetProfile .profbio,#sheetProfile .achchip{background:rgba(255,255,255,.08)!important;color:#ece8f8!important}",
     "#sheetProfile #profName,#sheetProfile .profname{color:#fff!important;-webkit-text-fill-color:#fff!important}",
     "#sheetProfile #profStats,#sheetProfile #profStats *,#sheetProfile #profDetails,#sheetProfile #profDetails *{color:#ece8f8!important}",
     "#sheetProfile .ptiles>*, #sheetProfile #profStats>div{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.10)!important}",
