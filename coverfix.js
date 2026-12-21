@@ -158,30 +158,7 @@
     "#sheetProfile .ptiles>*, #sheetProfile #profStats>div{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.10)!important}",
     "#sheetProfile #profLevelBtn,#sheetProfile #profShopBtn{background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important}",
     "#sheetProfile #profDmClosed{background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important}",
-    "#sheetProfile #profTop #profTabs{margin-top:-46px!important}",
-    /* ===== v38: تصميم البروفايل الجديد — فاتح، full-bleed، تابات شفافة على الصورة، كروت ===== */
-    "#sheetProfile .panel{background:#f7f6fb!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0 0 28px!important;border-radius:0!important;width:100vw!important;max-width:100vw!important;margin:0!important}",
-    "#sheetProfile .phead{position:absolute!important;top:0!important;right:0!important;left:0!important;z-index:6!important;background:transparent!important;border:0!important;padding:10px 12px!important;display:flex!important;align-items:center!important;justify-content:space-between!important}",
-    "#sheetProfile .phead h3{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 6px rgba(10,8,20,.55)!important;font-size:15px!important}",
-    "#sheetProfile .phead .x{background:rgba(255,255,255,.94)!important;color:#1a1330!important;border:0!important;width:34px!important;height:34px!important;min-width:34px!important;border-radius:999px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-shadow:0 2px 8px rgba(10,8,20,.2)!important;padding:0!important}",
-    "#sheetProfile .phead .x svg{stroke:#1a1330!important;color:#1a1330!important;filter:none!important}",
-    "#sheetProfile #profTop{position:relative!important;margin:0!important;padding:0!important;width:100%!important;max-width:100%!important;min-height:280px!important;border-radius:0 0 24px 24px!important;overflow:hidden!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#6d28d9!important}",
-    "#sheetProfile #profTop::after{content:''!important;position:absolute!important;inset:0!important;background:linear-gradient(180deg,rgba(8,5,16,.42) 0%,rgba(8,5,16,.10) 38%,rgba(8,5,16,.66) 100%)!important;pointer-events:none!important;z-index:2!important}",
-    "#sheetProfile #profCover{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;border-radius:0!important;margin:0!important;padding:0!important;border:0!important;z-index:0!important}",
-    "#sheetProfile #profTop.nophoto,#sheetProfile #profTop.md-nocover{background:linear-gradient(135deg,#7c3aed 0%,#4f46e5 55%,#db2777 100%)!important}",
-    "#sheetProfile .profhero{position:relative!important;z-index:3!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:5px!important;padding:30px 16px 66px!important;text-align:center!important;width:100%!important;box-sizing:border-box!important}",
-    "#sheetProfile #profAvatar{width:96px!important;height:96px!important;min-width:96px!important;border-radius:999px!important;border:4px solid rgba(255,255,255,.92)!important;box-shadow:0 6px 18px rgba(10,8,20,.28)!important;object-fit:cover!important;background:#fff!important}",
-    "#sheetProfile #profName,#sheetProfile #profRoleBig,#sheetProfile #profUser,#sheetProfile #profStatusLine,#sheetProfile #profBadges,#sheetProfile #profTitleChip,#sheetProfile #profLevelChip{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 6px rgba(10,8,20,.6)!important}",
-    "#sheetProfile #profName{font-size:21px!important;font-weight:900!important;overflow-wrap:anywhere!important;max-width:92vw!important;line-height:1.25!important}",
-    "#sheetProfile #profTabs{position:absolute!important;bottom:0!important;right:0!important;left:0!important;z-index:4!important;display:flex!important;justify-content:center!important;gap:2px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0 6px 6px!important;margin:0!important;overflow-x:auto!important;scrollbar-width:none!important}",
-    "#sheetProfile #profTabs>*{background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;color:rgba(255,255,255,.88)!important;-webkit-text-fill-color:rgba(255,255,255,.88)!important;font-weight:700!important;font-size:12.5px!important;padding:10px 12px!important;text-shadow:0 1px 4px rgba(10,8,20,.55)!important}",
-    "#sheetProfile #profTabs>.on{color:#fff!important;-webkit-text-fill-color:#fff!important;border-bottom-color:#fff!important;background:transparent!important}",
-    "#sheetProfile .adminsec{background:transparent!important;border:0!important;padding:0 0 8px!important;margin:0!important}",
-    "#sheetProfile .kv{background:#fff!important;border:1px solid rgba(23,20,35,.08)!important;border-radius:16px!important;margin:10px 14px!important;padding:13px 15px!important;box-shadow:0 1px 2px rgba(23,20,35,.04)!important;color:#1a1330!important}",
-    "#sheetProfile .kv span{color:#1a1330!important;-webkit-text-fill-color:#1a1330!important;text-shadow:none!important}",
-    "#sheetProfile .kv span:first-child{color:#6b6480!important;-webkit-text-fill-color:#6b6480!important;font-weight:600!important;font-size:12.5px!important}",
-    "#sheetProfile .sechead,#sheetProfile h4{color:#1a1330!important;-webkit-text-fill-color:#1a1330!important;text-shadow:none!important}"
-
+    "#sheetProfile #profTop #profTabs{margin-top:-46px!important}"
   ].join("");
   function inject() {
     if (document.getElementById("mdCoverFix")) return;
@@ -339,32 +316,13 @@
     } catch (e) {}
   }
 
-
-  /* v38: الكور بيحط inline !important على التابات وصفوف المعلومات — بنشيله كل لفة */
-  function design() {
-    try {
-      var sh = document.getElementById("sheetProfile");
-      if (!sh || !sh.classList.contains("open")) return;
-      var tb = document.getElementById("profTabs");
-      if (tb) {
-        if (tb.getAttribute("style")) tb.removeAttribute("style");
-        for (var i2 = 0; i2 < tb.children.length; i2++) {
-          if (tb.children[i2].getAttribute("style")) tb.children[i2].removeAttribute("style");
-        }
-      }
-      var kvs = sh.querySelectorAll(".kv");
-      for (var j = 0; j < kvs.length; j++) { if (kvs[j].getAttribute("style")) kvs[j].removeAttribute("style"); }
-    } catch (e) {}
-  }
   function boot() {
     inject();
     sync();
     setInterval(sync, 350);
-    setInterval(design, 350);
-    design();
     document.addEventListener("click", function () { setTimeout(sync, 60); setTimeout(sync, 320); }, true);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
-  window.__coverfix = { sync: sync, design: design };
+  window.__coverfix = { sync: sync };
 })();
