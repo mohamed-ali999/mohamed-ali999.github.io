@@ -1,4 +1,4 @@
-/* lock.js v1 — «حماية حسابك»: باسورد إضافي قبل الدخول للحساب.
+/* lock.js v2 — «حماية حسابك»: باسورد إضافي قبل الدخول للحساب.
    - الباسورد مش متخزن زي ما هو: SHA-256 مع salt عشوائي لكل مستخدم (Web Crypto).
    - التخزين: locks/<uid> = {salt, hash, enabled, lastOk} — قراءة وكتابة لصاحب الحساب بس (قواعد Firebase v36).
    - القفل بيظهر قبل الغرفة وقبل أي بيانات لو آخر دخول ناجح عدّى عليه أكتر من ساعة.
@@ -128,7 +128,6 @@
     inp.type = "password";
     inp.dir = "ltr";
     inp.autocomplete = "current-password";
-    inp.placeholder = "باسورد الحماية";
     inp.setAttribute("aria-label", "باسورد الحماية");
 
     var go = document.createElement("button");
@@ -238,6 +237,10 @@
   }
 
   async function check(user) {
+    try { await check2(user); } catch (e) { release(); }
+  }
+
+  async function check2(user) {
     if (!user) { S.uid = null; S.lock = null; S.released = false; release(); return; }
     if (S.uid === user.uid && (S.released || (S.lock && $("mdlkS") && $("mdlkS").style.display === "flex"))) return;
     var switched = S.uid !== user.uid;
@@ -257,18 +260,27 @@
   }
 
   function watch() {
-    var started = Date.now(), lastUid = "\u0000";
-    (function tick() {
+    var started = Date.now();
+    (function wait() {
       var auth = window.S && window.S.auth;
       if (!auth) {
         if (Date.now() - started > 12000) { release(); return; }   /* مفيش فايربيز → متقفلش الموقع */
-        setTimeout(tick, 150); return;
+        setTimeout(wait, 150); return;
       }
-      var u = auth.currentUser || null;
-      var id = u ? u.uid : "";
-      if (id !== lastUid) { lastUid = id; check(u); }
-      setTimeout(tick, 1200);
+      /* بنستنى فايربيز يحدد حالة الدخول الأول، عشان مفتحش الموقع غلط قبل ما أعرف مين داخل */
+      var ready = (typeof auth.authStateReady === "function") ? auth.authStateReady().catch(function () {}) : Promise.resolve();
+      Promise.race([ready, new Promise(function (r) { setTimeout(r, 3000); })]).then(function () { poll(auth); });
     })();
+
+    function poll(auth) {
+      var lastUid = "\u0000";
+      (function tick() {
+        var u = (auth && auth.currentUser) || null;
+        var id = u ? u.uid : "";
+        if (id !== lastUid) { lastUid = id; check(u); }
+        setTimeout(tick, 1200);
+      })();
+    }
   }
 
   /* ---------- كارت الإعدادات ---------- */
