@@ -10,7 +10,8 @@
     return String(st.botName || "").trim() || "عواطلي باشا (بوت)";
   }
   var BOT_UID = "bot_voice";
-  var VB = { on: false, seat: null, room: null, seen: {}, lastAct: 0, speaking: false, off: false, guard: 0, based: 0, wowEnabled: false };
+  var VB = { on: false, seat: null, room: null, seen: {}, lastAct: 0, speaking: false, off: false, guard: 0, based: 0, wowEnabled: false, audio: null, queue: 0 };
+  try { VB.engine = localStorage.getItem("md_vb_engine") || "google"; } catch (e) { VB.engine = "google"; }
   try { VB.off = localStorage.getItem("md_vb_off") === "1"; } catch (e) {}
 
   /* ---------- الصوت ---------- */
@@ -71,14 +72,55 @@
       }
     } catch (e) {}
   }
+  /* ---------- صوت طبيعي: Google TTS (مجاني، بدون مفتاح) ---------- */
+  function splitText(t, n) {
+    var out = [], s = String(t || "");
+    while (s.length > n) {
+      var cut = s.lastIndexOf(" ", n);
+      if (cut < Math.floor(n * 0.5)) cut = n;
+      out.push(s.slice(0, cut).trim());
+      s = s.slice(cut).trim();
+    }
+    if (s) out.push(s);
+    return out;
+  }
+  function googleUrl(chunk) {
+    return "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&textlen=" +
+      chunk.length + "&q=" + encodeURIComponent(chunk);
+  }
+  function stopAudio() {
+    try { if (VB.audio) { VB.audio.pause(); VB.audio.src = ""; } } catch (e) {}
+    VB.audio = null;
+  }
+  function playChunks(list, i) {
+    if (VB.off) { VB.speaking = false; pill(); return; }
+    if (i >= list.length) { VB.speaking = false; VB.audio = null; pill(); return; }
+    var a;
+    try { a = new Audio(); } catch (e) { return speakDevice(list.slice(i).join(" ")); }
+    a.preload = "auto";
+    a.src = googleUrl(list[i]);
+    VB.audio = a;
+    a.onended = function () { playChunks(list, i + 1); };
+    a.onerror = function () { VB.audio = null; speakDevice(list.slice(i).join(" ")); };
+    var pr = a.play();
+    if (pr && pr.catch) pr.catch(function () { VB.audio = null; speakDevice(list.slice(i).join(" ")); });
+    VB.speaking = true; pill();
+  }
   function speak(text) {
     if (VB.off) return;
     var t = clampText(text);
     if (!t) return;
+    quietOthers();
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+    stopAudio();
+    if (VB.engine === "google") { playChunks(splitText(t, 190), 0); return; }
+    speakDevice(t);
+  }
+  /* ---------- احتياطي: صوت الجهاز ---------- */
+  function speakDevice(t) {
+    if (VB.off) return;
     try {
       if (!("speechSynthesis" in window)) return;
-      quietOthers();
-      window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(t);
       var v = arVoice();
       if (v) u.voice = v;
@@ -99,6 +141,7 @@
   }
   function stopSpeech() {
     try { window.speechSynthesis.cancel(); } catch (e) {}
+    stopAudio();
     VB.speaking = false; pill();
   }
 
@@ -134,30 +177,33 @@
       pill();
     };
     el.appendChild(m);
-    /* اختيار الصوت: بيدور على الأصوات العربية المتاحة على الجهاز */
+    /* اختيار الصوت: جوجل الطبيعي + أي أصوات عربية على الجهاز */
     try {
+      var opts = [{ id: "google", label: "جوجل (طبيعي)" }];
       var vs = arVoices();
-      if (vs.length > 1) {
-        var cur = arVoice(), idx = 0;
-        for (var q = 0; q < vs.length; q++) if (cur && vs[q].name === cur.name) idx = q;
-        var vb2 = document.createElement("button");
-        vb2.type = "button";
-        vb2.textContent = "🔉 " + String((cur && cur.name) || "صوت").slice(0, 10) + " (" + (idx + 1) + "/" + vs.length + ")";
-        vb2.title = "غيّر صوت البوت";
-        vb2.style.cssText = "background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;height:26px;padding:0 8px;font-size:11px;line-height:1;max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
-        vb2.onclick = function (ev) {
-          ev.stopPropagation();
-          var list = arVoices(); if (!list.length) return;
-          var now = arVoice(), k = 0;
-          for (var z = 0; z < list.length; z++) if (now && list[z].name === now.name) k = z;
-          var next = list[(k + 1) % list.length];
-          try { localStorage.setItem("md_vb_voice", String(next.name)); } catch (e) {}
-          stopSpeech();
-          speak("أهلاً بيك، ده صوتي الجديد");
-          setTimeout(pill, 60);
-        };
-        el.appendChild(vb2);
-      }
+      for (var q = 0; q < vs.length; q++) opts.push({ id: "v:" + vs[q].name, label: String(vs[q].name).slice(0, 12) });
+      var curIdx = 0;
+      for (var z0 = 0; z0 < opts.length; z0++) if (opts[z0].id === VB.engine) curIdx = z0;
+      var vb2 = document.createElement("button");
+      vb2.type = "button";
+      vb2.textContent = "🔉 " + opts[curIdx].label + (opts.length > 1 ? " (" + (curIdx + 1) + "/" + opts.length + ")" : "");
+      vb2.title = "غيّر صوت البوت";
+      vb2.style.cssText = "background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;height:26px;padding:0 8px;font-size:11px;line-height:1;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
+      vb2.onclick = function (ev) {
+        ev.stopPropagation();
+        var list = [{ id: "google", label: "جوجل (طبيعي)" }];
+        var vv = arVoices();
+        for (var i2 = 0; i2 < vv.length; i2++) list.push({ id: "v:" + vv[i2].name, label: String(vv[i2].name).slice(0, 12) });
+        var k2 = 0;
+        for (var j2 = 0; j2 < list.length; j2++) if (list[j2].id === VB.engine) k2 = j2;
+        var next = list[(k2 + 1) % list.length];
+        VB.engine = next.id;
+        try { localStorage.setItem("md_vb_engine", VB.engine); } catch (e) {}
+        stopSpeech();
+        speak("أهلاً بيك، ده صوتي الجديد");
+        setTimeout(pill, 60);
+      };
+      el.appendChild(vb2);
     } catch (e) {}
   }
 
@@ -318,5 +364,5 @@
   /* أي صوت تاني يشتغل يوقف كلام البوت */
   document.addEventListener("play", function () { try { window.speechSynthesis && window.speechSynthesis.cancel(); VB.speaking = false; pill(); } catch (e) {} }, true);
   try { if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = function () { arVoice(); }; } catch (e) {}
-  window.__voicebot = { activate: activate, deactivate: deactivate, speak: speak, stop: stopSpeech, voices: arVoices, seat: takeSeat, state: function () { return { on: VB.on, seat: VB.seat, speaking: VB.speaking, off: VB.off, voice: (arVoice() || {}).name || null }; } };
+  window.__voicebot = { activate: activate, deactivate: deactivate, speak: speak, stop: stopSpeech, voices: arVoices, seat: takeSeat, url: googleUrl, state: function () { return { on: VB.on, seat: VB.seat, speaking: VB.speaking, off: VB.off, engine: VB.engine, voice: (arVoice() || {}).name || null }; } };
 })();
