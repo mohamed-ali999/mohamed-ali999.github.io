@@ -30,7 +30,8 @@
   /* ---------- المؤشر الصغير ---------- */
   function pill() {
     var el = document.getElementById("lsPill");
-    if (!LS.on) { if (el) el.remove(); return; }
+    /* المؤشر بيظهر بس لو أنا ماسك مايك فعلًا */
+    if (!LS.on || !mySeat()) { if (el) el.remove(); return; }
     if (!el) {
       el = document.createElement("div");
       el.id = "lsPill";
@@ -41,7 +42,7 @@
         ev.stopPropagation();
         LS.on = !LS.on;
         try { localStorage.setItem("md_ls_on", LS.on ? "1" : "0"); } catch (e) {}
-        if (!LS.on) stop();
+        if (!LS.on) hardStop(); else sync();
         paint();
       };
       document.body.appendChild(el);
@@ -111,7 +112,7 @@
       rec.onerror = function (ev) {
         var e = String((ev && ev.error) || "");
         R.running = false; R.mode = "err:" + e; paint();
-        if (/not-allowed|service-not-allowed/.test(e)) { LS.on = false; try { localStorage.setItem("md_ls_on", "0"); } catch (x) {} return; }
+        if (/not-allowed|service-not-allowed/.test(e)) { LS.on = false; return; }
         if (/audio-capture|network|aborted|no-speech/.test(e)) startRecorder();   /* بديل: ويسبر */
       };
       rec.onend = function () {
@@ -178,13 +179,13 @@
       setTimeout(function () { flushRecorder(); }, 6000);
     } catch (e) { R.mode = "none"; paint(); }
   }
-  async function flushRecorder() {
+  async function flushRecorder(noRestart) {
     if (!R.media) return;
     var m = R.media, blob = null;
     try { blob = wavBlob(R.chunks, m.rate); } catch (e) {}
     try { m.sp.disconnect(); m.src.disconnect(); m.st.getTracks().forEach(function (t) { t.stop(); }); m.ctx.close(); } catch (e) {}
     R.media = null; R.chunks = [];
-    if (!blob || blob.size < 9000) { if (LS.on && mySeat()) startRecorder(); return; }
+    if (!blob || blob.size < 9000) { if (!noRestart && LS.on && mySeat()) startRecorder(); return; }
     R.busy = true; paint();
     try {
       var res = await fetch(STT_URL, { method: "POST", headers: { "content-type": "audio/wav" }, body: blob });
@@ -192,18 +193,25 @@
       if (js && js.text) await handleText(js.text);
     } catch (e) {}
     R.busy = false;
-    if (LS.on && mySeat()) startRecorder();
+    if (!noRestart && LS.on && mySeat()) startRecorder();
   }
 
   /* ---------- التزامن مع المايك ---------- */
+  function hardStop() {
+    stopSpeech();                       /* recognition.stop + abort دايمًا */
+    if (R.media) flushRecorder(true);   /* اقفل الـstream من غير إعادة تشغيل */
+    R.mode = ""; R.mine = null; R.interim = "";
+    var el = document.getElementById("lsPill");
+    if (el) el.remove();
+  }
   function sync() {
     var seat = mySeat();
-    var shouldListen = LS.on && seat && !R.busy;
-    if (!shouldListen) {
-      if (R.mode === "speech") stopSpeech();
-      if (R.mode === "whisper") { flushRecorder(); R.mode = ""; }
-      R.mine = null; pill(); return;
-    }
+    /* مفيش مقعد مايك = مفيش أي حاجة بتشتغل، ومفيش مؤشر، ومفيش طلب مايك */
+    if (!seat || !LS.on) { if (R.mode || R.rec || R.media || R.mine) hardStop(); return; }
+    var gest = true;
+    try { if (navigator.userActivation && navigator.userActivation.hasBeenActive === false) gest = false; } catch (e) {}
+    var shouldListen = !R.busy && gest;
+    if (!shouldListen) { hardStop(); return; }
     R.mine = seat;
     pill();
     if (R.mode === "speech" && R.running) return;
@@ -211,12 +219,7 @@
     if (!SR) { startRecorder(); return; }
     if (!startSpeech()) startRecorder();
   }
-  function stop() {
-    stopSpeech();
-    if (R.media) flushRecorder();
-    R.mode = "";
-    pill();
-  }
+  function stop() { hardStop(); }
 
   function boot() {
     setInterval(function () { try { sync(); } catch (e) {} }, 1500);
