@@ -150,6 +150,7 @@
     return base + "/tts?voice=" + encodeURIComponent(VB.geminiVoice || "Charon") + "&text=" + encodeURIComponent(chunk);
   }
   function engineUrl(chunk) {
+    normalizeEngine();                       /* auto → gemini لو فيه Worker */
     if (/^gemini/.test(VB.engine)) return geminiUrl(chunk) || azureUrl(chunk);
     if (/^azure/.test(VB.engine)) return azureUrl(chunk);
     return googleUrl(chunk);
