@@ -348,6 +348,8 @@
     imp(top,'min-height','318px'); imp(top,'overflow','hidden'); imp(top,'border-radius','0 0 22px 22px');
     var hasPhoto = !!(cov && /url\(/.test(cov.style.backgroundImage||''));
     try{ top.classList.toggle('has-photo', hasPhoto); }catch(e){}
+    if(hasPhoto){ imp(top,'background-image','none'); }
+    else { imp(top,'background-image','linear-gradient(160deg,#7c3aed 0%,#a855f7 55%,#c084fc 100%)'); imp(top,'background-color','transparent'); }
     if(cov){ imp(cov,'position','absolute'); imp(cov,'inset','0'); imp(cov,'width','100%'); imp(cov,'height','100%');
              imp(cov,'z-index','0'); if(!hasPhoto) imp(cov,'background-color','transparent'); }
     var sc=document.getElementById('__cfScrim');
