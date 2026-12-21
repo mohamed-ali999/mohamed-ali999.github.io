@@ -10,9 +10,10 @@
   function app() { return window.__app || {}; }
   function me() { var p = app().prof || {}; return p; }
   function myUid() { return String(me().uid || me().id || ""); }
+  /* صندوق الأدمن للأدوار اللي القواعد بتسمح لها بالحذف: owner/owneress/admin */
   function isStaff() {
     var r = String(me().role || "").toLowerCase();
-    return r === "owner" || r === "admin" || r === "mod" || r === "founder";
+    return r === "owner" || r === "owneress" || r === "admin";
   }
   function toast(msg) { try { if (fn().toast) fn().toast(msg); else console.log(msg); } catch (e) {} }
 
