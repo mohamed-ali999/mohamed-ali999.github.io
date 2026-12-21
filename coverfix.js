@@ -457,9 +457,9 @@
   function goProfile(){ openProfileByExistingPath(); }
   function goSettings(){ openProfileByExistingPath(); setTimeout(function(){
       var g=document.getElementById('profSettingsBtn'); if(g) g.click(); },320); }
-  document.addEventListener('click',function(e){
+  window.addEventListener('click',function(e){
     var t=e.target && e.target.closest ? (e.target.closest('#btnMe')||e.target.closest('#meAv')) : null;
-    if(t && !bypass){ e.preventDefault(); e.stopPropagation();
+    if(t && !bypass){ e.preventDefault(); e.stopPropagation(); try{e.stopImmediatePropagation();}catch(_e){}
       var r=t.getBoundingClientRect(); buildMenu(r.left+r.width/2, r.bottom+8); return; }
     if(menu && !(e.target.closest && e.target.closest('#__cfMeMenu'))) closeMenu();
   },true);
