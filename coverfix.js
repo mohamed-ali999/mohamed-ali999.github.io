@@ -14,7 +14,13 @@
     "#sheetProfile #profCover #coverBtn{left:10px!important;right:auto!important}",
     "#sheetProfile #profCover #cover2Btn{right:10px!important;left:auto!important}",
     "#sheetProfile .profhero{position:relative!important;z-index:2!important;margin-top:0!important;padding-top:12px!important}",
-    "#sheetProfile #profAvatar{margin-top:-56px!important;position:relative!important;z-index:4!important;border:3px solid rgba(255,255,255,.94)!important}"
+    "#sheetProfile #profAvatar{margin-top:-56px!important;position:relative!important;z-index:4!important;border:3px solid rgba(255,255,255,.94)!important}",
+    /* الثيم الفاتح عنده قواعد !important بتخلي الزرارين شفافين وبخط أسود — بنرجّعهم فوق الصورة */
+    "html[data-theme=\"light\"] #sheetProfile #profCover .covbtn,html[data-theme=\"light\"] #sheetProfile #profCover .covbtn2,",
+    "html[data-th] #sheetProfile #profCover .covbtn,html[data-th] #sheetProfile #profCover .covbtn2,",
+    "#sheetProfile #profCover .covbtn,#sheetProfile #profCover .covbtn2{background:rgba(17,14,28,.55)!important;color:#fff!important;",
+    "border:1px solid rgba(255,255,255,.55)!important;display:block!important;opacity:1!important;visibility:visible!important;text-shadow:0 1px 2px rgba(0,0,0,.5)!important}",
+    "html[data-theme=\"light\"] #sheetProfile #profCover{background-color:#241f38!important}"
   ].join("");
   function inject() {
     if (document.getElementById("mdCoverFix")) return;
