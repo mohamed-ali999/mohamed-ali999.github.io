@@ -582,3 +582,36 @@
     (document.head||document.documentElement).appendChild(st);
   }catch(e){}
 })();
+
+/* ===== v56: الخاص — مفيش zoom/scale وقت الفتح، ولا أي حركة على الصفوف ===== */
+(function(){
+  if(window.__cfV56) return; window.__cfV56=1;
+  try{
+    var st=document.createElement('style'); st.id='__cfV56css';
+    st.textContent=[
+      '#sheetDM,#sheetDM .panel,#sheetDM .dm-panel,#sheetDM .dm-head,#dmList,#dmList .m,#dmList .m .bub,#dmList .m .bub *{',
+      'animation:none!important;transform:none!important;will-change:auto!important}',
+      '#sheetDM{transition:opacity .15s ease!important}',
+      '#dmList,#dmList .m,#dmList .m .bub{transition:none!important}',
+      '#sheetDM.dm-full .panel,#sheetDM .panel.dm-full{animation:none!important;transform:none!important}'
+    ].join('');
+    (document.head||document.documentElement).appendChild(st);
+  }catch(e){}
+  // أي keyframes/transform inline بيتحط بعد الفتح يتشال فورًا
+  function scrub(){
+    var s=document.getElementById('sheetDM'); if(!s) return;
+    [s, s.querySelector('.panel'), document.getElementById('dmList')].forEach(function(e){
+      if(!e) return;
+      try{ if(e.style.transform) e.style.setProperty('transform','none','important');
+           if(e.style.animation) e.style.setProperty('animation','none','important'); }catch(_e){}
+    });
+    var rows=document.querySelectorAll('#dmList .m, #dmList .m .bub');
+    for(var i=0;i<rows.length;i++){ try{
+      if(rows[i].style.transform) rows[i].style.setProperty('transform','none','important');
+      if(rows[i].style.animation) rows[i].style.setProperty('animation','none','important');
+    }catch(_e){} }
+  }
+  window.__cfDmScrub=scrub;
+  window.addEventListener('click',function(){ scrub(); setTimeout(scrub,40); setTimeout(scrub,160); setTimeout(scrub,400); },true);
+  [100,300,800].forEach(function(t){ setTimeout(scrub,t); });
+})();
