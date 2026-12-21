@@ -33,7 +33,7 @@
     var b = botSeatRec();
     return !!(b && String(b.rec.iid || "") === IID);
   }
-  var VB = { on: false, seat: null, room: null, seen: {}, lastAct: 0, speaking: false, off: false, guard: 0, based: 0, wowEnabled: false, audio: null, queue: 0, gen: 0, spoken: {}, plays: 0 };
+  var VB = { on: false, seat: null, room: null, seen: {}, lastAct: 0, speaking: false, off: false, guard: 0, based: 0, wowEnabled: false, audio: null, queue: 0, gen: 0, spoken: {}, plays: 0, hold: false, busy: false, lastSay: "", purged: {}, aiDown: 0 };
   try { VB.engine = localStorage.getItem("md_vb_engine") || "auto"; } catch (e) { VB.engine = "auto"; }
   function normalizeEngine() {
     if (VB.engine !== "auto") return;
@@ -375,18 +375,36 @@
     VB.room = S().room;
     if (!VB.room) return say("ادخل غرفة الأول");
     VB.on = true;
+    VB.hold = true;                 /* أمر صريح: يفضل على المايك لحد ما يتقاله ينزل */
     var seated = await takeSeat();
     pill();
     botSay(seated
       ? "أنا " + botName() + ". طلعت على المايك 🎙️"
       : "أنا " + botName() + ". هتكلم من غير ما اخد مقعد مايك");
   }
-  async function deactivate() {
+  async function deactivate(quiet) {
     if (!VB.on) return;
     VB.on = false;
+    VB.hold = false;
     await dropSeat();
-    botSay("نزلت من المايك 👋");
+    if (!quiet) botSay("نزلت من المايك 👋");
     setTimeout(function () { pill(); }, 2500);
+  }
+  /* مقعد بوت قديم موجود عند التحميل من غير أمر حالي = يتمسح */
+  async function purgeStale(all) {
+    var st = S(), room = st.room, F = A();
+    if (!room || !F || VB.on) return;
+    if (VB.purged[room] && !all) return;
+    VB.purged[room] = 1;
+    var m = (st.mics && st.mics[room]) || {};
+    for (var k in m) {
+      var rec = m[k];
+      if (rec && String(rec.uid) === BOT_UID) {
+        /* أول تحميل: نمسح أي مقعد بوت قديم. بعد كده: الميت بس (>20 ثانية بلا نبض) */
+        if (!all && Date.now() - Number(rec.ts || 0) < 20000) continue;
+        try { await F.dbSet("mics/" + room + "/" + k, null); } catch (e) {}
+      }
+    }
   }
 
   /* ---------- رد البوت بالصوت على «عواطلي <رسالة>» ---------- */
@@ -409,14 +427,89 @@
     var n = String((m && m.name) || "").trim();
     return n ? n.split(" ")[0].slice(0, 16) : "يا صاحبي";
   }
+  /* ---------- الرد الذكي: من الـWorker الحقيقي، ومفيش ردود جاهزة متكررة ---------- */
+  var AI_URL = "https://mafia-ai.max62076207.workers.dev";
+  var AI_MODEL = "gemini-3.5-flash-lite";
+  function aiProxy() {
+    var st = S().settings || {};
+    return String(st.aiProxy || AI_URL || "").replace(/\/+$/, "");
+  }
+  function roomHistory(limit) {
+    var st = S(), room = st.room, ms = st.msgs || {}, arr = [];
+    Object.keys(ms).forEach(function (k) {
+      var m = ms[k] || {};
+      if (!m || m.type === "sys" || m.bot) return;
+      var t = String(m.text || "").trim();
+      if (!t || t.length > 200) return;
+      arr.push({ k: k, ts: Number(m.ts) || 0, who: String(m.uid || ""), name: String(m.name || ""), text: t });
+    });
+    arr.sort(function (a, b) { return a.ts - b.ts; });
+    return arr.slice(-(limit || 6));
+  }
+  async function askAI(q) {
+    var proxy = aiProxy();
+    if (!proxy) return { err: "no proxy" };
+    var hist = roomHistory(6), contents = [];
+    hist.forEach(function (h) {
+      var role = "user";
+      var line = (h.name ? h.name + ": " : "") + h.text.slice(0, 150);
+      var last = contents[contents.length - 1];
+      if (last && last.role === role) last.parts[0].text += "\n" + line;
+      else contents.push({ role: role, parts: [{ text: line }] });
+    });
+    contents.push({ role: "user", parts: [{ text: q }] });
+    var body = {
+      contents: contents,
+      generationConfig: { temperature: 0.95, maxOutputTokens: 200, topP: 0.95 }
+    };
+    var ctrl = null, timer = 0, res = null;
+    try {
+      ctrl = new AbortController();
+      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 22000);
+      res = await fetch(proxy, {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ model: AI_MODEL, body: body }), signal: ctrl.signal
+      });
+    } catch (e) {
+      clearTimeout(timer);
+      return { err: "network" };
+    }
+    clearTimeout(timer);
+    if (!res.ok) return { err: "http " + res.status, status: res.status };
+    var data = null;
+    try { data = await res.json(); } catch (e) { return { err: "bad json", status: res.status }; }
+    if (data && data.error) return { err: "api error", status: res.status };
+    var parts = (((data || {}).candidates || [])[0] || {}).content || {};
+    var out = (parts.parts || []).map(function (p) { return String(p.text || ""); }).join(" ").trim();
+    if (!out) return { err: "empty", status: res.status };
+    return { text: out.replace(/\s+/g, " ").slice(0, 300), status: res.status };
+  }
+  function aiDownLine() {
+    var now = Date.now();
+    if (now - VB.aiDown < 120000) return "";
+    VB.aiDown = now;
+    return "الرد الذكي واقف مؤقتًا (الخدمة مش متاحة دلوقتي) — هحاول تاني بعد شوية.";
+  }
   async function replyVoice(text, m) {
     VB.room = S().room;
+    if (!VB.on) VB.on = true;
     if (!VB.seat) await takeSeat();
-    VB.on = true;
+    VB.hold = false;
     pill();
-    var out = pickReply(text, whoName(m));
-    /* الرد بيتكتب في الشات — والنطق بيحصل من المستمع بس (مسار واحد) */
-    botSay(out);
+    VB.busy = true;
+    var q = String(text || "").trim() || "هاي";
+    var r = null;
+    try { r = await askAI(q); } catch (e) { r = { err: "throw" }; }
+    VB.busy = false;
+    if (r && r.text) {
+      if (r.text === VB.lastSay) { return; }       /* ممنوع نفس النص مرتين ورا بعض */
+      VB.lastSay = r.text;
+      botSay(r.text);
+      return;
+    }
+    /* فشل الرد الذكي: مفيش رد جاهز متكرر — رسالة صريحة (مرة كل دقيقتين) أو سكوت */
+    var line = aiDownLine();
+    if (line) botSay(line);
   }
 
   /* ---------- متابعة الشات ---------- */
@@ -463,6 +556,18 @@
     } catch (e) {}
   }
   window.__vbTick = setInterval(tick, 1200);
+  /* مقعد البوت عند التحميل يتمسح — البوت ميقعدش على المايك لوحده */
+  setTimeout(function () { try { purgeStale(true); } catch (e) {} }, 1500);
+  setInterval(function () { try { purgeStale(); } catch (e) {} }, 5000);
+  /* خلص كلامه ومحدش قاله يفضل: ينزل لوحده بعد ثانيتين */
+  var IDLE = 0;
+  setInterval(function () {
+    try {
+      if (!VB.on || VB.hold || VB.speaking || VB.busy) { IDLE = 0; return; }
+      if (!IDLE) { IDLE = Date.now(); return; }
+      if (Date.now() - IDLE > 2000) { IDLE = 0; deactivate(true); }
+    } catch (e) {}
+  }, 700);
   /* heartbeat للقفل كل 5 ثواني */
   window.__vbBeat = setInterval(function () {
     try {
@@ -636,5 +741,5 @@
     } catch (e) {}
   }, true);
 
-  window.__voicebot = { activate: activate, deactivate: deactivate, speak: speak, stop: stopSpeech, voices: arVoices, seat: takeSeat, url: engineUrl, azure: azureUrl, gemini: geminiUrl, setProxy: function (u) { TTS_PROXY = String(u || ""); normalizeEngine(); }, state: function () { return { on: VB.on, seat: VB.seat, speaking: VB.speaking, off: VB.off, engine: VB.engine, plays: VB.plays, spokenCount: Object.keys(VB.spoken).length, voice: (arVoice() || {}).name || null, botVoice: VB.geminiVoice }; }, picker: openSheet, setVoice: chooseVoice, voices2: VOICES };
+  window.__voicebot = { activate: activate, deactivate: deactivate, speak: speak, stop: stopSpeech, voices: arVoices, seat: takeSeat, url: engineUrl, azure: azureUrl, gemini: geminiUrl, setProxy: function (u) { TTS_PROXY = String(u || ""); normalizeEngine(); }, state: function () { return { on: VB.on, seat: VB.seat, speaking: VB.speaking, off: VB.off, engine: VB.engine, plays: VB.plays, spokenCount: Object.keys(VB.spoken).length, voice: (arVoice() || {}).name || null, botVoice: VB.geminiVoice, hold: VB.hold, busy: VB.busy, lastSay: VB.lastSay }; }, askAI: askAI, picker: openSheet, setVoice: chooseVoice, voices2: VOICES };
 })();
