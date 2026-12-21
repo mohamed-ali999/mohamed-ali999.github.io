@@ -5,6 +5,8 @@
     /* الحاوية العلوية */
     "#sheetProfile #profTop{position:relative!important;overflow:hidden!important;border-radius:18px 18px 0 0!important;",
     "background-image:none!important;background-color:transparent!important;padding:0!important;isolation:isolate!important}",
+    "html[data-theme=\"light\"] #sheetProfile #profTop,html[data-th] #sheetProfile #profTop,html[data-theme=\"light\"] #sheetProfile #profTop.profcoverwrap,html[data-th] #sheetProfile #profTop.profcoverwrap{",
+    "background:transparent!important;background-image:none!important;background-color:transparent!important}",
     /* شريط الغلاف = صورة <img> حقيقية (مش background) عشان قواعد الثيم ماتلغيهاش */
     "#sheetProfile #profTop #profCover{position:absolute!important;top:0!important;left:0!important;right:0!important;bottom:auto!important;height:320px!important;",
     "border-radius:18px 18px 0 0!important;overflow:hidden!important;padding:0!important;background:none!important;background-image:none!important;background-color:transparent!important;z-index:0!important}",
@@ -20,6 +22,9 @@
     "#sheetProfile #profTop .profhero::before{content:\"\"!important;position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:0!important;z-index:-1!important;",
     "pointer-events:none!important;background:linear-gradient(180deg,rgba(8,5,16,.05) 0%,rgba(8,5,16,.30) 40%,rgba(8,5,16,.58) 100%)!important}",
     "#sheetProfile #profTop .profhero>*{position:relative!important;z-index:1!important}",
+    "html[data-theme=\"light\"] #sheetProfile #profTop .profhero::before,html[data-th] #sheetProfile #profTop .profhero::before{",
+    "content:\"\"!important;background:linear-gradient(180deg,rgba(8,5,16,.05) 0%,rgba(8,5,16,.32) 42%,rgba(8,5,16,.58) 100%)!important;opacity:1!important;display:block!important}",
+    "html[data-theme=\"light\"] #sheetProfile #profTop .profhero::after,html[data-th] #sheetProfile #profTop .profhero::after{display:none!important;background:none!important}",
     /* نص أبيض مقروء فوق الغلاف (أو فوق الخلفية الغامقة لو مفيش غلاف) */
     "#sheetProfile #profTop.md-hascover #profName,#sheetProfile #profTop.md-nocover #profName,",
     "#sheetProfile #profTop.md-hascover #profRoleBig,#sheetProfile #profTop.md-nocover #profRoleBig,",
