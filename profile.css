@@ -1,0 +1,46 @@
+/* profile.css v1 — صفحة البروفايل من الصفر: ثيم فاتح، full-bleed، تابات شفافة، كروت نضيفة.
+   بيشتغل على شيت #sheetProfile ويغطي أي شكل قديم. مفيش عناصر عائمة. */
+#sheetProfile{--pfx-bg:#f7f6fb;--pfx-card:#ffffff;--pfx-ink:#1a1330;--pfx-muted:#6b6480;--pfx-line:rgba(23,20,35,.08);--pfx-acc:#7c3aed;--pfx-r:16px}
+html[data-theme="dark"] #sheetProfile{--pfx-bg:#120e1e;--pfx-card:#1b1630;--pfx-ink:#f4f1ff;--pfx-muted:#a9a2c0;--pfx-line:rgba(255,255,255,.10)}
+
+#sheetProfile .panel,#sheetProfile .panel.glass{background:var(--pfx-bg)!important;color:var(--pfx-ink)!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;border-radius:0!important;padding:0 0 28px!important;max-height:100vh!important;overflow-y:auto!important;overflow-x:hidden!important}
+#sheetProfile .phead{display:none!important} /* الهيدر القديم بيتشال — الزراير بتترسم فوق الغلاف */
+
+/* ===== الغلاف full-bleed ===== */
+#sheetProfile #profTop{position:relative!important;margin:0!important;padding:0!important;width:100%!important;max-width:100%!important;border-radius:0 0 22px 22px!important;overflow:hidden!important;background:var(--pfx-card)!important;min-height:250px;display:block!important}
+#sheetProfile #profCover{display:block!important;width:100%!important;height:250px!important;object-fit:cover!important;object-position:center!important;border-radius:0!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+#sheetProfile #profTop.pfx-nocover #profCover{display:none!important}
+#sheetProfile #profTop.pfx-nocover{background:linear-gradient(135deg,#ede9fe 0%,#dbeafe 55%,#fce7f3 100%)!important;min-height:210px}
+#sheetProfile .pfx-scrim{position:absolute!important;inset:0!important;pointer-events:none!important;z-index:1;background:linear-gradient(180deg,rgba(10,8,20,.46) 0%,rgba(10,8,20,.10) 38%,rgba(10,8,20,.58) 100%)}
+#sheetProfile #profTop.pfx-on-light .pfx-scrim{background:linear-gradient(180deg,rgba(10,8,20,.55) 0%,rgba(10,8,20,.22) 40%,rgba(10,8,20,.66) 100%)}
+
+/* زراير فوق الصورة: دواير زجاج أبيض + SVG */
+#sheetProfile .pfx-acts{position:absolute!important;top:12px!important;left:12px!important;display:flex!important;gap:8px!important;z-index:3!important}
+#sheetProfile .pfx-acts .x,#sheetProfile .pfx-acts button{width:36px!important;height:36px!important;min-width:36px!important;border-radius:999px!important;background:rgba(255,255,255,.92)!important;color:#1a1330!important;border:0!important;box-shadow:0 2px 8px rgba(10,8,20,.18)!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0!important;backdrop-filter:blur(6px)!important;-webkit-backdrop-filter:blur(6px)!important}
+#sheetProfile .pfx-acts button svg{stroke:#1a1330!important;color:#1a1330!important;filter:none!important}
+#sheetProfile #profTop .x svg,#sheetProfile #profTop svg{filter:none!important}
+
+/* الصورة الشخصية والاسم فوق الغلاف */
+#sheetProfile #profAvatar{position:absolute!important;bottom:-42px!important;right:20px!important;left:auto!important;width:92px!important;height:92px!important;border-radius:999px!important;border:4px solid var(--pfx-bg)!important;box-shadow:0 6px 18px rgba(10,8,20,.18)!important;z-index:3!important;background:var(--pfx-card)!important;object-fit:cover!important}
+#sheetProfile .pfx-id{position:absolute!important;bottom:14px!important;right:124px!important;left:16px!important;z-index:3!important;text-align:right!important;direction:rtl!important}
+#sheetProfile #profName,#sheetProfile #profRoleBig,#sheetProfile #profUser,#sheetProfile #profStatusLine,#sheetProfile #profBadges,#sheetProfile #profTitleChip{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 6px rgba(10,8,20,.55)!important}
+#sheetProfile #profName{font-size:21px!important;font-weight:900!important;line-height:1.25!important;margin:0 0 2px!important;display:block!important;max-width:100%;overflow-wrap:anywhere!important}
+#sheetProfile #profUser{font-size:12.5px!important;opacity:.92!important;margin:0!important}
+#sheetProfile #profStatusLine{font-size:12px!important;opacity:.85!important}
+
+/* ===== التابات: شفافة ومربوطة بالصورة، النشط خط سفلي ===== */
+#sheetProfile #profTabs{position:relative!important;margin:54px 0 0!important;padding:0 10px!important;display:flex!important;gap:4px!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--pfx-line)!important;border-radius:0!important;box-shadow:none!important;overflow-x:auto!important;scrollbar-width:none!important}
+#sheetProfile #profTabs::-webkit-scrollbar{display:none}
+#sheetProfile #profTabs .ptab,#sheetProfile #profTabs button{background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;color:var(--pfx-muted)!important;-webkit-text-fill-color:var(--pfx-muted)!important;font-weight:700!important;font-size:13px!important;padding:12px 10px!important;margin:0!important;white-space:nowrap!important}
+#sheetProfile #profTabs .ptab.on,#sheetProfile #profTabs .on,#sheetProfile #profTabs button.on{color:var(--pfx-acc)!important;-webkit-text-fill-color:var(--pfx-acc)!important;border-bottom-color:var(--pfx-acc)!important;background:transparent!important}
+
+/* ===== كروت المعلومات ===== */
+#sheetProfile .kv{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;background:var(--pfx-card)!important;border:1px solid var(--pfx-line)!important;border-radius:var(--pfx-r)!important;margin:10px 14px!important;padding:13px 15px!important;box-shadow:0 1px 2px rgba(23,20,35,.04)!important;color:var(--pfx-ink)!important}
+#sheetProfile .kv b,#sheetProfile .kv span,#sheetProfile .kv strong{color:var(--pfx-ink)!important;-webkit-text-fill-color:var(--pfx-ink)!important;text-shadow:none!important}
+#sheetProfile .kv span:first-child,#sheetProfile .kv .k{color:var(--pfx-muted)!important;-webkit-text-fill-color:var(--pfx-muted)!important;font-weight:600!important;font-size:12.5px!important}
+#sheetProfile .adminsec{background:transparent!important;border:0!important;margin:0 14px!important;padding:0!important}
+#sheetProfile .adminsec label,#sheetProfile .field label{color:var(--pfx-muted)!important;-webkit-text-fill-color:var(--pfx-muted)!important;text-shadow:none!important}
+#sheetProfile #profBioBlock,#sheetProfile .bio{margin:10px 14px!important;padding:13px 15px!important;background:var(--pfx-card)!important;border:1px solid var(--pfx-line)!important;border-radius:var(--pfx-r)!important;color:var(--pfx-ink)!important}
+#sheetProfile .gift,#sheetProfile .gift-art img,#sheetProfile .ga-img{background:transparent!important;border-color:var(--pfx-line)!important}
+#sheetProfile img{max-width:100%}
+#sheetProfile .btn{background:var(--pfx-card)!important;color:var(--pfx-ink)!important;border:1px solid var(--pfx-line)!important;box-shadow:none!important;border-radius:12px!important}
