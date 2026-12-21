@@ -237,19 +237,44 @@
     for (var i = 1; i <= n; i++) out.push({ seat: i, who: m[i] || null });
     return out;
   }
+  async function dedupeSeats(keep) {
+    try {
+      var st = S(), room = st.room, F = A();
+      var m = (st.mics && st.mics[room]) || {};
+      for (var k in m) {
+        var rec = m[k];
+        if (rec && String(rec.uid) === BOT_UID && String(k) !== String(keep)) {
+          try { await F.dbSet("mics/" + room + "/" + k, null); } catch (e) {}
+        }
+      }
+    } catch (e) {}
+  }
   async function takeSeat() {
     var st = S(), room = st.room, F = A();
     if (!room || !F) return false;
+    var m0 = (st.mics && st.mics[room]) || {};
+    /* البوت على المايك أصلاً؟ نستخدم نفس المقعد وما ناخدش تاني */
+    for (var k0 in m0) {
+      var r0 = m0[k0];
+      if (r0 && String(r0.uid) === BOT_UID) {
+        VB.seat = Number(k0); VB.room = room;
+        await dedupeSeats(k0);
+        return true;
+      }
+    }
     var seats = micSeats(), free = null;
     for (var i = 0; i < seats.length; i++) if (!seats[i].who) { free = seats[i].seat; break; }
     if (!free) { say("المايكات مليانة"); return false; }
-    /* بنحاول كذا مرة — أول ثانية بعد ما العضو يكتب ممكن القواعد/الاتصال يكونوا لسه */
     for (var attempt = 0; attempt < 3; attempt++) {
       var ok = false;
       try {
         ok = await F.dbSet("mics/" + room + "/" + free, { uid: BOT_UID, name: botName(), ts: F.nowTs(), bot: 1 });
       } catch (e) { ok = false; }
-      if (ok) { VB.seat = free; VB.room = room; return true; }
+      if (ok) {
+        VB.seat = free; VB.room = room;
+        await dedupeSeats(free);   /* أي مقعد قديم للبوت يتمسح */
+        return true;
+      }
       await new Promise(function (r) { setTimeout(r, 700); });
     }
     return false;
@@ -266,6 +291,7 @@
       VB.seat = null;
     }
     await takeSeat();
+    await dedupeSeats(VB.seat);
     pill();
   }
   async function dropSeat() {
