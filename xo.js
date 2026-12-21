@@ -57,6 +57,7 @@
     var old = document.getElementById("xoSheet"); if (old) old.remove();
     var box = el("div", "sheet gameSheet"); box.id = "xoSheet";
     var panel = el("div", "panel");
+    try { panel.style.maxHeight = "90vh"; panel.style.overflowY = "auto"; } catch (e) {}
     var head = el("div", "gs-head");
     head.appendChild(el("div", "gs-title", "⭕ إكس أو — أونلاين"));
     var x = el("button", "iconbtn mini", "✕"); x.type = "button";
@@ -80,7 +81,7 @@
     var bb = el("button", "btn small ghost", "العب مع البوت"); bb.type = "button";
     bb.onclick = function () { closeSheet(); try { window.__ttoOpenOrig && window.__ttoOpenOrig(); } catch (e) {} };
     row.appendChild(nb); row.appendChild(bb); panel.appendChild(row);
-    panel.appendChild(el("div", "hint", "التحدي بيتبعت لعضو في الغرفة. اللعبة بتتحسب في ملفك، ولو الخصم خرج قبل ما تخلص بتتلغى."));
+    panel.appendChild(el("div", "hint", "التحدي بيتبعت لعضو في الغرفة. لو الخصم خرج قبل ما تخلص بتتلغى."));
     box.appendChild(panel);
     document.body.appendChild(box);
     setTimeout(function () { box.classList.add("open"); }, 10);
@@ -104,8 +105,13 @@
       var v = b[i] || "";
       cells[i].textContent = v === "X" ? "✕" : v === "O" ? "◯" : "";
       var cls = "tto-cell" + (v === "X" ? " x" : v === "O" ? " o" : "");
-      if (res && res.line && res.line.indexOf(i) >= 0) cls += " win";
+      var isWin = !!(res && res.line && res.line.indexOf(i) >= 0);
+      if (isWin) cls += " win";
       cells[i].className = cls;
+      try {
+        if (isWin) { cells[i].style.setProperty("background", "#7c3aed", "important"); cells[i].style.setProperty("color", "#fff", "important"); }
+        else { cells[i].style.removeProperty("background"); cells[i].style.removeProperty("color"); }
+      } catch (e) {}
     }
     var opp = pl.filter(function (p) { return p.uid !== uid; })[0];
     if (d.status === "waiting") {
