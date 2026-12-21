@@ -16,6 +16,23 @@
   var BOT_UID = "bot_voice";
   /* عنوان Worker الصوت (جيمناي). بيتقرأ من settings.ttsProxy ولو مش موجود يستخدم الثابت ده */
   var TTS_PROXY = "https://mafia-tts.max62076207.workers.dev";
+  /* هوية النسخة: كل تاب/جهاز ليه iid — اللي ماسك مقعد البوت هو القائد الوحيد */
+  var IID = (function () {
+    try {
+      var v = sessionStorage.getItem("md_vb_iid");
+      if (!v) { v = "i" + Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem("md_vb_iid", v); }
+      return v;
+    } catch (e) { return "i" + Math.random().toString(36).slice(2); }
+  })();
+  function botSeatRec() {
+    var st = S(), room = st.room, m = (st.mics && st.mics[room]) || {};
+    for (var k in m) { var r = m[k]; if (r && String(r.uid) === BOT_UID) return { seat: k, rec: r }; }
+    return null;
+  }
+  function isLeader() {
+    var b = botSeatRec();
+    return !!(b && String(b.rec.iid || "") === IID);
+  }
   var VB = { on: false, seat: null, room: null, seen: {}, lastAct: 0, speaking: false, off: false, guard: 0, based: 0, wowEnabled: false, audio: null, queue: 0, gen: 0, spoken: {}, plays: 0 };
   try { VB.engine = localStorage.getItem("md_vb_engine") || "auto"; } catch (e) { VB.engine = "auto"; }
   function normalizeEngine() {
@@ -142,7 +159,10 @@
     if (VB.off) { VB.speaking = false; pill(); return; }
     if (i >= list.length) { VB.speaking = false; VB.audio = null; pill(); return; }
     var a;
-    try { a = new Audio(); } catch (e) { return speakDevice(list.slice(i).join(" ")); }
+    try {
+      if (!VB.el) VB.el = new Audio();
+      a = VB.el;
+    } catch (e) { return speakDevice(list.slice(i).join(" ")); }
     a.preload = "auto";
     a.src = engineUrl(list[i]);
     VB.audio = a;
@@ -159,13 +179,29 @@
     if (pr && pr.catch) pr.catch(function () { VB.audio = null; if (gen === VB.gen) speakDevice(list.slice(i).join(" ")); });
     VB.speaking = true; pill();
   }
+  function playedBefore(key) {
+    try {
+      var arr = JSON.parse(localStorage.getItem("md_vb_played") || "[]");
+      return arr.indexOf(key) >= 0;
+    } catch (e) { return false; }
+  }
+  function markPlayed(key) {
+    try {
+      var arr = JSON.parse(localStorage.getItem("md_vb_played") || "[]");
+      if (arr.indexOf(key) < 0) arr.push(key);
+      if (arr.length > 300) arr = arr.slice(-300);
+      localStorage.setItem("md_vb_played", JSON.stringify(arr));
+    } catch (e) {}
+  }
   function speak(text, id) {
     if (VB.off) return;
     var t = clampText(text);
     if (!t) return;
     var key = String(id || (t.slice(0, 40) + "|" + t.length));
-    if (VB.spoken[key]) return;               /* نفس الرسالة متتقراش تاني أبدًا */
+    if (VB.spoken[key] || playedBefore(key)) return;   /* نفس الرسالة متتقراش تاني أبدًا */
+    if (!isLeader()) return;                            /* القائد بس هو اللي ينطق */
     VB.spoken[key] = 1;
+    markPlayed(key);
     var keys = Object.keys(VB.spoken);
     if (keys.length > 400) { for (var q = 0; q < 150; q++) delete VB.spoken[keys[q]]; }
     VB.gen++;                                  /* يلغي أي جملة شغالة */
@@ -252,15 +288,17 @@
   async function takeSeat() {
     var st = S(), room = st.room, F = A();
     if (!room || !F) return false;
-    var m0 = (st.mics && st.mics[room]) || {};
-    /* البوت على المايك أصلاً؟ نستخدم نفس المقعد وما ناخدش تاني */
-    for (var k0 in m0) {
-      var r0 = m0[k0];
-      if (r0 && String(r0.uid) === BOT_UID) {
-        VB.seat = Number(k0); VB.room = room;
-        await dedupeSeats(k0);
-        return true;
-      }
+    var mine = botSeatRec();
+    if (mine) {
+      /* فيه مقعد بوت موجود: لو مش بتاعي وحد لسه حي — أنا مش القائد، أسكت */
+      var age = Date.now() - Number(mine.rec.ts || 0);
+      if (String(mine.rec.iid || "") === IID) { VB.seat = Number(mine.seat); VB.room = room; return true; }
+      if (age < 15000) { VB.seat = null; return false; }
+      /* القفل قديم: أستلمه أنا */
+      var okc = false;
+      try { okc = await F.dbSet("mics/" + room + "/" + mine.seat, { uid: BOT_UID, name: botName(), ts: F.nowTs(), bot: 1, iid: IID }); } catch (e) {}
+      if (okc) { VB.seat = Number(mine.seat); VB.room = room; return true; }
+      return false;
     }
     var seats = micSeats(), free = null;
     for (var i = 0; i < seats.length; i++) if (!seats[i].who) { free = seats[i].seat; break; }
@@ -268,11 +306,11 @@
     for (var attempt = 0; attempt < 3; attempt++) {
       var ok = false;
       try {
-        ok = await F.dbSet("mics/" + room + "/" + free, { uid: BOT_UID, name: botName(), ts: F.nowTs(), bot: 1 });
+        ok = await F.dbSet("mics/" + room + "/" + free, { uid: BOT_UID, name: botName(), ts: F.nowTs(), bot: 1, iid: IID });
       } catch (e) { ok = false; }
       if (ok) {
         VB.seat = free; VB.room = room;
-        await dedupeSeats(free);   /* أي مقعد قديم للبوت يتمسح */
+        await dedupeSeats(free);
         return true;
       }
       await new Promise(function (r) { setTimeout(r, 700); });
@@ -408,6 +446,15 @@
     } catch (e) {}
   }
   window.__vbTick = setInterval(tick, 1200);
+  /* heartbeat للقفل كل 5 ثواني */
+  window.__vbBeat = setInterval(function () {
+    try {
+      if (!VB.on) return;
+      if (!isLeader()) { if (VB.seat && !botSeatRec()) { VB.seat = null; } return; }
+      var f = A(), b = botSeatRec();
+      if (b) f.dbUpdate("mics/" + S().room + "/" + b.seat, { ts: f.nowTs() });
+    } catch (e) {}
+  }, 5000);
   setInterval(function () { if (VB.on) keepSeat(); }, 6000);
 
   /* أي صوت تاني يشتغل يوقف كلام البوت */
