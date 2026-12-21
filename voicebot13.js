@@ -190,7 +190,17 @@
       pill();
     };
     var pr = a.play();
-    if (pr && pr.catch) pr.catch(function () { VB.audio = null; if (gen === VB.gen) { VB.speaking = false; pill(); } });
+    if (pr && pr.catch) pr.catch(function () {
+      /* المتصفح رفض التشغيل التلقائي: نحاول مرة واحدة بعد 400ms (لو المستخدم لمس الصفحة بقى مسموح) */
+      VB.unlocked = 0; unlockAudio();
+      setTimeout(function () {
+        if (gen !== VB.gen) return;
+        try {
+          var p2 = a.play();
+          if (p2 && p2.catch) p2.catch(function () { VB.audio = null; if (gen === VB.gen) { VB.speaking = false; pill(); } });
+        } catch (e) { VB.speaking = false; pill(); }
+      }, 400);
+    });
     VB.speaking = true; pill();
   }
   function playedBefore(key) {
@@ -258,6 +268,28 @@
     stopAudio();
     VB.speaking = false; pill();
   }
+
+  /* ---------- فتح قفل الصوت بأول لمسة (سياسة المتصفح: مفيش صوت قبل تفاعل) ---------- */
+  var SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=";
+  function unlockAudio() {
+    if (VB.unlocked) return;
+    try {
+      if (!VB.el) VB.el = new Audio();
+      var a = VB.el;
+      a.muted = false;
+      a.src = SILENT;
+      var p = a.play();
+      if (p && p.then) {
+        p.then(function () {
+          VB.unlocked = 1;
+          try { a.pause(); a.src = ""; } catch (e) {}
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+  ["pointerdown", "touchstart", "mousedown", "keydown", "click"].forEach(function (ev) {
+    try { document.addEventListener(ev, unlockAudio, true); } catch (e) {}
+  });
 
   /* ---------- شريط صغير فوق الشيتات (z-index 58) ---------- */
   function pill() {
