@@ -52,6 +52,21 @@
     top.classList.toggle("pfx-nocover", !has);
     var lum = has ? luminance(cover) : null;
     top.classList.toggle("pfx-on-light", lum !== null && lum > 0.62);
+    /* الكور بيحط inline styles بـ!important على التابات وصفوف المعلومات — بنشيلها عشان الستايل الجديد يشتغل */
+    try {
+      var tb = document.getElementById("profTabs");
+      if (tb) {
+        if (tb.getAttribute("style")) tb.removeAttribute("style");
+        for (var i = 0; i < tb.children.length; i++) {
+          var c = tb.children[i];
+          if (c.getAttribute("style")) c.removeAttribute("style");
+        }
+      }
+      var kvs = sheet.querySelectorAll(".kv");
+      for (var j = 0; j < kvs.length; j++) { if (kvs[j].getAttribute("style")) kvs[j].removeAttribute("style"); }
+      var pn = sheet.querySelector(".panel");
+      if (pn) pn.classList.add("pfx-panel");
+    } catch (e) {}
     try { if (window.__icons) window.__icons.apply(sheet); } catch (e) {}
   }
 

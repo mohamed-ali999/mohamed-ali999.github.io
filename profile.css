@@ -3,14 +3,15 @@
 #sheetProfile{--pfx-bg:#f7f6fb;--pfx-card:#ffffff;--pfx-ink:#1a1330;--pfx-muted:#6b6480;--pfx-line:rgba(23,20,35,.08);--pfx-acc:#7c3aed;--pfx-r:16px}
 html[data-theme="dark"] #sheetProfile{--pfx-bg:#120e1e;--pfx-card:#1b1630;--pfx-ink:#f4f1ff;--pfx-muted:#a9a2c0;--pfx-line:rgba(255,255,255,.10)}
 
-#sheetProfile .panel,#sheetProfile .panel.glass{background:var(--pfx-bg)!important;color:var(--pfx-ink)!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;border-radius:0!important;padding:0 0 28px!important;max-height:100vh!important;overflow-y:auto!important;overflow-x:hidden!important}
+#sheetProfile .panel,#sheetProfile .panel.glass{background:var(--pfx-bg)!important;color:var(--pfx-ink)!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;border-radius:0!important;padding:0 0 28px!important;max-height:100vh!important;overflow-y:auto!important;overflow-x:hidden!important;max-width:100%!important;width:100%!important;margin:0!important}
 #sheetProfile .phead{display:none!important} /* الهيدر القديم بيتشال — الزراير بتترسم فوق الغلاف */
 
 /* ===== الغلاف full-bleed ===== */
 #sheetProfile #profTop{position:relative!important;margin:0!important;padding:0!important;width:100%!important;max-width:100%!important;border-radius:0 0 22px 22px!important;overflow:hidden!important;background:var(--pfx-card)!important;min-height:250px;display:block!important}
 #sheetProfile #profCover{display:block!important;width:100%!important;height:250px!important;object-fit:cover!important;object-position:center!important;border-radius:0!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
 #sheetProfile #profTop.pfx-nocover #profCover{display:none!important}
-#sheetProfile #profTop.pfx-nocover{background:linear-gradient(135deg,#ede9fe 0%,#dbeafe 55%,#fce7f3 100%)!important;min-height:210px}
+#sheetProfile #profTop.pfx-nocover,#sheetProfile #profTop.nophoto,#sheetProfile #profTop.md-nocover{background:linear-gradient(135deg,#ede9fe 0%,#dbeafe 55%,#fce7f3 100%)!important;min-height:200px}
+#sheetProfile #profTop.pfx-nocover *,#sheetProfile #profTop.md-nocover *{background-color:transparent!important}
 #sheetProfile .pfx-scrim{position:absolute!important;inset:0!important;pointer-events:none!important;z-index:1;background:linear-gradient(180deg,rgba(10,8,20,.46) 0%,rgba(10,8,20,.10) 38%,rgba(10,8,20,.58) 100%)}
 #sheetProfile #profTop.pfx-on-light .pfx-scrim{background:linear-gradient(180deg,rgba(10,8,20,.55) 0%,rgba(10,8,20,.22) 40%,rgba(10,8,20,.66) 100%)}
 
@@ -44,3 +45,9 @@ html[data-theme="dark"] #sheetProfile{--pfx-bg:#120e1e;--pfx-card:#1b1630;--pfx-
 #sheetProfile .gift,#sheetProfile .gift-art img,#sheetProfile .ga-img{background:transparent!important;border-color:var(--pfx-line)!important}
 #sheetProfile img{max-width:100%}
 #sheetProfile .btn{background:var(--pfx-card)!important;color:var(--pfx-ink)!important;border:1px solid var(--pfx-line)!important;box-shadow:none!important;border-radius:12px!important}
+
+/* ===== تصحيحات v2: التابات والكروت (بنجبر الستايل بعد شيل inline من JS) ===== */
+#sheetProfile .panel .kv{background:var(--pfx-card)!important;border:1px solid var(--pfx-line)!important;border-radius:var(--pfx-r)!important;margin:10px 14px!important}
+#sheetProfile .tabbar{background:transparent!important;border:0!important;border-bottom:1px solid var(--pfx-line)!important;box-shadow:none!important;margin:8px 0 0!important;padding:0 10px!important;gap:4px!important}
+#sheetProfile .tabbar>*{background:transparent!important;background-color:transparent!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;color:var(--pfx-muted)!important;-webkit-text-fill-color:var(--pfx-muted)!important;font-weight:700!important;font-size:13px!important;padding:12px 10px!important}
+#sheetProfile .tabbar>.on{color:var(--pfx-acc)!important;-webkit-text-fill-color:var(--pfx-acc)!important;border-bottom-color:var(--pfx-acc)!important;background:transparent!important;background-color:transparent!important}
