@@ -17,10 +17,10 @@
     "#sheetProfile .profhero{position:relative!important;z-index:2!important;margin-top:0!important;padding-top:12px!important;background:transparent!important;background-image:none!important;background-color:transparent!important}",
     "html[data-theme=\"light\"] #sheetProfile .profhero{background:transparent!important;background-image:none!important}",
     "html[data-th] #sheetProfile .profhero{background:transparent!important;background-image:none!important}",
-    "#sheetProfile .profhero::before{content:\"\"!important;position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:0!important;z-index:-1!important;",
+    "#sheetProfile #profTop.md-hascover .profhero::before{content:\"\"!important;position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:0!important;z-index:-1!important;",
     "background:linear-gradient(180deg,rgba(6,4,12,.06) 0%,rgba(6,4,12,.34) 34%,rgba(6,4,12,.62) 66%,rgba(6,4,12,.82) 100%)!important;pointer-events:none!important}",
-    "#sheetProfile #profName,#sheetProfile #profRoleBig,#sheetProfile #profUser,#sheetProfile #profXpLabel,#sheetProfile #profStatusLine{color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.65)!important}",
-    "#sheetProfile #profVerify{color:#fff!important}",
+    "#sheetProfile #profTop.md-hascover #profName,#sheetProfile #profTop.md-hascover #profRoleBig,#sheetProfile #profTop.md-hascover #profUser,#sheetProfile #profTop.md-hascover #profXpLabel,#sheetProfile #profTop.md-hascover #profStatusLine{color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.65)!important}",
+    "#sheetProfile #profTop.md-hascover #profVerify{color:#fff!important}",
     "#sheetProfile #mdCover2{height:112px!important;margin:8px 10px 2px!important;border-radius:14px!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;box-shadow:0 6px 18px rgba(0,0,0,.25)!important}",
     "#sheetProfile #profAvatar{margin-top:0!important;position:relative!important;z-index:4!important;border:3px solid rgba(255,255,255,.94)!important}",
     /* الثيم الفاتح عنده قواعد !important بتخلي الزرارين شفافين وبخط أسود — بنرجّعهم فوق الصورة */
@@ -48,6 +48,7 @@
         top.style.setProperty("background-image", "none", "important");
         cov.classList.remove("nophoto");
         cov.classList.add("md-hascover");
+        top.classList.add("md-hascover");
       }
       var tabs = document.getElementById("profTabs");
       if (tabs) {
