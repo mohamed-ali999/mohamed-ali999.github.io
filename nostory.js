@@ -17,6 +17,14 @@
   function sweep() {
     inject();
     try {
+      var st = document.getElementById("peStatus");
+      if (st) {
+        st.style.setProperty("display", "none", "important");
+        var lab = st.previousElementSibling;
+        if (lab && /الحالة/.test(lab.textContent || "")) lab.style.setProperty("display", "none", "important");
+      }
+    } catch (e) {}
+    try {
       var nodes = document.querySelectorAll(LIST);
       for (var i = 0; i < nodes.length; i++) {
         var n = nodes[i];
