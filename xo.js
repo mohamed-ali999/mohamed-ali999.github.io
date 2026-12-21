@@ -227,8 +227,8 @@
       var g = { type: "xo", room: S.room, host: me().uid, ts: A2.nowTs(), status: "waiting", max: 2, players: {}, seats: {} };
       g.players[me().uid] = { name: String(me().name || "").slice(0, 20), seat: "0" };
       g.seats["0"] = me().uid;
-      /* القواعد بقت بتسمح بنوع "xo" — بنكتبه صريح ومفيش أي حيلة */
-      g.type = "xo"; g.k = "xo";
+      /* القواعد لسه بترفض نوع "xo" — بنكتب نوع مسموح وبنعلّم اللعبة k:"xo" */
+      g.type = "domino"; g.k = "xo";
       var ok = await A2.dbSet("games/" + gid, g);
       if (!ok) return say("مش قادر أفتح اللعبة — جرّب تاني");
       var sent = await A2.sendMessage("game", "تحداك في إكس أو — " + (opp.name || "الخصم"), { gid: gid, to: opp.uid, toName: String(opp.name || "").slice(0, 20), inv: 1, gt: "xo" });

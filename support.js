@@ -117,7 +117,8 @@
       ts: (f.nowTs ? f.nowTs() : Date.now()),
       status: "new"
     };
-    Promise.resolve(f.dbSet("support/" + key, row)).then(function () {
+    Promise.resolve(f.dbSet("support/" + key, row)).then(function (ok) {
+      if (ok === false) { toast("الخدمة لسه مش متاحة — جرّب بعدين"); return; }
       toast("وصلت — شكرًا لك ❤️");
       close();
     }, function (e) {
@@ -156,7 +157,7 @@
           var k = card.getAttribute("data-k");
           var act = b.getAttribute("data-a");
           var pr = act === "del" ? f.dbSet("support/" + k, null) : f.dbUpdate("support/" + k, { status: "done" });
-          Promise.resolve(pr).then(function () { card.remove(); toast(act === "del" ? "اتحذفت" : "اتعلّمت تم"); },
+          Promise.resolve(pr).then(function (ok) { if (ok === false) { toast("مش قادر — صلاحيات القواعد"); return; } card.remove(); toast(act === "del" ? "اتحذفت" : "اتعلّمت تم"); },
             function () { toast("مش قادر — صلاحيات القواعد"); });
         };
       });
