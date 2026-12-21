@@ -405,6 +405,14 @@
     var gear=document.getElementById('profSettingsBtn');
     if(gear){ imp(gear,'display','none'); }
   }
+  try{
+    var st=document.createElement('style'); st.id='__cfV44css';
+    st.textContent='#profSettingsBtn{display:none!important}'+
+      '#sheetProfile .profhero,#sheetProfile #profBioBlock,#sheetProfile #profAchRow,#sheetProfile #profTabs{position:relative!important;z-index:2!important}'+
+      '#__cfMeMenu button:focus-visible{outline:2px solid #7c3aed;outline-offset:2px}'+
+      '@media (prefers-reduced-motion:reduce){#__cfMeMenu{transition:none!important}}';
+    (document.head||document.documentElement).appendChild(st);
+  }catch(e){}
   window.__cfDesign=design;
   design(); setTimeout(design,400); setTimeout(design,1200);
   document.addEventListener('click',function(){ setTimeout(design,350); },true);
@@ -437,15 +445,20 @@
     requestAnimationFrame(function(){ menu.style.opacity='1'; menu.style.transform='translateY(0)'; });
   }
   var bypass=false;
+  function myUid(){ try{ return (window.S&&S.prof&&S.prof.uid)||localStorage.getItem('md_authuid')||''; }catch(e){ return ''; } }
   function openProfileByExistingPath(){
-    bypass=true; try{ document.getElementById('mcAvatar').click(); }catch(e){}
-    setTimeout(function(){ bypass=false; design(); },60);
+    bypass=true;
+    var done=false;
+    try{ if(typeof window.openProfileCard==='function'){ window.openProfileCard(myUid()); done=true; } }catch(e){}
+    if(!done){ try{ document.getElementById('meAv').click(); }catch(e){} }
+    setTimeout(function(){ bypass=false; design(); },80);
+    setTimeout(design,400);
   }
   function goProfile(){ openProfileByExistingPath(); }
   function goSettings(){ openProfileByExistingPath(); setTimeout(function(){
       var g=document.getElementById('profSettingsBtn'); if(g) g.click(); },320); }
   document.addEventListener('click',function(e){
-    var t=e.target && e.target.closest ? e.target.closest('#mcAvatar') : null;
+    var t=e.target && e.target.closest ? (e.target.closest('#btnMe')||e.target.closest('#meAv')) : null;
     if(t && !bypass){ e.preventDefault(); e.stopPropagation();
       var r=t.getBoundingClientRect(); buildMenu(r.left+r.width/2, r.bottom+8); return; }
     if(menu && !(e.target.closest && e.target.closest('#__cfMeMenu'))) closeMenu();
