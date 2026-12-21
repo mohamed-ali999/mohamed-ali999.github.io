@@ -170,13 +170,12 @@
     a.onerror = function () {
       VB.audio = null;
       if (gen !== VB.gen) return;
-      /* لو الصوت العصبي فشل: جوجل، وبعدين صوت الجهاز */
-      if (/^gemini/.test(VB.engine)) { VB.engine = "azure:shakir"; playChunks(list, i, gen); return; }
-      if (/^azure/.test(VB.engine)) { VB.engine = "google"; playChunks(list, i, gen); return; }
-      speakDevice(list.slice(i).join(" "));
+      /* مفيش إعادة تشغيل ولا loop: بنقفل الصوت الحالي وخلاص */
+      VB.speaking = false;
+      pill();
     };
     var pr = a.play();
-    if (pr && pr.catch) pr.catch(function () { VB.audio = null; if (gen === VB.gen) speakDevice(list.slice(i).join(" ")); });
+    if (pr && pr.catch) pr.catch(function () { VB.audio = null; if (gen === VB.gen) { VB.speaking = false; pill(); } });
     VB.speaking = true; pill();
   }
   function playedBefore(key) {
@@ -200,6 +199,7 @@
     var key = String(id || (t.slice(0, 40) + "|" + t.length));
     if (VB.spoken[key] || playedBefore(key)) return;   /* نفس الرسالة متتقراش تاني أبدًا */
     if (!isLeader()) return;                            /* القائد بس هو اللي ينطق */
+    if (VB.speaking) return;                            /* فيه صوت شغال: مفيش تشغيل جديد */
     VB.spoken[key] = 1;
     markPlayed(key);
     var keys = Object.keys(VB.spoken);
@@ -352,7 +352,6 @@
         if (r && r.key) VB.seen[r.key] = 1;
       } catch (e) {}
     } catch (e) {}
-    speak(text, "btext:" + String(text).slice(0, 80));
   }
   function say(t) { try { A().toast(t); } catch (e) {} }
 
@@ -402,7 +401,8 @@
     VB.on = true;
     pill();
     var out = pickReply(text, whoName(m));
-    setTimeout(function () { speak(out); }, 120);
+    /* الرد بيتكتب في الشات — والنطق بيحصل من المستمع بس (مسار واحد) */
+    botSay(out);
   }
 
   /* ---------- متابعة الشات ---------- */
