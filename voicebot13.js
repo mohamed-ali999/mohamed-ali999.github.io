@@ -47,7 +47,10 @@
     try {
       while (VB.q.length && !VB.speaking && !VB.off) {
         var nx = VB.q.shift();
-        if (nx && nx.t && !VB.spoken[nx.k] && !playedBefore(nx.k)) { speak(nx.t, nx.k); break; }
+        if (nx && nx.t && !VB.spoken[nx.k] && !playedBefore(nx.k)) {
+          try { var raw = localStorage.getItem("md_vb_claim"); if (raw) { var o = JSON.parse(raw); if (o && o.k === nx.k) localStorage.removeItem("md_vb_claim"); } } catch (e) {}
+          speak(nx.t, nx.k); break;
+        }
       }
     } catch (e) {}
   }
@@ -253,12 +256,12 @@
     if (!t) return;
     var key = String(id || (t.slice(0, 40) + "|" + t.length));
     if (VB.spoken[key] || playedBefore(key)) return;   /* نفس الرسالة متتقراش تاني أبدًا */
-    if (!claim(key)) return;                            /* تاب تاني سبقنا على نفس الرسالة */
     if (VB.speaking) {                                  /* فيه صوت شغال: طابور بدل ما الرد يضيع */
       VB.q.push({ t: t, k: key });
       if (VB.q.length > 3) VB.q.shift();
       return;
     }
+    if (!claim(key)) return;                            /* تاب تاني سبقنا على نفس الرسالة */
     VB.spoken[key] = 1;
     markPlayed(key);
     var keys = Object.keys(VB.spoken);
@@ -665,7 +668,7 @@
     try {
       if (full && firstSpoken && full.length > firstSpoken.length + 8) {
         var rest = full.slice(full.indexOf(firstSpoken) + firstSpoken.length).trim();
-        if (rest && rest.length > 3) { botSay(rest); try { speak(rest, "rest:" + k1); } catch (e) {} }
+        if (rest && rest.length > 3) { var kr = botSay(rest); if (kr) VB.seen[kr] = 1; try { speak(rest, "rest:" + k1); } catch (e) {} }
       }
     } catch (e) {}
     VB.busy = false;
