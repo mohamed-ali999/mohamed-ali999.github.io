@@ -334,6 +334,12 @@
   function strip(el,keepBg){ if(!el) return; var bg=null;
     if(keepBg){ var bi=(el.style.backgroundImage||''); if(bi.indexOf('url(')===0) bg=bi; }
     el.removeAttribute('style'); if(bg) el.style.setProperty('background-image',bg,'important'); }
+  var GRAD='linear-gradient(160deg,#7c3aed 0%,#a855f7 55%,#c084fc 100%)';
+  function pinBg(top){ try{
+      var want = top.classList.contains('has-photo') ? 'none' : GRAD;
+      if((top.style.backgroundImage||'') !== want){ imp(top,'background-image',want); }
+      if((top.style.backgroundColor||'') !== 'transparent'){ imp(top,'background-color','transparent'); }
+    }catch(e){} }
   function design(){
     var top=document.getElementById('profTop'); if(!top) return;
     var sheet=document.getElementById('sheetProfile');
@@ -348,8 +354,9 @@
     imp(top,'min-height','318px'); imp(top,'overflow','hidden'); imp(top,'border-radius','0 0 22px 22px');
     var hasPhoto = !!(cov && /url\(/.test(cov.style.backgroundImage||''));
     try{ top.classList.toggle('has-photo', hasPhoto); }catch(e){}
-    if(hasPhoto){ imp(top,'background-image','none'); }
-    else { imp(top,'background-image','linear-gradient(160deg,#7c3aed 0%,#a855f7 55%,#c084fc 100%)'); imp(top,'background-color','transparent'); }
+    pinBg(top);
+    if(!top.__cfBgObs){ top.__cfBgObs=1;
+      try{ new MutationObserver(function(){ pinBg(top); }).observe(top,{attributes:true,attributeFilter:['style']}); }catch(e){} }
     if(cov){ imp(cov,'position','absolute'); imp(cov,'inset','0'); imp(cov,'width','100%'); imp(cov,'height','100%');
              imp(cov,'z-index','0'); if(!hasPhoto) imp(cov,'background-color','transparent'); }
     var sc=document.getElementById('__cfScrim');
