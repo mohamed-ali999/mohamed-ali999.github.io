@@ -1,4 +1,4 @@
-/* lock.js v2 — «حماية حسابك»: باسورد إضافي قبل الدخول للحساب.
+/* lock.js v3 — «حماية حسابك»: باسورد إضافي قبل الدخول للحساب.
    - الباسورد مش متخزن زي ما هو: SHA-256 مع salt عشوائي لكل مستخدم (Web Crypto).
    - التخزين: locks/<uid> = {salt, hash, enabled, lastOk} — قراءة وكتابة لصاحب الحساب بس (قواعد Firebase v36).
    - القفل بيظهر قبل الغرفة وقبل أي بيانات لو آخر دخول ناجح عدّى عليه أكتر من ساعة.
@@ -248,7 +248,7 @@
     if (switched) { S.released = false; S.lock = null; S.tries = 0; S.coolUntil = 0; }
     gate(true);
     var r = await readLock(user.uid);
-    if (!r.ok) { release(); return; }               /* مقدرتش أقرأ → مش هقفل حد بره */
+    if (!r.ok) { S.released = true; release(); return; }   /* مقدرتش أقرأ (قواعد لسه مترفعتش مثلًا) → مش هقفل حد بره ومش هفضل أعيد */
     var lk = r.val;
     if (!lk || !lk.enabled || !lk.hash || !lk.salt) { S.lock = null; S.released = true; release(); return; }
     S.lock = lk;
