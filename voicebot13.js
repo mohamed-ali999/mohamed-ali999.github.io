@@ -94,8 +94,8 @@
   function clampText(t) {
     /* للنطق: أول 120 حرف بس — الصوت بياخد وقت طويل كل ما الجملة تطول */
     t = String(t || "").replace(/\s+/g, " ").trim();
-    if (t.length <= 90) return t;
-    var c = t.slice(0, 90), k = Math.max(c.lastIndexOf(" "), c.lastIndexOf("،"), c.lastIndexOf("."), c.lastIndexOf("؟"));
+    if (t.length <= 80) return t;
+    var c = t.slice(0, 80), k = Math.max(c.lastIndexOf(" "), c.lastIndexOf("،"), c.lastIndexOf("."), c.lastIndexOf("؟"));
     return k > 60 ? c.slice(0, k) : c;
   }
   function quietOthers() {
@@ -250,7 +250,7 @@
     VB.busy = false;
     try { clearTimeout(VB.busyT); } catch (e) {}
     normalizeEngine();
-    if (VB.engine !== "device" && !/^v:/.test(VB.engine)) { playChunks(splitText(t, 90), 0, VB.gen); return; }
+    if (VB.engine !== "device" && !/^v:/.test(VB.engine)) { playChunks(splitText(t, 80), 0, VB.gen); return; }
     speakDevice(t);
   }
   /* ---------- احتياطي: صوت الجهاز ---------- */
@@ -520,12 +520,12 @@
       arr.push({ k: k, ts: Number(m.ts) || 0, who: String(m.uid || ""), name: String(m.name || ""), text: t });
     });
     arr.sort(function (a, b) { return a.ts - b.ts; });
-    return arr.slice(-(limit || 8));
+    return arr.slice(-(limit || 4));
   }
   async function askAI(q) {
     var proxy = aiProxy();
     if (!proxy) return { err: "no proxy" };
-    var hist = roomHistory(8), contents = [];
+    var hist = roomHistory(4), contents = [];
     hist.forEach(function (h) {
       var role = "user";
       var line = (h.name ? h.name + ": " : "") + h.text.slice(0, 150);
@@ -535,9 +535,9 @@
     });
     contents.push({ role: "user", parts: [{ text: q }] });
     var body = {
-      system_instruction: { parts: [{ text: "بوت شات مصري اسمه عواطلي. رد بالعامية المصرية، سطر واحد قصير (أقل من 100 حرف)، على موضوع آخر رسالة بالتحديد. ممنوع تكرر رد أو تقول انك نموذج لغوي." }] },
+      system_instruction: { parts: [{ text: "بوت شات مصري اسمه عواطلي. رد بالعامية المصرية في سطر واحد قصير جدًا على آخر رسالة. ممنوع تكرر رد." }] },
       contents: contents,
-      generationConfig: { temperature: 0.95, maxOutputTokens: 90, topP: 0.95 }
+      generationConfig: { temperature: 0.95, maxOutputTokens: 70, topP: 0.95 }
     };
     var ctrl = null, timer = 0, res = null;
     try {
