@@ -522,7 +522,7 @@
     arr.sort(function (a, b) { return a.ts - b.ts; });
     return arr.slice(-(limit || 4));
   }
-  async function askAI(q) {
+  async function askAI(q, short, ms) {
     var proxy = aiProxy();
     if (!proxy) return { err: "no proxy" };
     var hist = roomHistory(4), contents = [];
@@ -535,21 +535,23 @@
     });
     contents.push({ role: "user", parts: [{ text: q }] });
     var body = {
-      system_instruction: { parts: [{ text: "بوت شات مصري اسمه عواطلي. رد بالعامية المصرية في سطر واحد قصير جدًا على آخر رسالة. ممنوع تكرر رد." }] },
+      system_instruction: { parts: [{ text: short
+        ? "بوت مصري اسمه عواطلي. رد بكلمة أو سطر قصير جدًا بالعامية على آخر رسالة."
+        : "بوت شات مصري اسمه عواطلي. رد بالعامية المصرية في سطر واحد قصير جدًا على آخر رسالة. ممنوع تكرر رد." }] },
       contents: contents,
-      generationConfig: { temperature: 0.95, maxOutputTokens: 70, topP: 0.95 }
+      generationConfig: { temperature: 0.95, maxOutputTokens: short ? 40 : 70, topP: 0.95 }
     };
     var ctrl = null, timer = 0, res = null;
     try {
       ctrl = new AbortController();
-      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 22000);
+      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, ms || 4000);
       res = await fetch(proxy, {
         method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify({ model: AI_MODEL, body: body }), signal: ctrl.signal
       });
     } catch (e) {
       clearTimeout(timer);
-      return { err: "network" };
+      return { err: "timeout/net" };
     }
     clearTimeout(timer);
     if (!res.ok) return { err: "http " + res.status, status: res.status };
@@ -576,7 +578,11 @@
     VB.busy = true; pill();
     var q = String(text || "").trim() || "هاي";
     var r = null;
-    try { r = await askAI(q); } catch (e) { r = { err: "throw" }; }
+    try { r = await askAI(q, false, 4000); } catch (e) { r = { err: "throw" }; }
+    /* محاولة واحدة سريعة بس (بدون أي رد جاهز) — لو فشلت نسكت */
+    if (!r || !r.text) {
+      try { var r2 = await askAI(q, true, 3000); if (r2 && r2.text) r = r2; } catch (e) {}
+    }
     VB.busy = false;
     if (r && r.text) {
       if (r.text === VB.lastSay) { return; }       /* ممنوع نفس النص مرتين ورا بعض */
