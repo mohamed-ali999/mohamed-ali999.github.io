@@ -98,7 +98,7 @@
       rec.continuous = true;
       rec.interimResults = true;
       rec.maxAlternatives = 1;
-      rec.onstart = function () { R.running = true; R.mode = "speech"; paint(); };
+      rec.onstart = function () { R.running = true; R.mode = "speech"; R.fails = 0; paint(); };
       rec.onresult = function (ev) {
         var fin = "";
         for (var i = ev.resultIndex; i < ev.results.length; i++) {
@@ -113,7 +113,11 @@
         var e = String((ev && ev.error) || "");
         R.running = false; R.mode = "err:" + e; paint();
         if (/not-allowed|service-not-allowed/.test(e)) { LS.on = false; return; }
-        if (/audio-capture|network|aborted|no-speech/.test(e)) startRecorder();   /* بديل: ويسبر */
+        if (/no-speech|aborted/.test(e)) return;                 /* عادي: مش بنفتح مايك إضافي */
+        if (/audio-capture|network/.test(e)) {
+          R.fails = (R.fails || 0) + 1;
+          if (R.fails >= 2 && mySeat()) startRecorder();          /* بديل: ويسبر */
+        }
       };
       rec.onend = function () {
         R.running = false; paint();
@@ -179,12 +183,13 @@
       setTimeout(function () { flushRecorder(); }, 6000);
     } catch (e) { R.mode = "none"; paint(); }
   }
-  async function flushRecorder(noRestart) {
+  async function flushRecorder(noRestart, discard) {
     if (!R.media) return;
     var m = R.media, blob = null;
     try { blob = wavBlob(R.chunks, m.rate); } catch (e) {}
     try { m.sp.disconnect(); m.src.disconnect(); m.st.getTracks().forEach(function (t) { t.stop(); }); m.ctx.close(); } catch (e) {}
     R.media = null; R.chunks = [];
+    if (discard) return;
     if (!blob || blob.size < 9000) { if (!noRestart && LS.on && mySeat()) startRecorder(); return; }
     R.busy = true; paint();
     try {
@@ -199,7 +204,7 @@
   /* ---------- التزامن مع المايك ---------- */
   function hardStop() {
     stopSpeech();                       /* recognition.stop + abort دايمًا */
-    if (R.media) flushRecorder(true);   /* اقفل الـstream من غير إعادة تشغيل */
+    if (R.media) flushRecorder(true, true);   /* اقفل الـstream، ومن غير إرسال ولا إعادة تشغيل */
     R.mode = ""; R.mine = null; R.interim = "";
     var el = document.getElementById("lsPill");
     if (el) el.remove();

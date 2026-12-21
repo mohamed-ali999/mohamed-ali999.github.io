@@ -567,7 +567,7 @@
     try {
       if (!VB.on || VB.hold || VB.speaking || VB.busy) { IDLE = 0; return; }
       if (!IDLE) { IDLE = Date.now(); return; }
-      if (Date.now() - IDLE > 2000) { IDLE = 0; deactivate(true); }
+      if (Date.now() - IDLE > 1200) { IDLE = 0; deactivate(true); }
     } catch (e) {}
   }, 700);
   /* heartbeat للقفل كل 5 ثواني */
