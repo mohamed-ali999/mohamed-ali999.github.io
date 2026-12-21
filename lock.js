@@ -1,4 +1,4 @@
-/* lock.js v4 — «حماية حسابك»: باسورد إضافي قبل الدخول للحساب.
+/* lock.js v5 — «حماية حسابك»: باسورد إضافي قبل الدخول للحساب.
    - الباسورد مش متخزن زي ما هو: SHA-256 مع salt عشوائي لكل مستخدم (Web Crypto).
    - التخزين: locks/<uid> = {salt, hash, enabled, lastOk} — قراءة وكتابة لصاحب الحساب بس (قواعد Firebase v36).
    - القفل بيظهر قبل الغرفة وقبل أي بيانات لو آخر دخول ناجح عدّى عليه أكتر من ساعة.
@@ -291,7 +291,7 @@
     w.innerHTML =
       '<div class="acard-h">حماية حسابك<span id="setLockState">—</span></div>' +
       '<div class="acard-b">' +
-        '<div class="hint" style="margin-bottom:8px">باسورد إضافي بيتطلب قبل دخول حسابك لو آخر دخول عدّى عليه أكتر من ساعة. الباسورد مش متخزن زي ما هو.</div>' +
+        '<div class="hint" style="margin-bottom:8px">باسورد إضافي بيتطلب قبل دخول حسابك. الباسورد مش متخزن زي ما هو.</div>' +
         '<div id="setLockOffBox">' +
           '<label class="tiny" for="setLkP1">باسورد الحماية (6 أحرف على الأقل)</label>' +
           '<input id="setLkP1" class="field" type="password" dir="ltr" autocomplete="new-password" placeholder="••••••">' +
