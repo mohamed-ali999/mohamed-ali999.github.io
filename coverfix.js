@@ -130,6 +130,14 @@
     "#sheetDM .m .bub,#sheetDmList .m .bub{width:fit-content!important;max-width:78%!important;min-width:0!important;word-break:break-word!important;overflow-wrap:anywhere!important;white-space:pre-wrap!important;transition:none!important;animation:none!important;transform:none!important}",
     "#sheetDM .m .bub *,#sheetDmList .m .bub *{transition:none!important;animation:none!important}",
     "#sheetDM .m,#sheetDmList .m{transition:none!important;animation:none!important}",
+    /* v35: في الثيم الفاتح — البروفايل أبيض زي باقي الموقع (مفيش بلوك غامق) */
+    'html[data-theme="light"] #sheetProfile,html[data-theme="light"] #sheetProfile .panel,html[data-theme="light"] #sheetProfile .panel.md-c2bg{background:#ffffff!important;background-image:none!important;color:#1a1330!important}',
+    'html[data-theme="light"] #sheetProfile .kv,html[data-theme="light"] #sheetProfile .adminsec,html[data-theme="light"] #sheetProfile .prow{background:transparent!important;color:#1a1330!important;border-color:rgba(23,20,35,.12)!important}',
+    'html[data-theme="light"] #sheetProfile .kv b,html[data-theme="light"] #sheetProfile .kv span,html[data-theme="light"] #sheetProfile .adminsec label,html[data-theme="light"] #sheetProfile .sec h4{color:#1a1330!important;-webkit-text-fill-color:#1a1330!important;text-shadow:none!important}',
+    'html[data-theme="light"] #sheetProfile #profTabs{background:#ffffff!important;border-color:rgba(23,20,35,.10)!important}',
+    'html[data-theme="light"] #sheetProfile #profTabs *{color:#1a1330!important;-webkit-text-fill-color:#1a1330!important;text-shadow:none!important}',
+    'html[data-theme="light"] #sheetProfile #profTabs .ptab.on,html[data-theme="light"] #sheetProfile #profTabs .on{background:rgba(139,92,246,.16)!important;color:#5b21b6!important}',
+    'html[data-theme="light"] #sheetProfile .phead .x svg{stroke:#1a1330!important;color:#1a1330!important;filter:none!important}',
     /* v28: شريط التابات الحقيقي (divs جوه #profTabs) فوق آخر صورة المحتوى — مفيش أي شريط أبيض */
     "html[data-th] #sheetProfile .panel.glass,html[data-theme] #sheetProfile .panel.glass,html #sheetProfile .panel.glass,#sheetProfile .panel.glass,#sheetProfile .panel{background:#171423!important;background-image:none!important;background-color:#171423!important}",
     "#sheetProfile #profTabs{margin:-46px 0 0!important;height:46px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:22px!important;position:relative!important;z-index:6!important;background:linear-gradient(180deg,rgba(23,20,35,0) 0%,rgba(23,20,35,.55) 45%,rgba(23,20,35,.94) 100%)!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0 12px!important;overflow:visible!important}",
