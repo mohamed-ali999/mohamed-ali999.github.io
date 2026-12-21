@@ -8,9 +8,8 @@
     "#sheetProfile .panel.glass,#sheetProfile .panel{width:100vw!important;max-width:100vw!important;margin:0!important;border-radius:0!important;",
     "border:0!important;padding:0!important;box-shadow:none!important;background:#171423!important;max-height:100vh!important;overflow-x:hidden!important}",
     "html[data-theme=\"light\"] #sheetProfile{background:rgba(20,14,40,.35)!important}",
-    "html[data-theme=\"light\"] #sheetProfile .panel{background:#f4f1fb!important}",
-    "html[data-th] #sheetProfile .panel{background:var(--th-bar)!important}",
-    "html[data-th=\"light\"] #sheetProfile .panel{background:#f4f1fb!important}",
+    "html[data-theme=\"light\"] #sheetProfile .panel.glass,html[data-th=\"light\"] #sheetProfile .panel.glass{background:#f4f1fb!important;background-image:none!important}",
+    "html[data-th] #sheetProfile .panel.glass{background:var(--th-bar)!important}",
     /* أيقونات شريط الملف الشخصي: واضحة على أي خلفية */
     "#sheetProfile .phead .x{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.32)!important;",
     "border-radius:12px!important;opacity:1!important;visibility:visible!important;-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important}",
