@@ -11,7 +11,7 @@
   }
   var BOT_UID = "bot_voice";
   /* عنوان Worker الصوت (جيمناي). بيتقرأ من settings.ttsProxy ولو مش موجود يستخدم الثابت ده */
-  var TTS_PROXY = "";
+  var TTS_PROXY = "https://mafia-tts.max62076207.workers.dev";
   var VB = { on: false, seat: null, room: null, seen: {}, lastAct: 0, speaking: false, off: false, guard: 0, based: 0, wowEnabled: false, audio: null, queue: 0 };
   try { VB.engine = localStorage.getItem("md_vb_engine") || "auto"; } catch (e) { VB.engine = "auto"; }
   function normalizeEngine() {
