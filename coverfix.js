@@ -20,10 +20,10 @@
     "html[data-theme=\"light\"] #sheetProfile #profTop .profhero,html[data-th] #sheetProfile #profTop .profhero{",
     "background:transparent!important;background-image:none!important;background-color:transparent!important}",
     "#sheetProfile #profTop .profhero::before{content:\"\"!important;position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:0!important;z-index:-1!important;",
-    "pointer-events:none!important;background:linear-gradient(180deg,rgba(8,5,16,.05) 0%,rgba(8,5,16,.30) 40%,rgba(8,5,16,.58) 100%)!important}",
+    "pointer-events:none!important;background:linear-gradient(180deg,rgba(8,5,16,.02) 0%,rgba(8,5,16,.18) 40%,rgba(8,5,16,.42) 100%)!important}",
     "#sheetProfile #profTop .profhero>*{position:relative!important;z-index:1!important}",
     "html[data-theme=\"light\"] #sheetProfile #profTop .profhero::before,html[data-th] #sheetProfile #profTop .profhero::before{",
-    "content:\"\"!important;background:linear-gradient(180deg,rgba(8,5,16,.05) 0%,rgba(8,5,16,.32) 42%,rgba(8,5,16,.58) 100%)!important;opacity:1!important;display:block!important}",
+    "content:\"\"!important;background:linear-gradient(180deg,rgba(8,5,16,.02) 0%,rgba(8,5,16,.18) 40%,rgba(8,5,16,.42) 100%)!important;opacity:1!important;display:block!important}",
     "html[data-theme=\"light\"] #sheetProfile #profTop .profhero::after,html[data-th] #sheetProfile #profTop .profhero::after{display:none!important;background:none!important}",
     /* نص أبيض مقروء فوق الغلاف (أو فوق الخلفية الغامقة لو مفيش غلاف) */
     "#sheetProfile #profTop.md-hascover #profName,#sheetProfile #profTop.md-nocover #profName{",
@@ -43,6 +43,9 @@
     "#sheetProfile #profTop #profCover #coverBtn{left:10px!important;right:auto!important}",
     "#sheetProfile #profTop #profCover #cover2Btn{right:10px!important;left:auto!important}",
     /* الأفاتار: حلقة خفيفة بدل الهالة البيضاء */
+    "#sheetProfile #profTop.md-hascover #profLevelBtn,#sheetProfile #profTop.md-hascover #profShopBtn{",
+    "background:rgba(255,255,255,.16)!important;color:#fff!important;border:1px solid rgba(255,255,255,.38)!important;",
+    "-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important;text-shadow:0 1px 3px rgba(0,0,0,.6)!important}",
     "#sheetProfile #profTop #profAvatar{margin-top:0!important;position:relative!important;z-index:4!important;",
     "border:2px solid rgba(255,255,255,.38)!important;box-shadow:0 10px 22px rgba(0,0,0,.5)!important}",
     /* صورة المحتوى تحت التابات بعرض كامل بدون فراغ أبيض */
