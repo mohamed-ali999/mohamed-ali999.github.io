@@ -361,10 +361,8 @@
         uid: BOT_UID, name: botName(), role: "bot", color: "#8b5cf6",
         type: "sys", bot: 1, vb: 1, text: String(text).slice(0, 300), ts: F.nowTs()
       });
-      /* بنعلّمه مقروء عشان tick مايقراهوش تاني — البوت بيتكلم مرة واحدة بس */
-      try {
-        if (r && r.key) VB.seen[r.key] = 1;
-      } catch (e) {}
+      /* مهم: منعلّمش الرسالة «مقروءة» هنا — الـtick هو اللي بيشوفها ويشغّل الصوت،
+         والـdedupe بالـmessage id بيمنع أي قراءة تانية لنفس الرسالة */
     } catch (e) {}
   }
   function say(t) { try { A().toast(t); } catch (e) {} }
@@ -459,8 +457,9 @@
     });
     contents.push({ role: "user", parts: [{ text: q }] });
     var body = {
+      system_instruction: { parts: [{ text: "انت «عواطلي باشا»، بوت غرفة شات مصري. اتكلم بالعامية المصرية وبطبيعة. ردودك قصيرة جدًا (سطر أو سطرين، أقل من 200 حرف) لأنها بتتقرا بصوت. جاوب على آخر رسالة بالتحديد، ومتكررش نفس الرد، ومتقولش انك نموذج لغوي أو مساعد افتراضي." }] },
       contents: contents,
-      generationConfig: { temperature: 0.95, maxOutputTokens: 200, topP: 0.95 }
+      generationConfig: { temperature: 0.95, maxOutputTokens: 120, topP: 0.95 }
     };
     var ctrl = null, timer = 0, res = null;
     try {
@@ -546,8 +545,11 @@
         var atMe = /^(يا\s+)?عواطلي(\s|$)/.test(low) || low === "عواطلي";
         if (atMe) {
           var rest = low.replace(/^(يا\s+)?عواطلي\s*/, "").trim();
-          if (/انزل|نزل|قوم|اطلع برة|اطلع بره/.test(rest)) { deactivate(); return; }
-          if (/اطلع|طلع|على المايك|عالمايك|المايك/.test(rest)) { activate(); return; }
+          /* أمر صريح بس: جملة قصيرة تبدأ بفعل الطلوع/النزول — أي سؤال فيه «اطلع» مش أمر */
+          var isAsk = /(مين|ليه|ليش|ازاي|إزاي|قالك|قالت|مش|هل|هو|هي|\?|؟)/.test(rest);
+          var shortCmd = rest.length <= 26 && !isAsk;
+          if (shortCmd && /^(انزل|نزل|انزل من|قوم|اطلع برة|اطلع بره)/.test(rest)) { deactivate(); return; }
+          if (shortCmd && /^(اطلع|طلع|تعالى|يلا اطلع|يلا طلع)/.test(rest)) { activate(); return; }
           replyVoice(rest || "هاي", m); return;
         }
         /* جاهز ومقفول: «بوت دبل واو» — محمد لسه بيأكد المعنى، بنشغّله لما يقول */
