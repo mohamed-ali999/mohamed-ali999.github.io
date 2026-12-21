@@ -10,7 +10,7 @@
     return String(st.botName || "").trim() || "عواطلي باشا (بوت)";
   }
   var BOT_UID = "bot_voice";
-  var VB = { on: false, seat: null, room: null, seen: {}, lastAct: 0, speaking: false, off: false };
+  var VB = { on: false, seat: null, room: null, seen: {}, lastAct: 0, speaking: false, off: false, guard: 0 };
   try { VB.off = localStorage.getItem("md_vb_off") === "1"; } catch (e) {}
 
   /* ---------- الصوت ---------- */
@@ -63,6 +63,11 @@
       u.onerror = function () { VB.speaking = false; pill(); };
       window.speechSynthesis.speak(u);
       VB.speaking = true; pill();
+      /* شبكة أمان: بعض الأجهزة ما فيهاش أصوات عربية أو onend مبيوصلش */
+      clearTimeout(VB.guard);
+      var est = Math.min(25000, 1500 + t.length * 90);
+      if (!(window.speechSynthesis.getVoices() || []).length) est = 2500;
+      VB.guard = setTimeout(function () { VB.speaking = false; pill(); }, est);
     } catch (e) {}
   }
   function stopSpeech() {
@@ -78,7 +83,7 @@
     if (!el) {
       el = document.createElement("div");
       el.id = "vbPill";
-      el.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:74px;z-index:58;display:flex;align-items:center;gap:6px;" +
+      el.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:128px;z-index:58;display:flex;align-items:center;gap:6px;" +
         "background:rgba(23,20,35,.92);color:#fff;border:1px solid rgba(124,58,237,.55);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800;max-width:92vw";
       document.body.appendChild(el);
     }
