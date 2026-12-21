@@ -94,8 +94,8 @@
   function clampText(t) {
     /* للنطق: أول 120 حرف بس — الصوت بياخد وقت طويل كل ما الجملة تطول */
     t = String(t || "").replace(/\s+/g, " ").trim();
-    if (t.length <= 120) return t;
-    var c = t.slice(0, 120), k = Math.max(c.lastIndexOf(" "), c.lastIndexOf("،"), c.lastIndexOf("."), c.lastIndexOf("؟"));
+    if (t.length <= 90) return t;
+    var c = t.slice(0, 90), k = Math.max(c.lastIndexOf(" "), c.lastIndexOf("،"), c.lastIndexOf("."), c.lastIndexOf("؟"));
     return k > 60 ? c.slice(0, k) : c;
   }
   function quietOthers() {
@@ -250,7 +250,7 @@
     VB.busy = false;
     try { clearTimeout(VB.busyT); } catch (e) {}
     normalizeEngine();
-    if (VB.engine !== "device" && !/^v:/.test(VB.engine)) { playChunks(splitText(t, 120), 0, VB.gen); return; }
+    if (VB.engine !== "device" && !/^v:/.test(VB.engine)) { playChunks(splitText(t, 90), 0, VB.gen); return; }
     speakDevice(t);
   }
   /* ---------- احتياطي: صوت الجهاز ---------- */
@@ -307,8 +307,8 @@
   /* ---------- شريط صغير فوق الشيتات (z-index 58) ---------- */
   function pill() {
     var el = document.getElementById("vbPill");
-    /* مفيش مستطيل أسود: أيقونة إيقاف صغيرة جدًا وشفافة، وبتظهر بس وقت الكلام */
-    if (!VB.speaking) { if (el) el.remove(); return; }
+    /* مفيش مستطيل أسود: أيقونة صغيرة شفافة — «بجهز الصوت…» وقت التحضير، ⏹ وقت الكلام */
+    if (!VB.speaking && !VB.busy) { if (el) el.remove(); return; }
     if (!el) {
       el = document.createElement("div");
       el.id = "vbPill";
@@ -316,6 +316,13 @@
       document.body.appendChild(el);
     }
     el.textContent = "";
+    if (VB.busy && !VB.speaking) {
+      var w = document.createElement("span");
+      w.textContent = "🎙️ بجهز الصوت…";
+      w.style.cssText = "background:rgba(23,20,35,.72);color:#e9d5ff;border:1px solid rgba(167,139,250,.5);border-radius:999px;padding:5px 10px;font-size:11px;font-family:inherit";
+      el.appendChild(w);
+      return;
+    }
     var b = document.createElement("button");
     b.type = "button"; b.textContent = "⏹";
     b.title = "إيقاف صوت البوت";
@@ -426,14 +433,14 @@
   /* ---------- رسائل البوت ---------- */
   function botSay(text) {
     var st = S(), room = st.room, F = A();
-    if (!room || !F) return;
+    if (!room || !F) return "";
     try {
       var r = F.push(F.dbRef("rooms/" + room + "/messages"), {
         uid: BOT_UID, name: botName(), role: "bot", color: "#8b5cf6",
         type: "sys", bot: 1, vb: 1, text: String(text).slice(0, 300), ts: F.nowTs()
       });
-      /* مهم: منعلّمش الرسالة «مقروءة» هنا — الـtick هو اللي بيشوفها ويشغّل الصوت،
-         والـdedupe بالـmessage id بيمنع أي قراءة تانية لنفس الرسالة */
+      /* منعلّمش الرسالة «مقروءة» هنا — بنرجع المفتاح عشان ننطق فورًا من غير انتظار الـtick */
+      try { return (r && r.key) || ""; } catch (e) { return ""; }
     } catch (e) {}
   }
   function say(t) { try { A().toast(t); } catch (e) {} }
@@ -566,7 +573,7 @@
     if (!VB.seat) await takeSeat();
     VB.hold = false;
     pill();
-    VB.busy = true;
+    VB.busy = true; pill();
     var q = String(text || "").trim() || "هاي";
     var r = null;
     try { r = await askAI(q); } catch (e) { r = { err: "throw" }; }
@@ -574,7 +581,9 @@
     if (r && r.text) {
       if (r.text === VB.lastSay) { return; }       /* ممنوع نفس النص مرتين ورا بعض */
       VB.lastSay = r.text;
-      botSay(r.text);
+      var kk = botSay(r.text);
+      /* نطق فورًا (من غير انتظار tick 1.2s) — وبنعلّمه مقروء للـtick */
+      try { if (kk) { VB.seen[kk] = 1; speak(r.text, "msg:" + kk); } } catch (e) {}
       /* مهم: نمسك المقعد لحد ما الصوت يبدأ — وإلا البوت ينزل قبل ما ينطق */
       VB.busy = true;
       clearTimeout(VB.busyT);
