@@ -10,21 +10,47 @@
     return String(st.botName || "").trim() || "عواطلي باشا (بوت)";
   }
   var BOT_UID = "bot_voice";
-  var VB = { on: false, seat: null, room: null, seen: {}, lastAct: 0, speaking: false, off: false, guard: 0, based: 0 };
+  var VB = { on: false, seat: null, room: null, seen: {}, lastAct: 0, speaking: false, off: false, guard: 0, based: 0, wowEnabled: false };
   try { VB.off = localStorage.getItem("md_vb_off") === "1"; } catch (e) {}
 
   /* ---------- الصوت ---------- */
-  function arVoice() {
+  /* ---------- اختيار أحسن صوت عربي ---------- */
+  var BAD_VOICE = /(compact|robot|espeak|pico|festival|sam\b|albert|zarvox|trinoids|whisper|bells|bubbles|cellos|wobble|boing|jester|organ|superstar)/i;
+  var GOOD_NAME = /(google|majed|maged|majid|laila|layla|sana|hoda|naayf|zeina|maged|hala|amina|amany|shakir|mounir|natural|neural|premium|enhanced)/i;
+  function arVoices() {
+    var out = [];
     try {
       var vs = window.speechSynthesis.getVoices() || [];
-      var eg = null, any = null;
       for (var i = 0; i < vs.length; i++) {
-        var l = String(vs[i].lang || "");
-        if (/^ar[-_]?eg/i.test(l) && !eg) eg = vs[i];
-        if (/^ar/i.test(l) && !any) any = vs[i];
+        var v = vs[i], l = String(v.lang || "");
+        if (!/^ar/i.test(l)) continue;
+        if (BAD_VOICE.test(String(v.name || ""))) continue;
+        out.push(v);
       }
-      return eg || any || null;
-    } catch (e) { return null; }
+    } catch (e) {}
+    /* الترتيب: ar-EG الأول، بعدين ar-SA، بعدين أي عربي — وجوه كل مجموعة أسماء الأصوات الطبيعية الأول */
+    function score(v) {
+      var l = String(v.lang || "").toLowerCase(), n = String(v.name || "");
+      var sc = 0;
+      if (/^ar[-_]?eg/.test(l)) sc += 40;
+      else if (/^ar[-_]?sa/.test(l)) sc += 30;
+      else sc += 10;
+      if (GOOD_NAME.test(n)) sc += 12;
+      if (/google/i.test(n)) sc += 8;
+      if (/network|online|remote/i.test(n)) sc += 4;
+      if (/local/i.test(n)) sc -= 2;
+      return sc;
+    }
+    out.sort(function (a, b) { return score(b) - score(a); });
+    return out;
+  }
+  function savedVoiceName() { try { return localStorage.getItem("md_vb_voice") || ""; } catch (e) { return ""; } }
+  function arVoice() {
+    var list = arVoices();
+    if (!list.length) return null;
+    var want = savedVoiceName();
+    if (want) for (var i = 0; i < list.length; i++) if (String(list[i].name) === want) return list[i];
+    return list[0];
   }
   function clampText(t) {
     t = String(t || "").replace(/\s+/g, " ").trim();
@@ -57,7 +83,8 @@
       var v = arVoice();
       if (v) u.voice = v;
       u.lang = (v && v.lang) || "ar-EG";
-      u.rate = 1; u.pitch = 1; u.volume = 1;
+      /* أقرب لصوت إنسان: سرعة أهدى شوية ونبرة طبيعية */
+      u.rate = 0.96; u.pitch = 1.02; u.volume = 1;
       u.onstart = function () { VB.speaking = true; pill(); };
       u.onend = function () { VB.speaking = false; pill(); };
       u.onerror = function () { VB.speaking = false; pill(); };
@@ -107,6 +134,31 @@
       pill();
     };
     el.appendChild(m);
+    /* اختيار الصوت: بيدور على الأصوات العربية المتاحة على الجهاز */
+    try {
+      var vs = arVoices();
+      if (vs.length > 1) {
+        var cur = arVoice(), idx = 0;
+        for (var q = 0; q < vs.length; q++) if (cur && vs[q].name === cur.name) idx = q;
+        var vb2 = document.createElement("button");
+        vb2.type = "button";
+        vb2.textContent = "🔉 " + String((cur && cur.name) || "صوت").slice(0, 10) + " (" + (idx + 1) + "/" + vs.length + ")";
+        vb2.title = "غيّر صوت البوت";
+        vb2.style.cssText = "background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;height:26px;padding:0 8px;font-size:11px;line-height:1;max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
+        vb2.onclick = function (ev) {
+          ev.stopPropagation();
+          var list = arVoices(); if (!list.length) return;
+          var now = arVoice(), k = 0;
+          for (var z = 0; z < list.length; z++) if (now && list[z].name === now.name) k = z;
+          var next = list[(k + 1) % list.length];
+          try { localStorage.setItem("md_vb_voice", String(next.name)); } catch (e) {}
+          stopSpeech();
+          speak("أهلاً بيك، ده صوتي الجديد");
+          setTimeout(pill, 60);
+        };
+        el.appendChild(vb2);
+      }
+    } catch (e) {}
   }
 
   /* ---------- مايك ---------- */
@@ -126,12 +178,30 @@
     var seats = micSeats(), free = null;
     for (var i = 0; i < seats.length; i++) if (!seats[i].who) { free = seats[i].seat; break; }
     if (!free) { say("المايكات مليانة"); return false; }
-    var ok = false;
-    try {
-      ok = await F.dbSet("mics/" + room + "/" + free, { uid: BOT_UID, name: botName(), ts: F.nowTs(), bot: 1 });
-    } catch (e) { ok = false; }
-    if (ok) VB.seat = free;
-    return ok;
+    /* بنحاول كذا مرة — أول ثانية بعد ما العضو يكتب ممكن القواعد/الاتصال يكونوا لسه */
+    for (var attempt = 0; attempt < 3; attempt++) {
+      var ok = false;
+      try {
+        ok = await F.dbSet("mics/" + room + "/" + free, { uid: BOT_UID, name: botName(), ts: F.nowTs(), bot: 1 });
+      } catch (e) { ok = false; }
+      if (ok) { VB.seat = free; VB.room = room; return true; }
+      await new Promise(function (r) { setTimeout(r, 700); });
+    }
+    return false;
+  }
+  /* لو حد واخد المقعد من البوت أو المقعد اتمسح: البوت يرجّع ياخده لوحده (من غير ما ينزل) */
+  async function keepSeat() {
+    if (!VB.on) return;
+    var st = S(), room = st.room;
+    if (!room) return;
+    if (VB.seat) {
+      var m = (st.mics && st.mics[room]) || {};
+      var who = m[VB.seat] || null;
+      if (who && String(who.uid || "") === BOT_UID) return;
+      VB.seat = null;
+    }
+    await takeSeat();
+    pill();
   }
   async function dropSeat() {
     if (!VB.seat || !VB.room) { VB.seat = null; return; }
@@ -184,7 +254,13 @@
         Object.keys(ms).forEach(function (k) { VB.seen[k] = 1; });
         return;
       }
-      if (VB.room && VB.room !== room) { VB.on = false; VB.seat = null; stopSpeech(); }
+      if (VB.room && VB.room !== room) {
+        /* اتنقل لغرفة تانية: نسيب مقعد الغرفة القديمة ونقعد في الجديدة — من غير ما البوت ينزل */
+        var oldRoom = VB.room, oldSeat = VB.seat;
+        VB.room = room; VB.seat = null;
+        if (oldSeat) { try { A().dbSet("mics/" + oldRoom + "/" + oldSeat, null); } catch (e) {} }
+        if (VB.on) setTimeout(keepSeat, 400);
+      }
       Object.keys(ms).forEach(function (k) {
         var m = ms[k] || {};
         if (VB.seen[k]) return;
@@ -196,13 +272,16 @@
         var low = t.replace(/[!؟.,،]/g, "").trim();
         if (/^(بوت|البوت|يا بوت)$/.test(low) || /(^|\s)بوت(\s|$)/.test(low)) { activate(); return; }
         if (/^(انزل|انزل من المايك|انزل يا بوت)$/.test(low)) { deactivate(); return; }
+        /* جاهز ومقفول: «بوت دبل واو» — محمد لسه بيأكد المعنى، بنشغّله لما يقول */
+        if (VB.wowEnabled && /^بوت\s+دبل\s*واو$/.test(low)) { botSay("دبل واو 🔥"); return; }
       });
     } catch (e) {}
   }
   setInterval(tick, 1200);
+  setInterval(function () { if (VB.on) keepSeat(); }, 6000);
 
   /* أي صوت تاني يشتغل يوقف كلام البوت */
   document.addEventListener("play", function () { try { window.speechSynthesis && window.speechSynthesis.cancel(); VB.speaking = false; pill(); } catch (e) {} }, true);
   try { if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = function () { arVoice(); }; } catch (e) {}
-  window.__voicebot = { activate: activate, deactivate: deactivate, speak: speak, stop: stopSpeech, state: function () { return { on: VB.on, seat: VB.seat, speaking: VB.speaking, off: VB.off }; } };
+  window.__voicebot = { activate: activate, deactivate: deactivate, speak: speak, stop: stopSpeech, voices: arVoices, seat: takeSeat, state: function () { return { on: VB.on, seat: VB.seat, speaking: VB.speaking, off: VB.off, voice: (arVoice() || {}).name || null }; } };
 })();
