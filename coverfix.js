@@ -337,7 +337,7 @@
   function design(){
     var top=document.getElementById('profTop'); if(!top) return;
     var sheet=document.getElementById('sheetProfile');
-    if(sheet && sheet.offsetParent===null) return;
+    if(sheet && getComputedStyle(sheet).display==='none') return;
     var cov=document.getElementById('profCover'), hero=top.querySelector('.profhero'),
         tabs=document.getElementById('profTabs'), head=document.querySelector('#sheetProfile .phead');
     strip(cov,true); strip(hero); strip(tabs); strip(head);
