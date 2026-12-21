@@ -202,6 +202,9 @@
       }, 400);
     });
     VB.speaking = true; pill();
+    /* شبكة أمان: لو onended ماجاش (ملف تالف/متصفح) منسيبش البوت مقفول للأبد */
+    clearTimeout(VB.safeT);
+    VB.safeT = setTimeout(function () { if (gen === VB.gen && VB.speaking) { VB.speaking = false; VB.audio = null; pill(); } }, 45000);
   }
   function playedBefore(key) {
     try {
