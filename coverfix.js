@@ -18,7 +18,8 @@
     "html[data-theme=\"light\"] #sheetProfile #profTop .profhero,html[data-th] #sheetProfile #profTop .profhero{",
     "background:transparent!important;background-image:none!important;background-color:transparent!important}",
     "#sheetProfile #profTop .profhero::before{content:\"\"!important;position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:0!important;z-index:-1!important;",
-    "pointer-events:none!important;background:linear-gradient(180deg,rgba(8,5,16,.08) 0%,rgba(8,5,16,.40) 38%,rgba(8,5,16,.74) 100%)!important}",
+    "pointer-events:none!important;background:linear-gradient(180deg,rgba(8,5,16,.05) 0%,rgba(8,5,16,.30) 40%,rgba(8,5,16,.58) 100%)!important}",
+    "#sheetProfile #profTop .profhero>*{position:relative!important;z-index:1!important}",
     /* نص أبيض مقروء فوق الغلاف (أو فوق الخلفية الغامقة لو مفيش غلاف) */
     "#sheetProfile #profTop.md-hascover #profName,#sheetProfile #profTop.md-nocover #profName,",
     "#sheetProfile #profTop.md-hascover #profRoleBig,#sheetProfile #profTop.md-nocover #profRoleBig,",
