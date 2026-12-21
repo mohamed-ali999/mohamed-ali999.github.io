@@ -34,8 +34,8 @@
     "border-radius:18px 18px 0 0!important;overflow:hidden!important;padding:0!important;background:none!important;background-image:none!important;background-color:transparent!important;z-index:0!important}",
     "#sheetProfile #profCover #mdCoverImg{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;object-fit:cover!important;",
     "object-position:center center!important;display:block!important;z-index:0!important;pointer-events:none!important}",
-    /* مفيش غلاف: خلفية غامقة من الثيم مش أبيض */
-    "#sheetProfile #profTop.md-nocover #profCover{background-image:linear-gradient(160deg,#241f38 0%,#3b2a63 58%,#241f38 100%)!important}",
+    /* مفيش صور خالص: خلفية الثيم بس، مفيش أي صورة أو تدرّج افتراضي */
+    "#sheetProfile #profTop.md-nocover #profCover{background-image:none!important;background-color:transparent!important}",
     /* الهيرو فوق الصورة */
     "#sheetProfile #profTop .profhero{position:relative!important;z-index:2!important;margin-top:0!important;padding-top:14px!important;",
     "background:transparent!important;background-image:none!important;background-color:transparent!important}",
@@ -56,6 +56,18 @@
     "#sheetProfile #profTop.md-hascover #profXpLabel,#sheetProfile #profTop.md-nocover #profXpLabel,",
     "#sheetProfile #profTop.md-hascover #profStatusLine,#sheetProfile #profTop.md-nocover #profStatusLine,",
     "#sheetProfile #profTop.md-hascover #profVerify{color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.6)!important}",
+    /* مفيش غلاف: النص بلون الثيم (أبيض في الدارك، غامق في الفاتح) */
+    "html[data-theme=\"light\"] #sheetProfile #profTop.md-nocover #profName,html[data-th=\"light\"] #sheetProfile #profTop.md-nocover #profName{",
+    "-webkit-text-fill-color:#171423!important;color:#171423!important;text-shadow:none!important}",
+    "html[data-theme=\"light\"] #sheetProfile #profTop.md-nocover #profRoleBig,html[data-th=\"light\"] #sheetProfile #profTop.md-nocover #profRoleBig,",
+    "html[data-theme=\"light\"] #sheetProfile #profTop.md-nocover #profUser,html[data-th=\"light\"] #sheetProfile #profTop.md-nocover #profUser,",
+    "html[data-theme=\"light\"] #sheetProfile #profTop.md-nocover #profXpLabel,html[data-th=\"light\"] #sheetProfile #profTop.md-nocover #profXpLabel,",
+    "html[data-theme=\"light\"] #sheetProfile #profTop.md-nocover #profLevelChip,html[data-th=\"light\"] #sheetProfile #profTop.md-nocover #profLevelChip,",
+    "html[data-theme=\"light\"] #sheetProfile #profTop.md-nocover #profTabs button,html[data-th=\"light\"] #sheetProfile #profTop.md-nocover #profTabs button{",
+    "color:#171423!important;-webkit-text-fill-color:#171423!important;text-shadow:none!important}",
+    "html[data-theme=\"light\"] #sheetProfile #profTop.md-nocover #profTabs button svg,html[data-th=\"light\"] #sheetProfile #profTop.md-nocover #profTabs button svg{",
+    "stroke:#171423!important;filter:none!important}",
+    "html[data-theme=\"light\"] #sheetProfile #profTop.md-nocover .profbar,html[data-th=\"light\"] #sheetProfile #profTop.md-nocover .profbar{background:rgba(23,20,35,.16)!important}",
     /* الزرارين عايمين فوق الصورة */
     "#sheetProfile #profTop #profCover .covbtn,#sheetProfile #profTop #profCover .covbtn2{position:absolute!important;top:10px!important;width:auto!important;max-width:46%!important;",
     "height:30px!important;line-height:28px!important;padding:0 12px!important;margin:0!important;font-size:11px!important;font-weight:800!important;border-radius:999px!important;",
@@ -82,7 +94,8 @@
     /* صورة المحتوى تحت التابات بعرض كامل بدون فراغ أبيض */
     "#sheetProfile #mdCover2{margin:0!important;border-radius:0!important;width:100%!important;display:block!important;line-height:0!important;",
     "background:none!important;background-image:none!important;box-shadow:none!important;overflow:hidden!important}",
-    "#sheetProfile #mdCover2 img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;margin:0!important;border-radius:0!important}",
+    "#sheetProfile #mdCover2 img{display:block!important;width:100%!important;height:auto!important;max-height:300px!important;object-fit:cover!important;",
+    "object-position:center top!important;margin:0!important;border-radius:0!important}",
     /* شريط التابات شفاف فوق الصور */
     "#sheetProfile #profTop #profTabs{background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;",
     "-webkit-backdrop-filter:none!important;backdrop-filter:none!important;position:relative!important;z-index:5!important;margin:0!important}",
@@ -109,8 +122,40 @@
     if (u.length > 200 && /^[A-Za-z0-9+\/=]+$/.test(u.slice(0, 80))) return "data:image/jpeg;base64," + u;
     return u;
   }
+  function paintHead() {
+    try {
+      var de = document.documentElement;
+      var th = String(de.getAttribute("data-theme") || de.getAttribute("data-th") || "dark");
+      var light = /light|day|white/i.test(th);
+      var col = light ? "#171423" : "#ffffff";
+      var bd = light ? "rgba(23,20,35,.30)" : "rgba(255,255,255,.34)";
+      var btns = document.querySelectorAll("#sheetProfile .phead .x");
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i], st = b.style;
+        st.setProperty("background", "transparent", "important");
+        st.setProperty("background-image", "none", "important");
+        st.setProperty("box-shadow", "none", "important");
+        st.setProperty("border", "1px solid " + bd, "important");
+        st.setProperty("color", col, "important");
+        st.setProperty("-webkit-text-fill-color", col, "important");
+        st.setProperty("opacity", "1", "important");
+        var svg = b.querySelector("svg");
+        if (svg) {
+          svg.style.setProperty("stroke", col, "important");
+          svg.style.setProperty("color", col, "important");
+          svg.style.setProperty("filter", light ? "none" : "drop-shadow(0 1px 3px rgba(0,0,0,.7))", "important");
+        }
+      }
+      var h3 = document.querySelector("#sheetProfile .phead h3");
+      if (h3) {
+        h3.style.setProperty("color", col, "important");
+        h3.style.setProperty("-webkit-text-fill-color", col, "important");
+      }
+    } catch (e) {}
+  }
   function sync() {
     try {
+      paintHead();
       var top = document.getElementById("profTop"), cov = document.getElementById("profCover");
       if (!top || !cov) return;
       var raw = (top.style.backgroundImage || "").replace(/^url\(["']?/, "").replace(/["']?\)$/, "");
