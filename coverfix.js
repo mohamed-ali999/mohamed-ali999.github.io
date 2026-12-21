@@ -497,3 +497,71 @@
     (document.head||document.documentElement).appendChild(st);
   }catch(e){}
 })();
+
+/* ===== v53: البروفايل — بانل فاتح، صف تابات واحد، هيدر غامق، شريط XP كامل ===== */
+(function(){
+  if(window.__cfV53) return; window.__cfV53=1;
+  function imp(el,p,v){ try{ el.style.setProperty(p,v,'important'); }catch(e){} }
+  function styleProfile(){
+    var sheet=document.getElementById('sheetProfile'); if(!sheet) return;
+    var panel=sheet.querySelector('.panel'); if(!panel) return;
+    var top=document.getElementById('profTop'); if(!top) return;
+    var head=sheet.querySelector('.phead'), tabs=document.getElementById('profTabs');
+    // 1) البانل فاتح بالكامل
+    imp(panel,'background','#f7f6fb'); imp(panel,'background-image','none'); imp(panel,'color','#1a1330');
+    // 3) الهيدر غامق
+    if(head){
+      imp(head,'background','#f7f6fb'); imp(head,'border-bottom','1px solid rgba(23,20,35,.08)');
+      Array.prototype.forEach.call(head.querySelectorAll('*'),function(e){
+        imp(e,'color','#1a1330'); imp(e,'-webkit-text-fill-color','#1a1330'); imp(e,'opacity','1'); imp(e,'text-shadow','none');
+        if(e.tagName==='SVG'||e.tagName==='svg'){ imp(e,'stroke','#1a1330'); imp(e,'color','#1a1330'); }
+      });
+      Array.prototype.forEach.call(head.querySelectorAll('svg,svg *'),function(e){ imp(e,'stroke','#1a1330'); imp(e,'opacity','1'); });
+    }
+    // 4) الغلاف: الارتفاع بيتحدد بالمحتوى، مش بقص
+    imp(top,'overflow','visible'); imp(top,'min-height','0'); imp(top,'display','block');
+    var cov=document.getElementById('profCover');
+    if(cov){ imp(cov,'position','absolute'); imp(cov,'inset','0'); imp(cov,'width','100%'); imp(cov,'height','100%'); imp(cov,'z-index','0'); }
+    var hero=top.querySelector('.profhero');
+    if(hero){ imp(hero,'position','relative'); imp(hero,'z-index','2'); imp(hero,'margin-top','0'); imp(hero,'padding','34px 12px 16px'); }
+    ['profBioBlock','profAchRow'].forEach(function(id){ var e=document.getElementById(id); if(e){ imp(e,'position','relative'); imp(e,'z-index','2'); } });
+    // 2) التابات: صف واحد على الخلفية الفاتحة
+    if(tabs){
+      imp(tabs,'position','relative'); imp(tabs,'z-index','2'); imp(tabs,'display','flex');
+      imp(tabs,'flex-wrap','nowrap'); imp(tabs,'justify-content','space-between');
+      imp(tabs,'align-items','stretch'); imp(tabs,'gap','2px');
+      imp(tabs,'background','#f7f6fb'); imp(tabs,'border-top','1px solid rgba(23,20,35,.08)');
+      imp(tabs,'border-bottom','1px solid rgba(23,20,35,.08)'); imp(tabs,'box-shadow','none');
+      imp(tabs,'padding','0 4px'); imp(tabs,'margin','0'); imp(tabs,'overflow-x','auto');
+      Array.prototype.forEach.call(tabs.children,function(t){
+        if(t.classList.contains('hidden')||t.style.display==='none'){ return; }
+        imp(t,'flex','1 1 0'); imp(t,'min-width','0'); imp(t,'background','transparent');
+        imp(t,'background-image','none'); imp(t,'border','0');
+        imp(t,'border-bottom','2px solid transparent'); imp(t,'border-radius','0');
+        imp(t,'box-shadow','none'); imp(t,'font-weight','700'); imp(t,'font-size','11.5px');
+        imp(t,'padding','11px 2px'); imp(t,'white-space','nowrap'); imp(t,'text-align','center');
+        var on=t.classList.contains('on');
+        imp(t,'color',on?'#7c3aed':'#6b6480');
+        imp(t,'-webkit-text-fill-color',on?'#7c3aed':'#6b6480');
+        if(on) imp(t,'border-bottom-color','#7c3aed');
+      });
+    }
+    // 4) شريط XP جوه الغلاف مش مقصوص
+    var prog=top.querySelector('.profprog'); if(prog){ imp(prog,'position','relative'); imp(prog,'z-index','2'); }
+    var bar=top.querySelector('.profbar'); if(bar){ imp(bar,'position','relative'); imp(bar,'z-index','2'); }
+    var xpl=document.getElementById('profXpLabel'); if(xpl){ imp(xpl,'display','block'); imp(xpl,'position','relative'); imp(xpl,'z-index','2'); imp(xpl,'margin','6px 0 0'); }
+  }
+  window.__cfProfile=styleProfile;
+  styleProfile();
+  [200,600,1400,2600].forEach(function(t){ setTimeout(styleProfile,t); });
+  window.addEventListener('click',function(){ setTimeout(styleProfile,400); },true);
+  try{
+    var st=document.createElement('style'); st.id='__cfV53css';
+    st.textContent='#sheetProfile .panel.glass,#sheetProfile .panel{background:#f7f6fb!important;background-image:none!important}'+
+      '#sheetProfile .phead h3{color:#1a1330!important;-webkit-text-fill-color:#1a1330!important}'+
+      '#sheetProfile .phead .x svg,#sheetProfile .phead .x svg *{stroke:#1a1330!important;color:#1a1330!important;opacity:1!important}'+
+      '#profTop{overflow:visible!important}'+
+      '#profTabs{background:#f7f6fb!important}';
+    (document.head||document.documentElement).appendChild(st);
+  }catch(e){}
+})();
