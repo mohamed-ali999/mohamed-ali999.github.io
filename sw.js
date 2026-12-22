@@ -1,7 +1,7 @@
 /* Service worker — شات قروب العواطلية
    بيخزّن قشرة التطبيق عشان لو النت قطع تفتح الصفحة بدل خطأ المتصفح.
    كل حاجة لايف (الرسايل، Firebase، الميديا) بتيجي من الشبكة — مفيش كاش ليها خالص. */
-const VERSION = 'v3';                 /* زوّد الرقم ده مع أي تغيير في القشرة */
+const VERSION = 'v4';                 /* زوّد الرقم ده مع أي تغيير في القشرة */
 const CACHE = 'awtly-shell-' + VERSION;
 const SHELL = [
   "/",
@@ -20,7 +20,7 @@ const SHELL = [
   "/games.js?v=23",
   "/iconssvg.js?v=8",
   "/listen.js?v=4",
-  "/lock.js?v=7",
+  "/lock.js?v=8",
   "/micwave.js?v=1",
   "/nocopy.js?v=1",
   "/nostory.js?v=2",
