@@ -1,4 +1,4 @@
-/* roomgear.js v4 — ترس إعدادات الغرفة + قفل الغرف للأدمن/المالك بس.
+/* roomgear.js v5 — ترس إعدادات الغرفة + قفل الغرف للأدمن/المالك بس.
    بيدور على كل صف غرفة (#roomsList .roomitem[data-rid]) ويضيف الترس لو ناقص،
    والقفل لو الغرفة عليها باسورد. مفيش حذف عناصر ولا observers. */
 (function () {
@@ -19,7 +19,7 @@
       for (var i = 0; i < list.length; i++) {
         var d = list[i];
         if (!d || !d.id) continue;
-        var sel = "#msgList .m .bub.feat-" + d.id + ",#msgList .m.mine .bub.feat-" + d.id + ",html body #msgList .m.mine .bub.bub.feat-" + d.id;
+        var sel = "html body #msgList .m .bub.bub.feat-" + d.id + ",html body #msgList .m.mine .bub.bub.feat-" + d.id + ",html body #msgList .m .bub.feat-" + d.id;
         out.push(sel + "{background:" + (d.bg || "transparent") + "!important;background-color:transparent!important;border:2px solid " + (d.bd || "#f6c453") + "!important;box-shadow:0 6px 18px rgba(0,0,0,.28)!important}");
         out.push("#msgList .m .bub.feat-" + d.id + " .txt,#msgList .m .bub.feat-" + d.id + " .t{color:#fff!important}");
       }
