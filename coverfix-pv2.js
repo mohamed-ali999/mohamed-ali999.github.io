@@ -417,7 +417,7 @@
         imp(e,'border','0'); imp(e,'border-bottom','1px solid rgba(255,255,255,.14)');
       });
       Array.prototype.forEach.call(_sh.querySelectorAll('.phead button svg,.phead button svg *'),function(e){
-        imp(e,'stroke','#fff'); imp(e,'fill','none'); imp(e,'color','#fff'); imp(e,'opacity','1');
+        imp(e,'stroke','#fff'); imp(e,'fill','#fff'); imp(e,'color','#fff'); imp(e,'opacity','1');
       });
     }catch(e){}
     var b1=document.getElementById('coverBtn'), b2=document.getElementById('cover2Btn');
@@ -611,7 +611,7 @@
       'html body #sheetProfile [data-psec="info"] .ptile,html body #sheetProfile [data-psec="info"] .kv,html body #sheetProfile .prow,html body #sheetProfile .adminsec{background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.14)!important}'+
       '#sheetProfile .ptiles > *, #sheetProfile #profStats > div, html[data-theme="dark"] #profDetails .kv, html[data-theme="dark"] #profStats .ptile, #profDetails .kv, #profStats .ptile, #sheetProfile .adminsec .ptile{background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.14)!important}'+
       'html body #sheetProfile [data-psec="info"] .ptile:last-child,html body #sheetProfile [data-psec="info"] .kv:last-child{border-bottom:0!important}'+
-      'html body #sheetProfile .phead button svg,html body #sheetProfile .phead button svg *{stroke:#fff!important;color:#fff!important;fill:none!important;opacity:1!important}'+
+      'html body #sheetProfile .phead button svg,html body #sheetProfile .phead button svg *{stroke:#fff!important;color:#fff!important;fill:#fff!important;opacity:1!important}'+
       '#sheetProfile [data-psec="info"] .kv,#sheetProfile [data-psec="info"] .ptile,#sheetProfile .adminsec,#sheetProfile .prow{background:transparent!important;background-image:none!important;border-color:rgba(255,255,255,.14)!important;box-shadow:none!important}'+
       '#sheetProfile [data-psec="info"] .kv b,#sheetProfile [data-psec="info"] .kv span,#sheetProfile [data-psec="info"] .ptile b,#sheetProfile [data-psec="info"] .ptile span,#sheetProfile .sec h4,#sheetProfile .adminsec label{color:#fff!important;-webkit-text-fill-color:#fff!important}';
     (document.head||document.documentElement).appendChild(st);
