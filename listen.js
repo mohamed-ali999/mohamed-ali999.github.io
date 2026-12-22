@@ -29,9 +29,10 @@
 
   /* ---------- المؤشر الصغير ---------- */
   function pill() {
-    var el = document.getElementById("lsPill");
-    /* المؤشر بيظهر بس لو أنا ماسك مايك فعلًا */
-    if (!LS.on || !mySeat()) { if (el) el.remove(); return; }
+    /* طلب محمد: شيل زرار/مؤشر «بسمعك» من الشاشة نهائيًا — السماع نفسه شغال زي ما هو */
+    var old = document.getElementById("lsPill");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    return;
     if (!el) {
       el = document.createElement("div");
       el.id = "lsPill";
