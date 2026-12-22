@@ -255,6 +255,8 @@
   }
   function speak(text, id) {
     if (VB.off) return;
+    /* روم «اسأل الغباء الاصطناعي»: البوت يرد في الشات بس، مفيش صوت على المايك */
+    if (isNoMicRoom((S() || {}).room)) return;
     var t = clampText(text);
     if (!t) return;
     var key = String(id || (t.slice(0, 40) + "|" + t.length));
