@@ -606,8 +606,8 @@
       '#sheetProfile .phead .x svg,#sheetProfile .phead .x svg *{stroke:#fff!important;color:#fff!important;opacity:1!important}'+
       '#profTop{overflow:visible!important}'+
       '#profTabs{background:transparent!important}'+
-      '#sheetProfile #profTabs button[data-ptab="cmds"],#sheetProfile #profTabs button[data-ptab="gifts"],#sheetProfile #profTabs #thTabBtn{display:none!important}'+
-      '#sheetProfile [data-psec="cmds"],#sheetProfile [data-psec="gifts"]{display:none!important}'+
+      '#sheetProfile #profTabs button[data-ptab="gifts"],#sheetProfile #profTabs #thTabBtn{display:none!important}'+
+      '#sheetProfile [data-psec="gifts"]{display:none!important}'+
       'html body #sheetProfile [data-psec="info"] .ptile,html body #sheetProfile [data-psec="info"] .kv,html body #sheetProfile .prow,html body #sheetProfile .adminsec{background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.14)!important}'+
       '#sheetProfile .ptiles > *, #sheetProfile #profStats > div, html[data-theme="dark"] #profDetails .kv, html[data-theme="dark"] #profStats .ptile, #profDetails .kv, #profStats .ptile, #sheetProfile .adminsec .ptile{background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.14)!important}'+
       'html body #sheetProfile [data-psec="info"] .ptile:last-child,html body #sheetProfile [data-psec="info"] .kv:last-child{border-bottom:0!important}'+
