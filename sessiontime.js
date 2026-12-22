@@ -5,7 +5,7 @@
   function visible(){ return document.visibilityState === "visible"; }
   function app(){ return window.__app || {}; }
   function inMic(){ try{ return !!(app().voice && app().voice.micOn); }catch(e){ return false; } }
-  var MSG = "عدّت ساعة وأنت في الشات. خد بريك، اقفل الموقع وارجع بعد شوية — هتلاقي كل حاجة زي ما سيبتها.";
+  var MSG = "عدّت ساعة وأنت في الشات 🤨. خد بريك، اقفل الموقع وارجع بعد شوية — متخافش هتلاقي كل حاجة زي ما سيبتها🫶";
   function show(){
     try{ if(window.__fn && window.__fn.toast) return window.__fn.toast(MSG, 12000); }catch(e){}
     try{ var el=document.getElementById("toast"); if(el){ el.textContent=MSG; el.classList.add("show");
