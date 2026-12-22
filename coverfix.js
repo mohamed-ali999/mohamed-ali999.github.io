@@ -547,7 +547,11 @@
       });
     }
     // 4) شريط XP جوه الغلاف مش مقصوص
-    var prog=top.querySelector('.profprog'); if(prog){ imp(prog,'position','relative'); imp(prog,'z-index','2'); }
+    var prog=top.querySelector('.profprog'); if(prog){ imp(prog,'position','relative'); imp(prog,'z-index','2');
+      imp(prog,'background','transparent'); imp(prog,'background-color','transparent'); imp(prog,'border','0'); imp(prog,'box-shadow','none');
+      Array.prototype.forEach.call(prog.querySelectorAll('*'),function(e){ imp(e,'background','transparent'); imp(e,'background-color','transparent'); imp(e,'border','0'); imp(e,'box-shadow','none'); imp(e,'color','#fff'); imp(e,'-webkit-text-fill-color','#fff'); });
+      imp(prog,'color','#fff'); imp(prog,'-webkit-text-fill-color','#fff');
+    }
     var bar=top.querySelector('.profbar'); if(bar){ imp(bar,'position','relative'); imp(bar,'z-index','2'); }
     var xpl=document.getElementById('profXpLabel'); if(xpl){ imp(xpl,'display','block'); imp(xpl,'position','relative'); imp(xpl,'z-index','2'); imp(xpl,'margin','6px 0 0'); }
   }
