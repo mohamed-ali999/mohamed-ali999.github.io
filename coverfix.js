@@ -336,9 +336,15 @@
     el.removeAttribute('style'); if(bg) el.style.setProperty('background-image',bg,'important'); }
   var GRAD='linear-gradient(160deg,#7c3aed 0%,#a855f7 55%,#c084fc 100%)';
   function pinBg(top){ try{
-      var want = top.classList.contains('has-photo') ? 'none' : GRAD;
-      if((top.style.backgroundImage||'') !== want){ imp(top,'background-image',want); }
-      if((top.style.backgroundColor||'') !== 'transparent'){ imp(top,'background-color','transparent'); }
+      // الغلاف المتدرّج على طبقة لوحده — مش على #profTop نفسه
+      // (التطبيق بيقرا background بتاع #profTop ويحطه في src الصورة، فده كان بيكسر الغلاف)
+      if((top.style.backgroundImage||'') !== ''){ top.style.removeProperty('background-image'); }
+      if((top.style.backgroundColor||'') !== ''){ top.style.removeProperty('background-color'); }
+      var layer=top.querySelector('#__cfCoverBg');
+      if(!layer){ layer=document.createElement('div'); layer.id='__cfCoverBg';
+        layer.style.cssText='position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit';
+        top.insertBefore(layer, top.firstChild); }
+      layer.style.setProperty('background-image', top.classList.contains('has-photo') ? 'none' : GRAD, 'important');
     }catch(e){} }
   function design(){
     var top=document.getElementById('profTop'); if(!top) return;
@@ -352,7 +358,9 @@
     if(det){ Array.prototype.forEach.call(det.querySelectorAll('.kv'),function(k){strip(k);}); }
     imp(top,'position','relative'); imp(top,'display','flex'); imp(top,'flex-direction','column');
     imp(top,'min-height','318px'); imp(top,'overflow','hidden'); imp(top,'border-radius','0 0 22px 22px');
-    var hasPhoto = !!(cov && /url\(/.test(cov.style.backgroundImage||''));
+    var imgEl=document.getElementById('mdCoverImg');
+    var imgSrc=imgEl?(imgEl.getAttribute('src')||''):'';
+    var hasPhoto = /^https?:|^data:image/.test(imgSrc) || !!(cov && /url\(["']?https?:/.test(cov.style.backgroundImage||''));
     try{ top.classList.toggle('has-photo', hasPhoto); }catch(e){}
     pinBg(top);
     if(!top.__cfBgObs){ top.__cfBgObs=1;
