@@ -721,7 +721,12 @@
     });
   }
 
-  function all() { prune(); clearPanels(); text(); }
+  var busy = false;
+  function all() {
+    if (busy) return;
+    busy = true;
+    try { prune(); clearPanels(); text(); } finally { busy = false; }
+  }
 
   function boot() {
     var s = document.getElementById('__cfProfOne');
@@ -729,7 +734,7 @@
     all();
     if (window.__cfProfOneMO) window.__cfProfOneMO.disconnect();
     window.__cfProfOneMO = new MutationObserver(all);
-    window.__cfProfOneMO.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+    window.__cfProfOneMO.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
