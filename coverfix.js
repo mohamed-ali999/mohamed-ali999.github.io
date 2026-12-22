@@ -745,3 +745,41 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
 })();
+
+/* ===== v79: شريط المايك جوه التخطيط + أيقونة المايك الجديدة + زرار ترس الغرفة ===== */
+(function(){
+  if(window.__cfV79) return; window.__cfV79=1;
+  var CSS=[
+    /* 1) شريط أدوات المايك ينزل تحت المايكات جوه التخطيط، من غير بلور ولا تعويم فوق الرسايل */
+    "#micSeatsWrap#micSeatsWrap#micSeatsWrap{position:relative!important;top:auto!important;left:auto!important;right:auto!important;z-index:auto!important;",
+    "background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important}",
+    "#micSeatsWrap .micctl{padding:2px 0 6px!important;gap:10px!important;justify-content:center!important;background:transparent!important}",
+    "#micSeatsWrap .micctl .micico{width:32px!important;height:32px!important;min-width:32px!important;background:rgba(139,92,246,.16)!important;",
+    "border:1px solid rgba(139,92,246,.35)!important;color:inherit!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}",
+    "#micSeatsWrap .micctl .micico svg{width:16px!important;height:16px!important}",
+    "html[data-theme=\"light\"] #micSeatsWrap .micctl .micico{background:rgba(23,20,35,.06)!important;border-color:rgba(23,20,35,.18)!important;color:#171423!important}",
+    /* 2) صورة المايك الجديدة */
+    "#micSeats .seat .mic-ico .mic-art{width:44px!important;height:44px!important;object-fit:contain!important;display:block!important;pointer-events:none!important}",
+    "#micSeats .seat .mic-ico.hasav .mic-art{display:none!important}",
+    "#micSeats .seat.speaking .mic-ico .mic-art{filter:drop-shadow(0 0 6px rgba(52,211,153,.6))!important}",
+    /* 3) علامات الصوت المتحركة: بتظهر بس للمايك اللي بيتكلم، والحركة من --lvl بتاع التطبيق */
+    "#micSeats .seat .micbars{display:none;align-items:flex-end;justify-content:center;gap:2px;height:14px;margin-top:2px}",
+    "#micSeats .seat.speaking .micbars{display:flex}",
+    "#micSeats .seat .micbars i{display:block;width:3px;border-radius:2px;background:var(--ok);opacity:.9;height:4px;",
+    "transition:height .12s linear,opacity .2s ease}",
+    "#micSeats .seat .micbars i:nth-child(1){height:calc(3px + var(--lvl,0)*11px)}",
+    "#micSeats .seat .micbars i:nth-child(2){height:calc(3px + var(--lvl2,0)*11px)}",
+    "#micSeats .seat .micbars i:nth-child(3){height:calc(3px + var(--lvl3,0)*11px)}",
+    "#micSeats .seat .micbars i:nth-child(4){height:calc(3px + var(--lvl2,0)*9px)}",
+    "#micSeats .seat .micbars i:nth-child(5){height:calc(3px + var(--lvl,0)*8px)}",
+    /* 4) ترس إعدادات الغرفة: ثابت جوه الصف مهما كان عرضه، ومش بيزحم الاسم */
+    "#roomsList .roomitem{padding-inline-end:40px!important}",
+    "#roomsList .roomitem .rset-gear{position:absolute!important;inset-inline-end:4px!important;top:50%!important;transform:translateY(-50%)!important;",
+    "width:32px!important;height:32px!important;display:grid!important;place-items:center!important;border-radius:50%!important;",
+    "background:rgba(139,92,246,.18)!important;border:1px solid rgba(139,92,246,.35)!important;color:inherit!important;cursor:pointer!important;z-index:3!important}",
+    "#roomsList .roomitem .rset-gear svg{width:16px!important;height:16px!important;pointer-events:none!important}",
+    "html[data-theme=\"light\"] #roomsList .roomitem .rset-gear{background:rgba(23,20,35,.06)!important;border-color:rgba(23,20,35,.16)!important}"
+  ].join("");
+  try{ var st=document.createElement("style"); st.id="__cfV79css"; st.textContent=CSS;
+    (document.head||document.documentElement).appendChild(st); }catch(e){}
+})();
