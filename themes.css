@@ -389,15 +389,15 @@ html[data-theme="light"] #msgList .m .bub:not(.msgFeat),html[data-theme="light"]
 #btnRegTop.regtop{margin-inline-start:4px;white-space:nowrap}
 html[data-theme] .guest-off.guest-off,#appScreen .guest-off.guest-off,.guest-off.guest-off.guest-off{display:none!important}
 /* room bubbles: no fill, no box at all in either theme; text wraps inside the screen */
-#msgList .m .bub,#msgList .m.mine .bub{background:transparent!important;border:0!important;box-shadow:none!important;min-width:0!important;max-width:100%!important}
-html[data-theme="light"] #msgList .m .bub,html[data-theme="light"] #msgList .m.mine .bub{background:transparent!important;border:0!important;box-shadow:none!important}
+#msgList .m .bub:not(.msgFeat),#msgList .m.mine .bub:not(.msgFeat){background:transparent!important;border:0!important;box-shadow:none!important;min-width:0!important;max-width:100%!important}
+html[data-theme="light"] #msgList .m .bub:not(.msgFeat),html[data-theme="light"] #msgList .m.mine .bub:not(.msgFeat){background:transparent!important;border:0!important;box-shadow:none!important}
 #msgList .m .bub .txt,#msgList .m .bub .t{white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:break-word!important;max-width:100%!important}
 /* room bubbles: force no fill over the settings-driven bubble colour */
-html body #msgList .m .bub.bub,html body #msgList .m.mine .bub.bub{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;min-width:0!important;max-width:100%!important}
+html body #msgList .m .bub.bub:not(.msgFeat),html body #msgList .m.mine .bub.bub:not(.msgFeat){background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;min-width:0!important;max-width:100%!important}
 /* swipe-to-reply must not pan the chat sideways */
 #msgList,#dmList{overflow-x:hidden!important;overscroll-behavior-x:none!important;touch-action:pan-y!important}
 html,body{overflow-x:hidden!important;overscroll-behavior-x:none!important}
-html body #msgList .m.mine.mine .bub.bub:not(.msgFeat),html body #msgList .m.mine.mine .bub.bub{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important}
+html body #msgList .m.mine.mine .bub.bub:not(.msgFeat),html body #msgList .m.mine.mine .bub.bub:not(.msgFeat){background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important}
 /* profile sheet: drop the bio card, the أوامر/الهدايا tabs and the empty chips row */
 #profBioBlock,#profAchRow,#profTabs [data-ptab="cmds"],#profTabs [data-ptab="gifts"],[data-psec="cmds"],[data-psec="gifts"]{display:none!important}
 /* raise-hand: remove the button and any hand badge */
