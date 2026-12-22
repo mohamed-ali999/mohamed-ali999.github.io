@@ -1,11 +1,12 @@
-/* lock.js v7 — «حماية حسابك»: باسورد إضافي قبل الدخول للحساب.
+/* lock.js v8 — «حماية حسابك»: باسورد إضافي قبل الدخول للحساب.
    - الباسورد مش متخزن زي ما هو: SHA-256 مع salt عشوائي لكل مستخدم (Web Crypto).
    - التخزين: locks/<uid> = {salt, hash, enabled, lastOk} — قراءة وكتابة لصاحب الحساب بس (قواعد Firebase v36).
    - القفل بيظهر قبل الغرفة وقبل أي بيانات لو آخر دخول ناجح عدّى عليه أكتر من ساعة.
    - مفيش استرجاع: لا كود ولا أدمن. التعطيل بس من داخل الحساب بالباسورد الصح.
    - ملف مستقل: مش بيلمس منطق الموقع، بيضيف كارت في الإعدادات وشاشة قفل بس.
    - v6: بياخد Firebase من window.__app، ولو مش موجود بيهيّئ نسخته بنفسه — عشان ما يتكسرش لو الموقع غيّر أسماء الدوال العامة.
-   - v7: الشاشة بتفرض pointer-events:auto!important على نفسها — سكربت «sweep» في index.html بيلغي الضغط على أي طبقة فوق شاشة الدخول. */
+   - v7: الشاشة بتفرض pointer-events:auto!important على نفسها — سكربت «sweep» في index.html بيلغي الضغط على أي طبقة فوق شاشة الدخول.
+   - v8: ألوان الشاشة والكارت من متغيرات الموقع نفسه (--bg/--line/--txt/--dim/--acc/--err/--ok): كارت أبيض، حدود زرقا خفيفة، أيقونة غامقة، زرار زي أزرار الموقع. */
 (function () {
   if (window.__acctLockGuard) return;
 
@@ -97,27 +98,23 @@
     var st = document.createElement("style");
     st.id = "mdlkCSS";
     st.textContent =
-      "body.mdlk-gate #authScreen,body.mdlk-gate #appScreen{visibility:hidden!important}" +
-      "#mdlkV{position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;background:#f7f6fb;color:#1a1330;direction:rtl;font-family:inherit}" +
-      "#mdlkV .sp{width:28px;height:28px;border-radius:50%;border:3px solid rgba(139,92,246,.22);border-top-color:#8b5cf6;animation:mdlkSpin .8s linear infinite}" +
-      "@keyframes mdlkSpin{to{transform:rotate(360deg)}}" +
-      "#mdlkS{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:22px;background:linear-gradient(160deg,#f6f2ff,#efe9fb);color:#1a1430;direction:rtl;font-family:inherit;text-align:center;pointer-events:auto!important}" +
-      "#mdlkS .card,#mdlkS input,#mdlkS button{pointer-events:auto!important}" +
-      "#mdlkS .card{max-width:420px;width:100%;background:#fff;border:1px solid #e3dcf3;border-radius:18px;padding:26px 20px;box-shadow:0 10px 30px rgba(56,32,110,.10)}" +
-      "#mdlkS .ic{width:56px;height:56px;margin:0 auto 12px;border-radius:16px;background:#f3edff;display:flex;align-items:center;justify-content:center}" +
-      "#mdlkS .ic svg{width:30px;height:30px;stroke:#7c3aed;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}" +
-      "#mdlkS h2{margin:0 0 6px;font-size:20px;font-weight:800;color:#1a1430}" +
-      "#mdlkS .who{display:inline-block;margin:0 0 12px;padding:3px 10px;border-radius:999px;background:#f3edff;color:#6d28d9;font-size:12px;font-weight:700;direction:ltr}" +
-      "#mdlkS p{margin:0 0 14px;font-size:13.5px;line-height:1.8;color:#6b6484}" +
-      "#mdlkS input{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #ddd4f0;border-radius:12px;background:#fbfaff;font:inherit;font-size:15px;color:#1a1430;direction:ltr;text-align:left;outline:none}" +
-      "#mdlkS input:focus{border-color:#a78bfa;box-shadow:0 0 0 3px rgba(139,92,246,.14)}" +
-      "#mdlkS .go{width:100%;margin-top:10px;padding:12px;border:0;border-radius:12px;background:#8b5cf6;color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer}" +
+      "#mdlkS{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;background:var(--bg,#eaf4ff);color:var(--txt,#0f2138);direction:rtl;font-family:inherit;text-align:center;pointer-events:auto!important}" +
+      "#mdlkS .card{max-width:420px;width:100%;box-sizing:border-box;background:#fff;border:1px solid var(--line,rgba(59,130,246,.28));border-radius:14px;padding:22px 18px;box-shadow:0 6px 18px rgba(76,29,149,.10)}" +
+      "#mdlkS .ic{width:52px;height:52px;margin:0 auto 10px;border-radius:14px;background:var(--bg,#eaf4ff);border:1px solid var(--line,rgba(59,130,246,.28));display:flex;align-items:center;justify-content:center}" +
+      "#mdlkS .ic svg{width:26px;height:26px;stroke:var(--txt,#0f2138);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}" +
+      "#mdlkS h2{margin:0 0 6px;font-size:19px;font-weight:800;color:var(--txt,#0f2138)}" +
+      "#mdlkS .who{display:inline-block;margin:0 0 12px;padding:3px 10px;border-radius:999px;background:var(--bg,#eaf4ff);border:1px solid var(--line,rgba(59,130,246,.28));color:var(--acc,#2563eb);font-size:12px;font-weight:700;direction:ltr}" +
+      "#mdlkS p{margin:0 0 14px;font-size:13px;line-height:1.8;color:var(--dim,#5b7695)}" +
+      "#mdlkS input{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--line,rgba(59,130,246,.28));border-radius:12px;background:#fff;font:inherit;font-size:16px;color:var(--txt,#0f2138);direction:ltr;text-align:left;outline:none}" +
+      "#mdlkS input:focus{border-color:var(--acc,#2563eb);box-shadow:0 0 0 3px rgba(37,99,235,.14)}" +
+      "#mdlkS .go{width:100%;margin-top:10px;padding:12px;border:1px solid var(--line,rgba(59,130,246,.28));border-radius:12px;background:rgba(226,240,255,.94);color:var(--txt,#0f2138);font:inherit;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 8px 20px rgba(109,40,217,.25)}" +
       "#mdlkS .go:disabled{opacity:.6}" +
-      "#mdlkS .er{min-height:18px;margin-top:8px;font-size:12.5px;font-weight:700;color:#dc2626}" +
-      "#mdlkS .out{display:block;width:100%;margin-top:14px;padding:10px;border:1px solid #e3dcf3;border-radius:12px;background:transparent;color:#6b6484;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}" +
+      "#mdlkS .er{min-height:18px;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--err,#dc2626)}" +
+      "#mdlkS .out{display:block;width:100%;margin-top:12px;padding:10px;border:1px solid var(--line,rgba(59,130,246,.28));border-radius:12px;background:transparent;color:var(--dim,#5b7695);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}" +
       "#mdlkS.shake .card{animation:mdlkShake .32s}" +
       "@keyframes mdlkShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}" +
-      ".mdlk-ok{color:#16a34a;font-size:12.5px;font-weight:700;margin-top:6px}";
+      "#mdlkS .card,#mdlkS input,#mdlkS button{pointer-events:auto!important}" +
+      ".mdlk-ok{color:var(--ok,#15803d);font-size:12.5px;font-weight:700;margin-top:6px}";
     document.head.appendChild(st);
   }
 
@@ -380,7 +377,7 @@
     if (!$("setLockCard")) return;
     var on = !!(S.lock && S.lock.enabled);
     var st = $("setLockState");
-    if (st) { st.textContent = on ? "مفعّلة" : "مقفولة"; st.style.color = on ? "#16a34a" : ""; }
+    if (st) { st.textContent = on ? "مفعّلة" : "مقفولة"; st.style.color = on ? "var(--ok,#15803d)" : ""; }
     var off = $("setLockOffBox"), onb = $("setLockOnBox");
     if (off) off.classList.toggle("hidden", on);
     if (onb) onb.classList.toggle("hidden", !on);
@@ -483,7 +480,7 @@
   }
 
   window.__acctLockGuard = {
-    v: 7,
+    v: 8,
     state: function () { return { uid: S.uid, enabled: !!(S.lock && S.lock.enabled), released: S.released }; },
     check: function (u) { return check(u); },
     submit: submit,
