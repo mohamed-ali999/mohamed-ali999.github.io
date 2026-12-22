@@ -523,7 +523,10 @@
     var cov=document.getElementById('profCover');
     if(cov){ imp(cov,'position','absolute'); imp(cov,'inset','0'); imp(cov,'width','100%'); imp(cov,'height','100%'); imp(cov,'z-index','0'); }
     var hero=top.querySelector('.profhero');
-    if(hero){ imp(hero,'position','relative'); imp(hero,'z-index','2'); imp(hero,'margin-top','0'); imp(hero,'padding','34px 12px 16px'); }
+    if(hero){ imp(hero,'position','relative'); imp(hero,'z-index','2'); imp(hero,'margin-top','0'); imp(hero,'padding','34px 12px 16px');
+      imp(hero,'pointer-events','none');
+      Array.prototype.forEach.call(hero.children,function(c){ imp(c,'pointer-events','auto'); });
+    }
     ['profBioBlock','profAchRow'].forEach(function(id){ var e=document.getElementById(id); if(e){ imp(e,'position','relative'); imp(e,'z-index','2'); } });
     // 2) التابات: صف واحد على الخلفية الفاتحة
     if(tabs){
