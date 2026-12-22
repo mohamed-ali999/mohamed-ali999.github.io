@@ -4,8 +4,8 @@
   "description": "شات عربي مجاني بدون تحميل — غرف دردشة صوتية ومايكات وأصدقاء.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#0b0b10",
   "theme_color": "#6d28d9",
@@ -38,5 +38,8 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "/",
+  "orientation": "portrait",
+  "prefer_related_applications": false
 }
