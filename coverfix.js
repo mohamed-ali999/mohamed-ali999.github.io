@@ -654,3 +654,83 @@
   prune(); [300,900,1800].forEach(function(t){ setTimeout(prune,t); });
   window.addEventListener('click',function(){ setTimeout(prune,400); },true);
 })();
+/* ONE profile block (candidate, not published).
+   Covers: 3 tabs only, transparent glass info cards, white legible header text on any
+   cover, thin light dividers, floating mic bar hidden while the profile is open.
+   NOTE: the app writes -webkit-text-fill-color inline with !important, so text colour
+   MUST be set with style.setProperty(..., 'important') and re-applied on mutations. */
+(function () {
+  var CSS = [
+    '#sheetProfile{background:linear-gradient(180deg,#161a26,#0f1115)!important}',
+    '#sheetProfile .phead{background:#161a26!important}',
+    '#sheetProfile .phead h3,#sheetProfile .phead button{color:#fff!important;-webkit-text-fill-color:#fff!important}',
+    '#sheetProfile .phead button{background:rgba(255,255,255,.14)!important}',
+    '[data-psec]{background:transparent!important}',
+    '#profTabs{background:transparent!important;border-bottom:1px solid rgba(255,255,255,.14)!important;border-radius:0!important;margin:0 10px!important;padding:8px 0!important;display:flex!important;justify-content:space-between!important;gap:6px}',
+    '#profTabs button{flex:1 1 0!important;text-align:center!important;color:rgba(255,255,255,.7)!important;background:transparent!important;border:0!important;font-weight:700!important}',
+    '#profTabs button[data-ptab="info"]{color:#fff!important}',
+    '[data-psec="info"] .ptiles{background:transparent!important;gap:0!important}',
+    '[data-psec="info"] .ptile{background:transparent!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.14)!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important}',
+    '[data-psec="info"] .kv{background:transparent!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.14)!important}',
+    '[data-psec="info"] .kv:last-child,[data-psec="info"] .ptile:last-child{border-bottom:0!important}',
+    '#profTop{position:relative!important}',
+    '#profTop:after{content:"";position:absolute;left:0;right:0;bottom:0;height:64%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.80));pointer-events:none!important;z-index:1}',
+    'body:has(#sheetProfile.open) #micSeatsWrap,body:has(#sheetProfile.open) #micCollapse,body:has(#sheetProfile.open) #micSettingsBtn{display:none!important}'
+  ].join('');
+
+  var WHITE = ['profName', 'profRoleBig', 'profUser', 'profStatusLine', 'profXpLabel', 'profBadges'];
+
+  function paint(e, c) {
+    e.style.setProperty('color', c, 'important');
+    e.style.setProperty('-webkit-text-fill-color', c, 'important');
+  }
+
+  function prune() {
+    var t = document.getElementById('profTabs');
+    if (!t) return;
+    ['cmds', 'gifts'].forEach(function (k) {
+      var b = t.querySelector('button[data-ptab="' + k + '"]');
+      if (b) b.remove();
+      var p = document.querySelector('[data-psec="' + k + '"]');
+      if (p) p.remove();
+    });
+    var th = document.getElementById('thTabBtn');
+    if (th) th.remove();
+  }
+
+  function clearPanels() {
+    var e = document.querySelector('[data-psec="info"]');
+    var sp = document.getElementById('sheetProfile');
+    while (e && e !== sp) {
+      if (getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)') {
+        e.style.setProperty('background', 'transparent', 'important');
+      }
+      e = e.parentElement;
+    }
+  }
+
+  function text() {
+    WHITE.forEach(function (id) {
+      var e = document.getElementById(id);
+      if (!e) return;
+      paint(e, '#fff');
+      e.style.setProperty('text-shadow', '0 3px 14px rgba(0,0,0,.95), 0 1px 4px rgba(0,0,0,1)', 'important');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-psec]'), function (sec) {
+      Array.prototype.forEach.call(sec.querySelectorAll('*'), function (e) { paint(e, '#fff'); });
+    });
+  }
+
+  function all() { prune(); clearPanels(); text(); }
+
+  function boot() {
+    var s = document.getElementById('__cfProfOne');
+    if (!s) { s = document.createElement('style'); s.id = '__cfProfOne'; s.textContent = CSS; document.head.appendChild(s); }
+    all();
+    if (window.__cfProfOneMO) window.__cfProfOneMO.disconnect();
+    window.__cfProfOneMO = new MutationObserver(all);
+    window.__cfProfOneMO.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
