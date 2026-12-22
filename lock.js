@@ -1,4 +1,4 @@
-/* lock.js v8 — «حماية حسابك»: باسورد إضافي قبل الدخول للحساب.
+/* lock.js v9 — «حماية حسابك»: باسورد إضافي قبل الدخول للحساب.
    - الباسورد مش متخزن زي ما هو: SHA-256 مع salt عشوائي لكل مستخدم (Web Crypto).
    - التخزين: locks/<uid> = {salt, hash, enabled, lastOk} — قراءة وكتابة لصاحب الحساب بس (قواعد Firebase v36).
    - القفل بيظهر قبل الغرفة وقبل أي بيانات لو آخر دخول ناجح عدّى عليه أكتر من ساعة.
@@ -6,7 +6,7 @@
    - ملف مستقل: مش بيلمس منطق الموقع، بيضيف كارت في الإعدادات وشاشة قفل بس.
    - v6: بياخد Firebase من window.__app، ولو مش موجود بيهيّئ نسخته بنفسه — عشان ما يتكسرش لو الموقع غيّر أسماء الدوال العامة.
    - v7: الشاشة بتفرض pointer-events:auto!important على نفسها — سكربت «sweep» في index.html بيلغي الضغط على أي طبقة فوق شاشة الدخول.
-   - v8: ألوان الشاشة والكارت من متغيرات الموقع نفسه (--bg/--line/--txt/--dim/--acc/--err/--ok): كارت أبيض، حدود زرقا خفيفة، أيقونة غامقة، زرار زي أزرار الموقع. */
+   - v9: كارت الشاشة بقى كلاس مستقل (mdlk-card) عشان ما يورثش شكل .card بتاع الموقع؛ ألوان الشاشة والكارت من متغيرات الموقع نفسه (--bg/--line/--txt/--dim/--acc/--err/--ok): كارت أبيض، حدود زرقا خفيفة، أيقونة غامقة، زرار زي أزرار الموقع. */
 (function () {
   if (window.__acctLockGuard) return;
 
@@ -99,7 +99,7 @@
     st.id = "mdlkCSS";
     st.textContent =
       "#mdlkS{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;background:var(--bg,#eaf4ff);color:var(--txt,#0f2138);direction:rtl;font-family:inherit;text-align:center;pointer-events:auto!important}" +
-      "#mdlkS .card{max-width:420px;width:100%;box-sizing:border-box;background:#fff;border:1px solid var(--line,rgba(59,130,246,.28));border-radius:14px;padding:22px 18px;box-shadow:0 6px 18px rgba(76,29,149,.10)}" +
+      "#mdlkS .mdlk-card{max-width:420px;width:100%;box-sizing:border-box;background:#fff;border:1px solid var(--line,rgba(59,130,246,.28));border-radius:14px;padding:22px 18px;box-shadow:0 6px 18px rgba(76,29,149,.10)}" +
       "#mdlkS .ic{width:52px;height:52px;margin:0 auto 10px;border-radius:14px;background:var(--bg,#eaf4ff);border:1px solid var(--line,rgba(59,130,246,.28));display:flex;align-items:center;justify-content:center}" +
       "#mdlkS .ic svg{width:26px;height:26px;stroke:var(--txt,#0f2138);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}" +
       "#mdlkS h2{margin:0 0 6px;font-size:19px;font-weight:800;color:var(--txt,#0f2138)}" +
@@ -111,9 +111,9 @@
       "#mdlkS .go:disabled{opacity:.6}" +
       "#mdlkS .er{min-height:18px;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--err,#dc2626)}" +
       "#mdlkS .out{display:block;width:100%;margin-top:12px;padding:10px;border:1px solid var(--line,rgba(59,130,246,.28));border-radius:12px;background:transparent;color:var(--dim,#5b7695);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}" +
-      "#mdlkS.shake .card{animation:mdlkShake .32s}" +
+      "#mdlkS.shake .mdlk-card{animation:mdlkShake .32s}" +
       "@keyframes mdlkShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}" +
-      "#mdlkS .card,#mdlkS input,#mdlkS button{pointer-events:auto!important}" +
+      "#mdlkS .mdlk-card,#mdlkS input,#mdlkS button{pointer-events:auto!important}" +
       ".mdlk-ok{color:var(--ok,#15803d);font-size:12.5px;font-weight:700;margin-top:6px}";
     document.head.appendChild(st);
   }
@@ -146,7 +146,7 @@
     w.setAttribute("aria-modal", "true");
 
     var card = document.createElement("div");
-    card.className = "card";
+    card.className = "mdlk-card";
 
     var ic = document.createElement("div");
     ic.className = "ic";
@@ -480,7 +480,7 @@
   }
 
   window.__acctLockGuard = {
-    v: 8,
+    v: 9,
     state: function () { return { uid: S.uid, enabled: !!(S.lock && S.lock.enabled), released: S.released }; },
     check: function (u) { return check(u); },
     submit: submit,
