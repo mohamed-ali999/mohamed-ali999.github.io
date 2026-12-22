@@ -654,3 +654,23 @@
   prune(); [300,900,1800].forEach(function(t){ setTimeout(prune,t); });
   window.addEventListener('click',function(){ setTimeout(prune,400); },true);
 })();
+/* ===== DM motion: kill the panel's width/height transition =====
+   #sheetDM .dm-panel carries `transition: width .18s ease, height .18s ease`
+   (app.c9ae04aa.css). The panel's content sets its size after first paint, so the
+   transition turns that into a 180ms grow/shrink. CSS only, no JS, no DOM changes. */
+(function () {
+  var CSS = [
+    '#sheetDM .dm-panel{transition:none!important}',
+    '#sheetDM .panel{transition:none!important}',
+    '#dmList .bub,#dmList .m .bub,#dmList .m.mine .bub{transition:none!important}',
+    '#dmList .m .bub .acts{transition:opacity .15s!important}'
+  ].join('');
+  function add() {
+    if (document.getElementById('__cfNoMotion')) return;
+    var s = document.createElement('style');
+    s.id = '__cfNoMotion';
+    s.textContent = CSS;
+    (document.head || document.documentElement).appendChild(s);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
+})();
