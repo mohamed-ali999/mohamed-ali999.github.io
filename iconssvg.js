@@ -1,4 +1,4 @@
-/* iconssvg.js v3 — إيموجي زراير الواجهة → أيقونات SVG موحّدة.
+/* iconssvg.js v4 — إيموجي زراير الواجهة → أيقونات SVG موحّدة.
    مفيش حذف عناصر ومفيش observers. استبدال محتوى الزرار الداخلي بس،
    أو أيقونة CSS للـ✕ (اللي بتتكرر في كل الشيتات). اللون بيورث لون النص. */
 (function () {
@@ -67,5 +67,5 @@
   window.__cfIcons = pass;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pass); else pass();
   [300, 900, 1800, 3000, 4500].forEach(function (t) { setTimeout(pass, t); });
-  document.addEventListener('click', function () { setTimeout(pass, 350); }, true);
+  document.addEventListener('click', function () { setTimeout(pass, 350); setTimeout(pass, 1200); setTimeout(pass, 2600); }, true);
 })();
