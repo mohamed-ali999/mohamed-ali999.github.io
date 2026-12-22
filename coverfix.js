@@ -622,3 +622,27 @@
   window.addEventListener('click',function(){ scrub(); setTimeout(scrub,40); setTimeout(scrub,160); setTimeout(scrub,400); },true);
   [100,300,800].forEach(function(t){ setTimeout(scrub,t); });
 })();
+
+/* ===== v64: صف التابات = المعلومات · الأصدقاء · الصور بس ===== */
+(function(){
+  if(window.__cfV64) return; window.__cfV64=1;
+  var DROP=['ثيمات','هدايا'];
+  function prune(){
+    var tabs=document.getElementById('profTabs'); if(!tabs) return;
+    Array.prototype.forEach.call(tabs.children,function(t){
+      var txt=(t.textContent||'').trim();
+      if(DROP.indexOf(txt)>=0){ t.style.setProperty('display','none','important'); t.setAttribute('data-cf-removed','1');
+        var key=t.getAttribute('data-ptab')||t.getAttribute('data-psec')||t.getAttribute('data-tab')||'';
+        if(key){ var p=document.querySelector('#sheetProfile .adminsec[data-psec="'+key+'"]'); if(p) p.style.setProperty('display','none','important'); }
+      }
+    });
+    // لوحة الهدايا/الثيمات لو مش مربوطة بـdata-ptab
+    Array.prototype.forEach.call(document.querySelectorAll('#sheetProfile .adminsec[data-psec]'),function(sec){
+      var k=(sec.getAttribute('data-psec')||'').toLowerCase();
+      if(k.indexOf('gift')>=0||k.indexOf('them')>=0||k.indexOf('هداي')>=0||k.indexOf('ثيم')>=0){ sec.style.setProperty('display','none','important'); }
+    });
+  }
+  window.__cfPruneTabs=prune;
+  prune(); [300,900,1800].forEach(function(t){ setTimeout(prune,t); });
+  window.addEventListener('click',function(){ setTimeout(prune,400); },true);
+})();
