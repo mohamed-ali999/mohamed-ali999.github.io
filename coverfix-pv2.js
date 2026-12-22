@@ -411,11 +411,12 @@
         imp(e,'color','#fff'); imp(e,'-webkit-text-fill-color','#fff'); imp(e,'text-shadow','none'); }); }
     /* v74: البروفايل الغامق — صفوف شفافة بخط فاصل، وأيقونات الهيدر بيضا */
     try{
-      Array.prototype.forEach.call(sheet.querySelectorAll('.ptile,.kv,.prow,.adminsec'),function(e){
+      var _sh=document.getElementById('sheetProfile')||sheet;
+      Array.prototype.forEach.call(_sh.querySelectorAll('.ptile,.kv,.prow,.adminsec'),function(e){
         imp(e,'background','transparent'); imp(e,'background-image','none'); imp(e,'box-shadow','none');
         imp(e,'border','0'); imp(e,'border-bottom','1px solid rgba(255,255,255,.14)');
       });
-      Array.prototype.forEach.call(sheet.querySelectorAll('.phead button svg,.phead button svg *'),function(e){
+      Array.prototype.forEach.call(_sh.querySelectorAll('.phead button svg,.phead button svg *'),function(e){
         imp(e,'stroke','#fff'); imp(e,'fill','none'); imp(e,'color','#fff'); imp(e,'opacity','1');
       });
     }catch(e){}
