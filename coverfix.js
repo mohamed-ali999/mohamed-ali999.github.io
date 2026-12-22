@@ -619,3 +619,36 @@
   window.addEventListener('click',function(){ scrub(); setTimeout(scrub,40); setTimeout(scrub,160); setTimeout(scrub,400); },true);
   [100,300,800].forEach(function(t){ setTimeout(scrub,t); });
 })();
+
+/* ===== v60: الخاص يفتح ثابت — القائمة تظهر بعد ما الرسم يستقر (opacity بس) ===== */
+(function(){
+  if(window.__cfV60) return; window.__cfV60=1;
+  function reveal(list){
+    if(!list) return;
+    list.style.setProperty('opacity','1','important');
+  }
+  function stabilize(){
+    var s=document.getElementById('sheetDM');
+    if(!s || !(s.classList.contains('open')||getComputedStyle(s).display!=='none')) return;
+    var l=document.getElementById('dmList');
+    if(!l) return;
+    l.style.setProperty('transition','opacity .15s ease','important');
+    l.style.setProperty('opacity','0','important');
+    var last=-1, stable=0, frames=0;
+    (function tick(){
+      frames++;
+      var n=l.children.length;
+      var sig=n+':'+(l.firstElementChild?Math.round(l.firstElementChild.getBoundingClientRect().width):0);
+      if(sig===last) stable++; else { stable=0; last=sig; }
+      if(stable>=2 || frames>40){ reveal(l); return; }
+      requestAnimationFrame(tick);
+    })();
+  }
+  window.__cfDmStabilize=stabilize;
+  window.addEventListener('click',function(){ setTimeout(stabilize,30); },true);
+  try{
+    var st=document.createElement('style'); st.id='__cfV60css';
+    st.textContent='#dmList{opacity:0}';
+    (document.head||document.documentElement).appendChild(st);
+  }catch(e){}
+})();
