@@ -1,4 +1,4 @@
-/* roomgear.js v2 — ترس إعدادات الغرفة + قفل الغرف للأدمن/المالك بس.
+/* roomgear.js v3 — ترس إعدادات الغرفة + قفل الغرف للأدمن/المالك بس.
    بيدور على كل صف غرفة (#roomsList .roomitem[data-rid]) ويضيف الترس لو ناقص،
    والقفل لو الغرفة عليها باسورد. مفيش حذف عناصر ولا observers. */
 (function () {
@@ -8,16 +8,15 @@
   var GEAR = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.2M12 18.3v2.2M4.6 12H6.8M17.2 12h2.2M6.8 6.8l1.6 1.6M15.6 15.6l1.6 1.6M17.2 6.8l-1.6 1.6M8.4 15.6l-1.6 1.6"/></svg>';
   var LOCK = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>';
 
-  var STAFF = { owner: 1, owneress: 1, admin: 1, moderator: 1 };
   function roleNow() {
     try {
       if (window.S && window.S.prof && window.S.prof.role) return String(window.S.prof.role);
     } catch (e) {}
     return "";
   }
+  /* نفس بريديكيت التطبيق بالظبط (isStaff) — مش قايمة رتب من عندنا */
   function isStaffNow() {
-    var r = roleNow();
-    if (r) return !!STAFF[r];
+    try { if (typeof window.__isStaff === "function") return !!window.__isStaff(roleNow()); } catch (e) {}
     return !!window.__isStaffMe;
   }
   function pass() {
