@@ -593,7 +593,11 @@
       '#sheetProfile .phead h3{color:#fff!important;-webkit-text-fill-color:#fff!important}'+
       '#sheetProfile .phead .x svg,#sheetProfile .phead .x svg *{stroke:#fff!important;color:#fff!important;opacity:1!important}'+
       '#profTop{overflow:visible!important}'+
-      '#profTabs{background:transparent!important}';
+      '#profTabs{background:transparent!important}'+
+      '#sheetProfile #profTabs button[data-ptab="cmds"],#sheetProfile #profTabs button[data-ptab="gifts"],#sheetProfile #profTabs #thTabBtn{display:none!important}'+
+      '#sheetProfile [data-psec="cmds"],#sheetProfile [data-psec="gifts"]{display:none!important}'+
+      '#sheetProfile [data-psec="info"] .kv,#sheetProfile [data-psec="info"] .ptile,#sheetProfile .adminsec,#sheetProfile .prow{background:transparent!important;background-image:none!important;border-color:rgba(255,255,255,.14)!important;box-shadow:none!important}'+
+      '#sheetProfile [data-psec="info"] .kv b,#sheetProfile [data-psec="info"] .kv span,#sheetProfile [data-psec="info"] .ptile b,#sheetProfile [data-psec="info"] .ptile span,#sheetProfile .sec h4,#sheetProfile .adminsec label{color:#fff!important;-webkit-text-fill-color:#fff!important}';
     (document.head||document.documentElement).appendChild(st);
   }catch(e){}
 })();
