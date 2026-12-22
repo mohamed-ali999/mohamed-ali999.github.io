@@ -1,9 +1,10 @@
-/* lock.js v5 — «حماية حسابك»: باسورد إضافي قبل الدخول للحساب.
+/* lock.js v6 — «حماية حسابك»: باسورد إضافي قبل الدخول للحساب.
    - الباسورد مش متخزن زي ما هو: SHA-256 مع salt عشوائي لكل مستخدم (Web Crypto).
    - التخزين: locks/<uid> = {salt, hash, enabled, lastOk} — قراءة وكتابة لصاحب الحساب بس (قواعد Firebase v36).
    - القفل بيظهر قبل الغرفة وقبل أي بيانات لو آخر دخول ناجح عدّى عليه أكتر من ساعة.
    - مفيش استرجاع: لا كود ولا أدمن. التعطيل بس من داخل الحساب بالباسورد الصح.
-   - ملف مستقل: مش بيلمس منطق الموقع، بيضيف كارت في الإعدادات وشاشة قفل بس. */
+   - ملف مستقل: مش بيلمس منطق الموقع، بيضيف كارت في الإعدادات وشاشة قفل بس.
+   - v6: بياخد Firebase من window.__app، ولو مش موجود بيهيّئ نسخته بنفسه — عشان ما يتكسرش لو الموقع غيّر أسماء الدوال العامة. */
 (function () {
   if (window.__acctLockGuard) return;
 
@@ -29,17 +30,57 @@
     var d = await window.crypto.subtle.digest("SHA-256", data);
     return hex(new Uint8Array(d));
   }
-  function api() { return window.S && window.S.auth ? window : null; }
+  /* ---------- فايربيز: من الموقع لو متاح، وإلا نسخة خاصة بالميزة ---------- */
+  var CFG = {
+    apiKey: "AIzaSyAwSu43CiHHXTwZmcYr26NonC7efzVbVw4",
+    authDomain: "mafiachat99.firebaseapp.com",
+    databaseURL: "https://mafiachat99-default-rtdb.firebaseio.com",
+    projectId: "mafiachat99"
+  };
+  var F = null, Fwait = null;
+  function fb() {
+    if (F) return Promise.resolve(F);
+    if (Fwait) return Fwait;
+    Fwait = (async function () {
+      try {
+        var d = await import("https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js");
+        var a = await import("https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js");
+        var app = window.__app, auth, db;
+        if (app && app.db && app.auth) { auth = app.auth; db = app.db; }
+        else {
+          var am = await import("https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js");
+          var apps = (am.getApps ? am.getApps() : []);
+          var fbapp = apps.length ? am.getApp() : am.initializeApp(CFG);
+          auth = a.getAuth(fbapp); db = d.getDatabase(fbapp);
+        }
+        F = { auth: auth, db: db, ref: d.ref, get: d.get, set: d.set, signOut: a.signOut, authStateReady: a.authStateReady };
+        return F;
+      } catch (e) { Fwait = null; return null; }
+    })();
+    return Fwait;
+  }
+  function myUid() {
+    var a = window.__app;
+    return (a && a.auth && a.auth.currentUser && a.auth.currentUser.uid) || (a && a.prof && a.prof.uid) || "";
+  }
+  function profName() {
+    var a = window.__app;
+    return (a && a.prof && a.prof.username) || "";
+  }
   async function readLock(uid) {
+    var f = await fb();
+    if (!f) return { ok: false, err: "NOFB" };
     try {
-      var snap = await window.get(window.dbRef(PATH + uid));
+      var snap = await f.get(f.ref(f.db, PATH + uid));
       return { ok: true, val: snap.val() };
     } catch (e) {
       return { ok: false, err: (e && (e.code || e.message)) || "ERR" };
     }
   }
   async function writeLock(uid, obj) {
-    try { await window.set(window.dbRef(PATH + uid), obj); return { ok: true }; }
+    var f = await fb();
+    if (!f) return { ok: false, err: "NOFB" };
+    try { await f.set(f.ref(f.db, PATH + uid), obj); return { ok: true }; }
     catch (e) { return { ok: false, err: (e && (e.code || e.message)) || "ERR" }; }
   }
   function rulesMsg(err) {
@@ -162,12 +203,15 @@
     w.style.display = "flex";
     var who = $("mdlkWho");
     if (who) {
-      var uname = (window.S && window.S.prof && window.S.prof.username) || "";
+      var uname = profName();
       if (uname) { who.textContent = "@" + uname; who.style.display = "inline-block"; }
       else if (S.uid) {
-        window.get(window.dbRef("users/" + S.uid + "/username")).then(function (snap) {
-          var u = snap.val();
-          if (u && $("mdlkWho")) { $("mdlkWho").textContent = "@" + u; $("mdlkWho").style.display = "inline-block"; }
+        fb().then(function (f) {
+          if (!f) return;
+          return f.get(f.ref(f.db, "users/" + S.uid + "/username")).then(function (snap) {
+            var u = snap.val();
+            if (u && $("mdlkWho")) { $("mdlkWho").textContent = "@" + u; $("mdlkWho").style.display = "inline-block"; }
+          });
         }).catch(function () {});
       }
     }
@@ -197,7 +241,7 @@
     go.disabled = false;
     if (h === S.lock.hash) {
       S.tries = 0;
-      try { await window.set(window.dbRef(PATH + S.uid + "/lastOk"), Date.now()); } catch (e) {}
+      try { var _f = await fb(); if (_f) await _f.set(_f.ref(_f.db, PATH + S.uid + "/lastOk"), Date.now()); } catch (e) {}
       S.released = true;
       hideLock();
       release();
@@ -216,18 +260,14 @@
   }
 
   function doLogout() {
-    try {
-      var auth = window.S && window.S.auth;
-      import("https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js").then(function (m) {
-        return m.signOut(auth);
-      }).then(function () {
-        try { localStorage.removeItem("md_authuid"); localStorage.removeItem("md_authmode"); } catch (e) {}
-        location.reload();
-      }).catch(function () {
-        try { localStorage.removeItem("md_authuid"); localStorage.removeItem("md_authmode"); } catch (e) {}
-        location.reload();
-      });
-    } catch (e) { location.reload(); }
+    (async function () {
+      try {
+        var f = await fb();
+        if (f && f.auth) await f.signOut(f.auth);
+      } catch (e) {}
+      try { localStorage.removeItem("md_authuid"); localStorage.removeItem("md_authmode"); } catch (e) {}
+      location.reload();
+    })();
   }
 
   /* ---------- البوابة ---------- */
@@ -262,9 +302,10 @@
   function watch() {
     var started = Date.now();
     (function wait() {
-      var auth = window.S && window.S.auth;
+      var a = window.__app;
+      var auth = a && a.auth;
       if (!auth) {
-        if (Date.now() - started > 12000) { release(); return; }   /* مفيش فايربيز → متقفلش الموقع */
+        if (Date.now() - started > 15000) { release(); return; }   /* مفيش فايربيز → متقفلش الموقع */
         setTimeout(wait, 150); return;
       }
       /* بنستنى فايربيز يحدد حالة الدخول الأول، عشان مفتحش الموقع غلط قبل ما أعرف مين داخل */
@@ -344,7 +385,7 @@
   }
 
   async function refresh() {
-    var uid = (window.S && window.S.prof && window.S.prof.uid) || (window.S && window.S.user && window.S.user.uid);
+    var uid = myUid();
     if (!uid) return;
     S.uid = uid;
     var r = await readLock(uid);
@@ -353,7 +394,7 @@
   }
 
   async function enable() {
-    var uid = (window.S && window.S.prof && window.S.prof.uid) || S.uid;
+    var uid = myUid() || S.uid;
     var p1 = ($("setLkP1") || {}).value || "", p2 = ($("setLkP2") || {}).value || "";
     var er = $("setLkErr");
     if (!uid) { say(er, "مش قادر أحدد حسابك — حدّث الصفحة."); return; }
@@ -383,7 +424,7 @@
   }
 
   async function disable() {
-    var uid = (window.S && window.S.prof && window.S.prof.uid) || S.uid;
+    var uid = myUid() || S.uid;
     var er = $("setLkErr2");
     var pw = ($("setLkCur") || {}).value || "";
     if (!uid) { say(er, "مش قادر أحدد حسابك — حدّث الصفحة."); return; }
@@ -440,7 +481,7 @@
   }
 
   window.__acctLockGuard = {
-    v: 1,
+    v: 6,
     state: function () { return { uid: S.uid, enabled: !!(S.lock && S.lock.enabled), released: S.released }; },
     check: function (u) { return check(u); },
     submit: submit,
