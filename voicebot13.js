@@ -14,6 +14,9 @@
     return String(st.botName || "").trim() || "عواطلي باشا (بوت)";
   }
   var BOT_UID = "bot_voice";
+  /* روم «اسأل الغباء الاصطناعي»: البوت يرد في الشات بس ومش يقعد على مايك */
+  var NO_MIC_ROOMS = { room_ai_ask: 1 };
+  function isNoMicRoom(r) { return !!NO_MIC_ROOMS[String(r || "")]; }
   /* عنوان Worker الصوت (جيمناي). بيتقرأ من settings.ttsProxy ولو مش موجود يستخدم الثابت ده */
   var TTS_PROXY = "https://mafia-tts.max62076207.workers.dev";
   /* هوية النسخة: كل تاب/جهاز ليه iid — اللي ماسك مقعد البوت هو القائد الوحيد */
@@ -376,6 +379,7 @@
   async function takeSeat() {
     var st = S(), room = st.room, F = A();
     if (!room || !F) return false;
+    if (isNoMicRoom(room)) { if (VB.seat) { try { await dropSeat(); } catch (e) {} } return false; }
     var mine = botSeatRec();
     if (mine) {
       /* فيه مقعد بوت موجود: لو مش بتاعي وحد لسه حي — أنا مش القائد، أسكت */
@@ -450,9 +454,11 @@
     VB.hold = true;                 /* أمر صريح: يفضل على المايك لحد ما يتقاله ينزل */
     var seated = await takeSeat();
     pill();
-    botSay(seated
-      ? "أنا " + botName() + ". طلعت على المايك 🎙️"
-      : "أنا " + botName() + ". هتكلم من غير ما اخد مقعد مايك");
+    botSay(isNoMicRoom(VB.room)
+      ? "أنا " + botName() + ". برد هنا في الشات بس، ومش بنزل على المايك في الروم دي."
+      : (seated
+        ? "أنا " + botName() + ". طلعت على المايك 🎙️"
+        : "أنا " + botName() + ". هتكلم من غير ما اخد مقعد مايك"));
   }
   async function deactivate(quiet) {
     if (!VB.on) return;
