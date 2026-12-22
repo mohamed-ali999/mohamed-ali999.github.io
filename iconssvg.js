@@ -1,4 +1,4 @@
-/* iconssvg.js v7 — إيموجي زراير الواجهة → أيقونات SVG موحّدة.
+/* iconssvg.js v8 — إيموجي زراير الواجهة → أيقونات SVG موحّدة.
    مفيش حذف عناصر ومفيش observers. استبدال محتوى الزرار الداخلي بس،
    أو أيقونة CSS للـ✕ (اللي بتتكرر في كل الشيتات). اللون بيورث لون النص. */
 (function () {
@@ -52,6 +52,25 @@
     if (!name) return;
     if (el.querySelector('svg.cficon')) { el.dataset.cficon = '1'; return; }
     var rest = chars.slice(1).join('').replace(/\uFE0F/g, '').trim();
+    /* لو العنصر فيه أبناء (عنوان + وصف مثلًا) بنستبدل الإيموجي بس جوه أول عقدة نصية،
+       عشان ما نلزقش العنوان بالوصف في سطر واحد */
+    if (el.children.length) {
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      var node, done = false;
+      while (!done && (node = walker.nextNode())) {
+        var raw = node.nodeValue || '';
+        var cs = Array.from(raw.trim());
+        if (!cs.length) continue;
+        if (!(MAP[cs[0]] || MAP[cs[0] + '\uFE0F'])) continue;
+        var holder = document.createElement('span');
+        holder.className = 'cficon-wrap';
+        holder.innerHTML = svg(name) + (cs.slice(1).join('').replace(/\uFE0F/g, '').trim() || '');
+        node.parentNode.replaceChild(holder, node);
+        done = true;
+      }
+      el.dataset.cficon = '1';
+      return;
+    }
     el.innerHTML = svg(name) + (rest ? '<span class="cflabel">' + rest.replace(/[<>&]/g, function (c) { return ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[c]; }) + '</span>' : '');
     el.dataset.cficon = '1';
     if (el.id) setTimeout(function () {
