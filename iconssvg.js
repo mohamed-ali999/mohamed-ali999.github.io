@@ -1,4 +1,4 @@
-/* iconssvg.js v5 — إيموجي زراير الواجهة → أيقونات SVG موحّدة.
+/* iconssvg.js v6 — إيموجي زراير الواجهة → أيقونات SVG موحّدة.
    مفيش حذف عناصر ومفيش observers. استبدال محتوى الزرار الداخلي بس،
    أو أيقونة CSS للـ✕ (اللي بتتكرر في كل الشيتات). اللون بيورث لون النص. */
 (function () {
@@ -41,7 +41,7 @@
   function fix(el) {
     if (!el) return;
     if (el.querySelector('svg.cficon')) { el.dataset.cficon = '1'; return; }
-    if (el.dataset.cficon === '1') { el.removeAttribute('data-cficon'); }
+    if (el.dataset.cficon === '1') { el.dataset.cficon = 'unstable'; return; }
     var t = (el.textContent || '').trim();
     if (!t) return;
     var chars = Array.from(t);
@@ -58,6 +58,7 @@
     var els = document.querySelectorAll('button, a, .btn, .chip, .li-t, .room, .dm-hbtn, .tab, .rico');
     for (var i = 0; i < els.length; i++) {
       var e = els[i];
+      if (e.dataset && e.dataset.cficon === 'unstable') continue;
       if (e.closest('#giftGrid') || e.closest('#giftBar')) continue;
       var t = (e.textContent || '').trim();
       if (!t || t.length > 24) continue;
