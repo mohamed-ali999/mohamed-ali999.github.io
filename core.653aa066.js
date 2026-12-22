@@ -286,18 +286,7 @@ try{Object.assign(window,{S:S,dbRef:dbRef,onValue:onValue,off:off,dbSet:dbSet,db
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bootSnd);else bootSnd();
 }catch(e){try{console.warn("[snd] init",e&&e.message)}catch(_){}}})();
 
-/* ---- حالة العضو تحت أيقونة حسابي (نفس نص القايمة) ---- */
-(function(){try{
- var done=!1;
- function paint(txt){try{var el=document.getElementById("meStatus");if(!el||!txt)return;try{if(el.parentElement!==document.body)document.body.appendChild(el)}catch(e){}el.textContent=txt;el.classList.remove("hidden");requestAnimationFrame(function(){el.classList.add("on")});setTimeout(function(){try{el.classList.remove("on");setTimeout(function(){el.classList.add("hidden")},320)}catch(e){}},60000);done=!0}catch(e){}}
- var n=0,iv=setInterval(function(){n++;try{
-   var st=String((S.prof&&S.prof.status)||"").trim();
-   if(st){clearInterval(iv);paint(st.slice(0,120));return}
-   if(S.prof&&S.prof.uid&&n>8){var uid=S.prof.uid;clearInterval(iv);
-     get(dbRef("users/"+uid+"/status")).then(function(s){var v=s&&s.val();var x=String(v||"").trim();if(x)paint(x.slice(0,120))}).catch(function(){});
-     return}
- }catch(e){}if(n>40)clearInterval(iv)},700);
-}catch(e){}})();
+/* meStatus block removed (طلب محمد) */
 
 /* ---- حارس خلفية الغرفة: يمنع أي مسار تاني يمسحها ---- */
 (function(){try{
