@@ -131,13 +131,13 @@
     "#sheetDM .m .bub *,#sheetDmList .m .bub *{transition:none!important;animation:none!important}",
     "#sheetDM .m,#sheetDmList .m{transition:none!important;animation:none!important}",
     /* v35: في الثيم الفاتح — البروفايل أبيض زي باقي الموقع (مفيش بلوك غامق) */
-    'html[data-theme="light"] #sheetProfile,html[data-theme="light"] #sheetProfile .panel,html[data-theme="light"] #sheetProfile .panel.md-c2bg{background:#ffffff!important;background-image:none!important;color:#1a1330!important}',
-    'html[data-theme="light"] #sheetProfile .kv,html[data-theme="light"] #sheetProfile .adminsec,html[data-theme="light"] #sheetProfile .prow{background:transparent!important;color:#1a1330!important;border-color:rgba(23,20,35,.12)!important}',
-    'html[data-theme="light"] #sheetProfile .kv b,html[data-theme="light"] #sheetProfile .kv span,html[data-theme="light"] #sheetProfile .adminsec label,html[data-theme="light"] #sheetProfile .sec h4{color:#1a1330!important;-webkit-text-fill-color:#1a1330!important;text-shadow:none!important}',
-    'html[data-theme="light"] #sheetProfile #profTabs{background:#ffffff!important;border-color:rgba(23,20,35,.10)!important}',
-    'html[data-theme="light"] #sheetProfile #profTabs *{color:#1a1330!important;-webkit-text-fill-color:#1a1330!important;text-shadow:none!important}',
-    'html[data-theme="light"] #sheetProfile #profTabs .ptab.on,html[data-theme="light"] #sheetProfile #profTabs .on{background:rgba(139,92,246,.16)!important;color:#5b21b6!important}',
-    'html[data-theme="light"] #sheetProfile .phead .x svg{stroke:#1a1330!important;color:#1a1330!important;filter:none!important}',
+    'html[data-theme="light"] #sheetProfile,html[data-theme="light"] #sheetProfile .panel,html[data-theme="light"] #sheetProfile .panel.md-c2bg{background:linear-gradient(180deg,#161a26,#0f1115)!important;background-image:linear-gradient(180deg,#161a26,#0f1115)!important;color:#fff!important}',
+    'html[data-theme="light"] #sheetProfile .kv,html[data-theme="light"] #sheetProfile .adminsec,html[data-theme="light"] #sheetProfile .prow{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.14)!important}',
+    'html[data-theme="light"] #sheetProfile .kv b,html[data-theme="light"] #sheetProfile .kv span,html[data-theme="light"] #sheetProfile .adminsec label,html[data-theme="light"] #sheetProfile .sec h4{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important}',
+    'html[data-theme="light"] #sheetProfile #profTabs{background:transparent!important;border-color:rgba(255,255,255,.12)!important}',
+    'html[data-theme="light"] #sheetProfile #profTabs *{color:rgba(255,255,255,.78)!important;-webkit-text-fill-color:rgba(255,255,255,.78)!important;text-shadow:none!important}',
+    'html[data-theme="light"] #sheetProfile #profTabs .ptab.on,html[data-theme="light"] #sheetProfile #profTabs .on{background:transparent!important;color:#fff!important;-webkit-text-fill-color:#fff!important}',
+    'html[data-theme="light"] #sheetProfile .phead .x svg{stroke:#fff!important;color:#fff!important;filter:none!important}',
     /* v28: شريط التابات الحقيقي (divs جوه #profTabs) فوق آخر صورة المحتوى — مفيش أي شريط أبيض */
     "html[data-th] #sheetProfile .panel.glass,html[data-theme] #sheetProfile .panel.glass,html #sheetProfile .panel.glass,#sheetProfile .panel.glass,#sheetProfile .panel{background:#171423!important;background-image:none!important;background-color:#171423!important}",
     "#sheetProfile #profTabs{margin:-46px 0 0!important;height:46px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:22px!important;position:relative!important;z-index:6!important;background:linear-gradient(180deg,rgba(23,20,35,0) 0%,rgba(23,20,35,.55) 45%,rgba(23,20,35,.94) 100%)!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0 12px!important;overflow:visible!important}",
@@ -406,9 +406,20 @@
       if(b){ imp(b,'color','#1a1330'); imp(b,'-webkit-text-fill-color','#1a1330'); imp(b,'text-shadow','none'); }
       if(s){ imp(s,'color','#6b6480'); imp(s,'-webkit-text-fill-color','#6b6480'); imp(s,'text-shadow','none'); }
     });
-    if(head){ imp(head,'padding-top','8px'); imp(head,'margin-bottom','0'); imp(head,'background','#f7f6fb');
+    if(head){ imp(head,'padding-top','8px'); imp(head,'margin-bottom','0'); imp(head,'background','#161a26');
       Array.prototype.forEach.call(head.querySelectorAll('*'),function(e){
-        imp(e,'color','#1a1330'); imp(e,'-webkit-text-fill-color','#1a1330'); imp(e,'text-shadow','none'); }); }
+        imp(e,'color','#fff'); imp(e,'-webkit-text-fill-color','#fff'); imp(e,'text-shadow','none'); }); }
+    /* v74: البروفايل الغامق — صفوف شفافة بخط فاصل، وأيقونات الهيدر بيضا */
+    try{
+      var _sh=document.getElementById('sheetProfile')||sheet;
+      Array.prototype.forEach.call(_sh.querySelectorAll('.ptile,.kv,.prow,.adminsec'),function(e){
+        imp(e,'background','transparent'); imp(e,'background-image','none'); imp(e,'box-shadow','none');
+        imp(e,'border','0'); imp(e,'border-bottom','1px solid rgba(255,255,255,.14)');
+      });
+      Array.prototype.forEach.call(_sh.querySelectorAll('.phead button svg,.phead button svg *'),function(e){
+        imp(e,'stroke','#fff'); imp(e,'fill','#fff'); imp(e,'color','#fff'); imp(e,'opacity','1');
+      });
+    }catch(e){}
     var b1=document.getElementById('coverBtn'), b2=document.getElementById('cover2Btn');
     [[b1,'right'],[b2,'left']].forEach(function(p){ var b=p[0]; if(!b) return;
       imp(b,'position','absolute'); imp(b,'top','10px'); imp(b,'z-index','6');
@@ -516,13 +527,13 @@
     var top=document.getElementById('profTop'); if(!top) return;
     var head=sheet.querySelector('.phead'), tabs=document.getElementById('profTabs');
     // 1) البانل فاتح بالكامل
-    imp(panel,'background','#f7f6fb'); imp(panel,'background-image','none'); imp(panel,'color','#1a1330');
+    imp(panel,'background','#161a26'); imp(panel,'background-image','linear-gradient(180deg,#161a26,#0f1115)'); imp(panel,'color','#fff');
     // 3) الهيدر غامق
     if(head){
-      imp(head,'background','#f7f6fb'); imp(head,'border-bottom','1px solid rgba(23,20,35,.08)');
+      imp(head,'background','#161a26'); imp(head,'border-bottom','1px solid rgba(255,255,255,.10)');
       Array.prototype.forEach.call(head.querySelectorAll('*'),function(e){
-        imp(e,'color','#1a1330'); imp(e,'-webkit-text-fill-color','#1a1330'); imp(e,'opacity','1'); imp(e,'text-shadow','none');
-        if(e.tagName==='SVG'||e.tagName==='svg'){ imp(e,'stroke','#1a1330'); imp(e,'color','#1a1330'); }
+        imp(e,'color','#fff'); imp(e,'-webkit-text-fill-color','#fff'); imp(e,'opacity','1'); imp(e,'text-shadow','none');
+        if(e.tagName==='SVG'||e.tagName==='svg'){ imp(e,'stroke','#fff'); imp(e,'color','#fff'); }
       });
       Array.prototype.forEach.call(head.querySelectorAll('svg,svg *'),function(e){ imp(e,'stroke','#1a1330'); imp(e,'opacity','1'); });
     }
@@ -541,8 +552,8 @@
       imp(tabs,'position','relative'); imp(tabs,'z-index','2'); imp(tabs,'display','flex');
       imp(tabs,'flex-wrap','nowrap'); imp(tabs,'justify-content','space-between');
       imp(tabs,'align-items','stretch'); imp(tabs,'gap','2px');
-      imp(tabs,'background','#f7f6fb'); imp(tabs,'border-top','1px solid rgba(23,20,35,.08)');
-      imp(tabs,'border-bottom','1px solid rgba(23,20,35,.08)'); imp(tabs,'box-shadow','none');
+      imp(tabs,'background','transparent'); imp(tabs,'border-top','1px solid rgba(255,255,255,.12)');
+      imp(tabs,'border-bottom','1px solid rgba(255,255,255,.12)'); imp(tabs,'box-shadow','none');
       imp(tabs,'padding','0 4px'); imp(tabs,'margin','0'); imp(tabs,'overflow-x','auto');
       Array.prototype.forEach.call(tabs.children,function(t){
         if(t.classList.contains('hidden')||t.style.display==='none'){ return; }
@@ -567,15 +578,16 @@
     var xpl=document.getElementById('profXpLabel'); if(xpl){ imp(xpl,'display','block'); imp(xpl,'position','relative'); imp(xpl,'z-index','2'); imp(xpl,'margin','6px 0 0'); }
   }
   function pinTabs(){
+    try{var _s53=document.getElementById('__cfV53css'); if(_s53&&_s53.parentNode){_s53.parentNode.appendChild(_s53);} }catch(e){}
     var tabs=document.getElementById('profTabs'); if(!tabs) return;
     try{
-      if((tabs.style.backgroundColor||'')!=='rgb(247, 246, 251)'){ imp(tabs,'background-color','#f7f6fb'); }
-      imp(tabs,'background-image','none'); imp(tabs,'border-radius','16px 16px 0 0');
+      if((tabs.style.backgroundColor||'')!=='rgba(0, 0, 0, 0)'){ imp(tabs,'background-color','transparent'); }
+      imp(tabs,'background-image','none'); imp(tabs,'border-radius','0');
       imp(tabs,'padding','0 4px'); imp(tabs,'margin','8px 0 0');
       Array.prototype.forEach.call(tabs.children,function(t){
         if(t.classList.contains('hidden')) return;
         var on=t.classList.contains('on');
-        var want=on?'rgb(124, 58, 237)':'rgb(107, 100, 128)';
+        var want=on?'#ffffff':'rgba(255,255,255,.75)';
         if((t.style.color||'')!==want){ imp(t,'color',want); imp(t,'-webkit-text-fill-color',want); }
         imp(t,'background-color','transparent'); imp(t,'background-image','none');
       });
@@ -589,11 +601,19 @@
   window.addEventListener('click',function(){ setTimeout(styleProfile,400); },true);
   try{
     var st=document.createElement('style'); st.id='__cfV53css';
-    st.textContent='#sheetProfile .panel.glass,#sheetProfile .panel{background:#f7f6fb!important;background-image:none!important}'+
-      '#sheetProfile .phead h3{color:#1a1330!important;-webkit-text-fill-color:#1a1330!important}'+
-      '#sheetProfile .phead .x svg,#sheetProfile .phead .x svg *{stroke:#1a1330!important;color:#1a1330!important;opacity:1!important}'+
+    st.textContent='#sheetProfile .panel.glass,#sheetProfile .panel{background:#161a26!important;background-image:linear-gradient(180deg,#161a26,#0f1115)!important}'+
+      '#sheetProfile .phead h3{color:#fff!important;-webkit-text-fill-color:#fff!important}'+
+      '#sheetProfile .phead .x svg,#sheetProfile .phead .x svg *{stroke:#fff!important;color:#fff!important;opacity:1!important}'+
       '#profTop{overflow:visible!important}'+
-      '#profTabs{background:#f7f6fb!important}';
+      '#profTabs{background:transparent!important}'+
+      '#sheetProfile #profTabs button[data-ptab="cmds"],#sheetProfile #profTabs button[data-ptab="gifts"],#sheetProfile #profTabs #thTabBtn{display:none!important}'+
+      '#sheetProfile [data-psec="cmds"],#sheetProfile [data-psec="gifts"]{display:none!important}'+
+      'html body #sheetProfile [data-psec="info"] .ptile,html body #sheetProfile [data-psec="info"] .kv,html body #sheetProfile .prow,html body #sheetProfile .adminsec{background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.14)!important}'+
+      '#sheetProfile .ptiles > *, #sheetProfile #profStats > div, html[data-theme="dark"] #profDetails .kv, html[data-theme="dark"] #profStats .ptile, #profDetails .kv, #profStats .ptile, #sheetProfile .adminsec .ptile{background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.14)!important}'+
+      'html body #sheetProfile [data-psec="info"] .ptile:last-child,html body #sheetProfile [data-psec="info"] .kv:last-child{border-bottom:0!important}'+
+      'html body #sheetProfile .phead button svg,html body #sheetProfile .phead button svg *{stroke:#fff!important;color:#fff!important;fill:#fff!important;opacity:1!important}'+
+      '#sheetProfile [data-psec="info"] .kv,#sheetProfile [data-psec="info"] .ptile,#sheetProfile .adminsec,#sheetProfile .prow{background:transparent!important;background-image:none!important;border-color:rgba(255,255,255,.14)!important;box-shadow:none!important}'+
+      '#sheetProfile [data-psec="info"] .kv b,#sheetProfile [data-psec="info"] .kv span,#sheetProfile [data-psec="info"] .ptile b,#sheetProfile [data-psec="info"] .ptile span,#sheetProfile .sec h4,#sheetProfile .adminsec label{color:#fff!important;-webkit-text-fill-color:#fff!important}';
     (document.head||document.documentElement).appendChild(st);
   }catch(e){}
 })();
