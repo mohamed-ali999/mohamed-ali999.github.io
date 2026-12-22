@@ -591,7 +591,7 @@
     st.textContent=[
       '#sheetDM,#sheetDM .panel,#sheetDM .dm-panel,#sheetDM .dm-head,#dmList,#dmList .m,#dmList .m .bub,#dmList .m .bub *{',
       'animation:none!important;transform:none!important;will-change:auto!important}',
-      '#sheetDM{transition:opacity .15s ease!important}',
+      '#sheetDM,#sheetDM .panel,#sheetDM .dm-panel{transition:opacity .15s ease!important}',
       '#dmList,#dmList .m,#dmList .m .bub{transition:none!important}',
       '#sheetDM.dm-full .panel,#sheetDM .panel.dm-full{animation:none!important;transform:none!important}'
     ].join('');
