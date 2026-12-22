@@ -367,6 +367,24 @@
           if(j===0) sp[j].style.setProperty('opacity','1','important');
         }
       }
+      /* كروت الإحصائيات (#profStats .ptile): b = القيمة، span = العنوان */
+      var tiles=document.querySelectorAll('#profStats .ptile');
+      for(var k=0;k<tiles.length;k++){
+        var t=tiles[k];
+        var bs=t.querySelectorAll('b');
+        for(var m=0;m<bs.length;m++){
+          bs[m].style.setProperty('color',val,'important');
+          bs[m].style.setProperty('-webkit-text-fill-color',val,'important');
+          bs[m].style.setProperty('text-shadow','none','important');
+        }
+        var ls=t.querySelectorAll('span');
+        for(var n=0;n<ls.length;n++){
+          ls[n].style.setProperty('color',lab,'important');
+          ls[n].style.setProperty('-webkit-text-fill-color',lab,'important');
+          ls[n].style.setProperty('text-shadow','none','important');
+          ls[n].style.setProperty('opacity','1','important');
+        }
+      }
     }catch(e){}
   }
   function design(){
