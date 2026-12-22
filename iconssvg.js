@@ -30,8 +30,8 @@
   var MAP = { '✕': 'x', '⋮': 'dots', '−': 'minus', '☺': 'smile', '⊘': 'ban', '⚙': 'gear', '⚙️': 'gear',
     '↑': 'up', '⤢': 'expand', '🔇': 'mute', '⏸': 'pause', '→': 'back', '⎋': 'logout', '➕': 'plus',
     '🎵': 'music', '🎡': 'wheel', '💬': 'support', '🎮': 'gamepad', '🦅': 'vip', '🤖': 'ai' };
-  var CSS = '.cficon{vertical-align:-3px;flex:0 0 auto;display:inline-block}' +
-    '.x .cficon{width:16px;height:16px;vertical-align:0}' +
+  var CSS = '.cficon{width:18px!important;height:18px!important;min-width:18px!important;vertical-align:-3px;flex:0 0 auto;display:inline-block}' +
+    '.x .cficon{width:16px!important;height:16px!important;min-width:16px!important;vertical-align:0}' +
     'button .cficon, a .cficon, .btn .cficon{margin-inline-end:4px}';
 
   function style() {
