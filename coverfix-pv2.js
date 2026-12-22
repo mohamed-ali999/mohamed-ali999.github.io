@@ -406,9 +406,9 @@
       if(b){ imp(b,'color','#1a1330'); imp(b,'-webkit-text-fill-color','#1a1330'); imp(b,'text-shadow','none'); }
       if(s){ imp(s,'color','#6b6480'); imp(s,'-webkit-text-fill-color','#6b6480'); imp(s,'text-shadow','none'); }
     });
-    if(head){ imp(head,'padding-top','8px'); imp(head,'margin-bottom','0'); imp(head,'background','#f7f6fb');
+    if(head){ imp(head,'padding-top','8px'); imp(head,'margin-bottom','0'); imp(head,'background','#161a26');
       Array.prototype.forEach.call(head.querySelectorAll('*'),function(e){
-        imp(e,'color','#1a1330'); imp(e,'-webkit-text-fill-color','#1a1330'); imp(e,'text-shadow','none'); }); }
+        imp(e,'color','#fff'); imp(e,'-webkit-text-fill-color','#fff'); imp(e,'text-shadow','none'); }); }
     var b1=document.getElementById('coverBtn'), b2=document.getElementById('cover2Btn');
     [[b1,'right'],[b2,'left']].forEach(function(p){ var b=p[0]; if(!b) return;
       imp(b,'position','absolute'); imp(b,'top','10px'); imp(b,'z-index','6');
