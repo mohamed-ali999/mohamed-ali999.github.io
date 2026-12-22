@@ -10,7 +10,8 @@
 
   function natural(t) {
     var p = document.createElement('span');
-    p.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font:inherit;letter-spacing:inherit;pointer-events:none;left:-9999px;top:0';
+    p.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;pointer-events:none;left:-9999px;top:0';
+    try { var cs = getComputedStyle(t); p.style.font = cs.font; p.style.letterSpacing = cs.letterSpacing; p.style.fontFamily = cs.fontFamily; p.style.fontSize = cs.fontSize; p.style.fontWeight = cs.fontWeight; } catch (e) {}
     p.textContent = (t.textContent || '').replace(/\s+/g, ' ').trim();
     (t.parentElement || document.body).appendChild(p);
     var w = Math.ceil(p.getBoundingClientRect().width) || 0;
@@ -63,6 +64,16 @@
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () { watch(); });
   } else { watch(); }
+  // إعادة قياس واحدة بعد تحميل الخطوط (الخط المتغيّر بيغيّر المقاس)
+  try {
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        var l = document.getElementById('dmList'); if (!l) return;
+        Array.prototype.forEach.call(l.querySelectorAll(SEL), function (b) { b.removeAttribute('data-cfw'); });
+        fix();
+      });
+    }
+  } catch (e) {}
   // المحاولة الوحيدة الإضافية: لو القائمة لسه مش موجودة وقت التحميل
   if (!watch()) {
     var tries = 0;
