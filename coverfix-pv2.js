@@ -578,6 +578,7 @@
     var xpl=document.getElementById('profXpLabel'); if(xpl){ imp(xpl,'display','block'); imp(xpl,'position','relative'); imp(xpl,'z-index','2'); imp(xpl,'margin','6px 0 0'); }
   }
   function pinTabs(){
+    try{var _s53=document.getElementById('__cfV53css'); if(_s53&&_s53.parentNode){_s53.parentNode.appendChild(_s53);} }catch(e){}
     var tabs=document.getElementById('profTabs'); if(!tabs) return;
     try{
       if((tabs.style.backgroundColor||'')!=='rgba(0, 0, 0, 0)'){ imp(tabs,'background-color','transparent'); }
@@ -608,6 +609,7 @@
       '#sheetProfile #profTabs button[data-ptab="cmds"],#sheetProfile #profTabs button[data-ptab="gifts"],#sheetProfile #profTabs #thTabBtn{display:none!important}'+
       '#sheetProfile [data-psec="cmds"],#sheetProfile [data-psec="gifts"]{display:none!important}'+
       'html body #sheetProfile [data-psec="info"] .ptile,html body #sheetProfile [data-psec="info"] .kv,html body #sheetProfile .prow,html body #sheetProfile .adminsec{background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.14)!important}'+
+      '#sheetProfile .ptiles > *, #sheetProfile #profStats > div, html[data-theme="dark"] #profDetails .kv, html[data-theme="dark"] #profStats .ptile, #profDetails .kv, #profStats .ptile, #sheetProfile .adminsec .ptile{background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.14)!important}'+
       'html body #sheetProfile [data-psec="info"] .ptile:last-child,html body #sheetProfile [data-psec="info"] .kv:last-child{border-bottom:0!important}'+
       'html body #sheetProfile .phead button svg,html body #sheetProfile .phead button svg *{stroke:#fff!important;color:#fff!important;fill:none!important;opacity:1!important}'+
       '#sheetProfile [data-psec="info"] .kv,#sheetProfile [data-psec="info"] .ptile,#sheetProfile .adminsec,#sheetProfile .prow{background:transparent!important;background-image:none!important;border-color:rgba(255,255,255,.14)!important;box-shadow:none!important}'+
