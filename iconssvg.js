@@ -1,4 +1,4 @@
-/* iconssvg.js v6 — إيموجي زراير الواجهة → أيقونات SVG موحّدة.
+/* iconssvg.js v7 — إيموجي زراير الواجهة → أيقونات SVG موحّدة.
    مفيش حذف عناصر ومفيش observers. استبدال محتوى الزرار الداخلي بس،
    أو أيقونة CSS للـ✕ (اللي بتتكرر في كل الشيتات). اللون بيورث لون النص. */
 (function () {
@@ -38,10 +38,12 @@
     var s = document.getElementById('__cfIconCss');
     if (!s) { s = document.createElement('style'); s.id = '__cfIconCss'; s.textContent = CSS; document.head.appendChild(s); }
   }
+  var SKIP = {};
   function fix(el) {
     if (!el) return;
     if (el.querySelector('svg.cficon')) { el.dataset.cficon = '1'; return; }
     if (el.dataset.cficon === '1') { el.dataset.cficon = 'unstable'; return; }
+    if (el.id && SKIP[el.id]) return;
     var t = (el.textContent || '').trim();
     if (!t) return;
     var chars = Array.from(t);
@@ -52,6 +54,10 @@
     var rest = chars.slice(1).join('').replace(/\uFE0F/g, '').trim();
     el.innerHTML = svg(name) + (rest ? '<span class="cflabel">' + rest.replace(/[<>&]/g, function (c) { return ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[c]; }) + '</span>' : '');
     el.dataset.cficon = '1';
+    if (el.id) setTimeout(function () {
+      var cur = document.getElementById(el.id);
+      if (cur && !cur.querySelector('svg.cficon')) SKIP[el.id] = 1;
+    }, 900);
   }
   function pass() {
     style();
@@ -59,6 +65,7 @@
     for (var i = 0; i < els.length; i++) {
       var e = els[i];
       if (e.dataset && e.dataset.cficon === 'unstable') continue;
+      if (e.id && SKIP[e.id]) continue;
       if (e.closest('#giftGrid') || e.closest('#giftBar')) continue;
       var t = (e.textContent || '').trim();
       if (!t || t.length > 24) continue;
