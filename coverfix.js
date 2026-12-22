@@ -640,7 +640,8 @@
       var n=l.children.length;
       var sig=n+':'+(l.firstElementChild?Math.round(l.firstElementChild.getBoundingClientRect().width):0);
       if(sig===last) stable++; else { stable=0; last=sig; }
-      if(stable>=2 || frames>40){ reveal(l); return; }
+      var waited = frames*16;
+      if((waited>700 && stable>=3) || frames>90){ reveal(l); return; }
       requestAnimationFrame(tick);
     })();
   }
