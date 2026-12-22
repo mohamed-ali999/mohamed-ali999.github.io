@@ -1,4 +1,4 @@
-/* iconssvg.js v4 — إيموجي زراير الواجهة → أيقونات SVG موحّدة.
+/* iconssvg.js v5 — إيموجي زراير الواجهة → أيقونات SVG موحّدة.
    مفيش حذف عناصر ومفيش observers. استبدال محتوى الزرار الداخلي بس،
    أو أيقونة CSS للـ✕ (اللي بتتكرر في كل الشيتات). اللون بيورث لون النص. */
 (function () {
@@ -39,7 +39,9 @@
     if (!s) { s = document.createElement('style'); s.id = '__cfIconCss'; s.textContent = CSS; document.head.appendChild(s); }
   }
   function fix(el) {
-    if (!el || el.dataset.cficon === '1') return;
+    if (!el) return;
+    if (el.querySelector('svg.cficon')) { el.dataset.cficon = '1'; return; }
+    if (el.dataset.cficon === '1') { el.removeAttribute('data-cficon'); }
     var t = (el.textContent || '').trim();
     if (!t) return;
     var chars = Array.from(t);
@@ -68,4 +70,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pass); else pass();
   [300, 900, 1800, 3000, 4500].forEach(function (t) { setTimeout(pass, t); });
   document.addEventListener('click', function () { setTimeout(pass, 350); setTimeout(pass, 1200); setTimeout(pass, 2600); }, true);
+  /* التطبيق بيعيد رسم أزرار كتير (لستة الغرف، البروفايل) بعد ما بنستبدل —
+     فبنعيد المحاولة كل 1.5 ثانية. مش observer ومفيش حذف عناصر. */
+  setInterval(pass, 1500);
 })();
