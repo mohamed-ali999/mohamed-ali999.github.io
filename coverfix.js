@@ -468,6 +468,15 @@
   window.__cfDesign=design;
   design(); setTimeout(design,400); setTimeout(design,1200);
   document.addEventListener('click',function(){ setTimeout(design,350); setTimeout(design,1100); },true);
+  /* التطبيق بيكتب ألوان صفوف المعلومات inline بـ!important بعد رسم البروفايل،
+     فبنعيد تلوينها وهي مفتوحة (مش observer — مؤقّت بسيط بيقف لوحده لما الشيت يتقفل) */
+  setInterval(function(){
+    try{
+      var sh=document.getElementById('sheetProfile'); if(!sh) return;
+      if(getComputedStyle(sh).display==='none') return;
+      detColors();
+    }catch(e){}
+  },700);
 
   /* ===== avatar shortcut menu ===== */
   var menu=null;
