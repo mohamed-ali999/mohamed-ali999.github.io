@@ -1,6 +1,6 @@
 /* تنبيه الساعة: بعد ساعة استخدام متواصل يظهر تنبيه ودّي مرة واحدة في الجلسة */
 (function(){
-  var LIMIT_MS = 20000; /* TEST VALUE - يرجع 60 دقيقة بعد الاختبار */
+  var LIMIT_MS = 60 * 60 * 1000; /* ساعة استخدام متواصل */
   var acc = 0, last = Date.now(), fired = false, pending = false, timer = null, micTimer = null;
   function visible(){ return document.visibilityState === "visible"; }
   function app(){ return window.__app || {}; }
