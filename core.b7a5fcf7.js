@@ -482,7 +482,7 @@ try{Object.assign(window,{S:S,dbRef:dbRef,onValue:onValue,off:off,dbSet:dbSet,db
    b.style.setProperty("background",mine?"#7c3aed":"#ffffff","important");
    var _fg=mine?"#ffffff":"#1a1430";
    b.style.setProperty("color",_fg,"important");
-   b.style.setProperty("border","0","important");
+   /* v76: البوردن سايبه زي ما التطبيق كتبه — الكتابة بالتبادل معاه كانت بتعمل رعشة 1.8px */
    b.style.setProperty("border-radius",mine?"14px 14px 4px 14px":"14px 14px 14px 4px","important");
    b.style.setProperty("padding","8px 12px 6px","important");
    b.style.setProperty("max-width","88%","important");
