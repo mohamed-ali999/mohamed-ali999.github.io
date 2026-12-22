@@ -1,10 +1,11 @@
-/* lock.js v6 — «حماية حسابك»: باسورد إضافي قبل الدخول للحساب.
+/* lock.js v7 — «حماية حسابك»: باسورد إضافي قبل الدخول للحساب.
    - الباسورد مش متخزن زي ما هو: SHA-256 مع salt عشوائي لكل مستخدم (Web Crypto).
    - التخزين: locks/<uid> = {salt, hash, enabled, lastOk} — قراءة وكتابة لصاحب الحساب بس (قواعد Firebase v36).
    - القفل بيظهر قبل الغرفة وقبل أي بيانات لو آخر دخول ناجح عدّى عليه أكتر من ساعة.
    - مفيش استرجاع: لا كود ولا أدمن. التعطيل بس من داخل الحساب بالباسورد الصح.
    - ملف مستقل: مش بيلمس منطق الموقع، بيضيف كارت في الإعدادات وشاشة قفل بس.
-   - v6: بياخد Firebase من window.__app، ولو مش موجود بيهيّئ نسخته بنفسه — عشان ما يتكسرش لو الموقع غيّر أسماء الدوال العامة. */
+   - v6: بياخد Firebase من window.__app، ولو مش موجود بيهيّئ نسخته بنفسه — عشان ما يتكسرش لو الموقع غيّر أسماء الدوال العامة.
+   - v7: الشاشة بتفرض pointer-events:auto!important على نفسها — سكربت «sweep» في index.html بيلغي الضغط على أي طبقة فوق شاشة الدخول. */
 (function () {
   if (window.__acctLockGuard) return;
 
@@ -100,7 +101,8 @@
       "#mdlkV{position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;background:#f7f6fb;color:#1a1330;direction:rtl;font-family:inherit}" +
       "#mdlkV .sp{width:28px;height:28px;border-radius:50%;border:3px solid rgba(139,92,246,.22);border-top-color:#8b5cf6;animation:mdlkSpin .8s linear infinite}" +
       "@keyframes mdlkSpin{to{transform:rotate(360deg)}}" +
-      "#mdlkS{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:22px;background:linear-gradient(160deg,#f6f2ff,#efe9fb);color:#1a1430;direction:rtl;font-family:inherit;text-align:center}" +
+      "#mdlkS{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:22px;background:linear-gradient(160deg,#f6f2ff,#efe9fb);color:#1a1430;direction:rtl;font-family:inherit;text-align:center;pointer-events:auto!important}" +
+      "#mdlkS .card,#mdlkS input,#mdlkS button{pointer-events:auto!important}" +
       "#mdlkS .card{max-width:420px;width:100%;background:#fff;border:1px solid #e3dcf3;border-radius:18px;padding:26px 20px;box-shadow:0 10px 30px rgba(56,32,110,.10)}" +
       "#mdlkS .ic{width:56px;height:56px;margin:0 auto 12px;border-radius:16px;background:#f3edff;display:flex;align-items:center;justify-content:center}" +
       "#mdlkS .ic svg{width:30px;height:30px;stroke:#7c3aed;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}" +
@@ -481,7 +483,7 @@
   }
 
   window.__acctLockGuard = {
-    v: 6,
+    v: 7,
     state: function () { return { uid: S.uid, enabled: !!(S.lock && S.lock.enabled), released: S.released }; },
     check: function (u) { return check(u); },
     submit: submit,
