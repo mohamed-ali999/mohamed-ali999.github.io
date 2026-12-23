@@ -59,6 +59,10 @@
     *{animation:none!important;transition:none!important}
     .js .reveal{opacity:1!important;transform:none!important}
   }
+  .shots{display:flex;gap:10px;overflow-x:auto;padding:2px 0 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .shots::-webkit-scrollbar{display:none}
+  .shots img{flex:0 0 auto;height:220px;width:auto;border-radius:14px;border:1px solid var(--line);background:#1c2026;scroll-snap-align:start}
+  @media (max-width:380px){.shots img{height:200px}}
 </style>
 </head>
 <body>
@@ -81,18 +85,32 @@
           <span class="name">شات قروب العواطلية</span>
           <span class="desc">شات القروب من المتصفح، من غير تطبيق.</span>
         </a>
+        <div class="shots">
+          <img src="me-chat-1.png" alt="شاشة من موقع شات قروب العواطلية" loading="lazy" width="390" height="844">
+          <img src="me-chat-2.png" alt="" loading="lazy" width="390" height="844">
+          <img src="me-chat-3.png" alt="" loading="lazy" width="390" height="844">
+        </div>
       </li>
       <li class="reveal">
         <a href="https://mohamed-ali999.github.io/topdf/">
           <span class="name">pEdf</span>
           <span class="desc">تحويل الملفات من وإلى PDF مع أدوات للمذاكرة.</span>
         </a>
+        <div class="shots">
+          <img src="me-pedf-1.png" alt="شاشة من موقع pEdf" loading="lazy" width="390" height="844">
+          <img src="me-pedf-2.png" alt="" loading="lazy" width="390" height="844">
+        </div>
       </li>
       <li class="reveal">
         <a href="https://web-to-real-app.pages.dev/">
           <span class="name">Web to Real App</span>
           <span class="desc">تحويل موقعك إلى تطبيق أندرويد أصلي.</span>
         </a>
+        <div class="shots">
+          <img src="me-w2r-1.png" alt="شاشة من موقع Web to Real App" loading="lazy" width="390" height="844">
+          <img src="me-w2r-2.png" alt="" loading="lazy" width="390" height="844">
+          <img src="me-w2r-3.png" alt="" loading="lazy" width="390" height="844">
+        </div>
       </li>
     </ul>
   </section>

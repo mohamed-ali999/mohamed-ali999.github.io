@@ -47,6 +47,9 @@
   a .desc{display:block;color:var(--muted);font-size:14px;line-height:1.7}
   a:hover .name{color:var(--accent)}
   a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+  .plain{display:block;padding:15px 0}
+  .plain .name{display:block;font-weight:600;font-size:16px}
+  .plain .desc{display:block;color:var(--muted);font-size:14px;line-height:1.7}
   .projects p{margin:0;color:var(--muted);font-size:15.5px}
   .projects p + p{margin-top:10px}
   footer{margin-top:56px;color:#6f767e;font-size:13px;text-align:center}
@@ -55,6 +58,10 @@
     h1{font-size:23px}
     .hero{border-radius:20px}
   }
+  .shots{display:flex;gap:10px;overflow-x:auto;padding:2px 0 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .shots::-webkit-scrollbar{display:none}
+  .shots img{flex:0 0 auto;height:220px;width:auto;border-radius:14px;border:1px solid var(--line);background:#1c2026;scroll-snap-align:start}
+  @media (max-width:380px){.shots img{height:200px}}
 </style>
 </head>
 <body>
@@ -69,23 +76,37 @@
   <section>
     <h2>مواقعي</h2>
     <ul>
-      <li>
+      <li class="reveal">
         <a href="https://mohamed-ali999.github.io/">
           <span class="name">شات قروب العواطلية</span>
           <span class="desc">شات القروب من المتصفح، من غير تطبيق.</span>
         </a>
+        <div class="shots">
+          <img src="me-chat-1.png" alt="شاشة من موقع شات قروب العواطلية" loading="lazy" width="390" height="844">
+          <img src="me-chat-2.png" alt="" loading="lazy" width="390" height="844">
+          <img src="me-chat-3.png" alt="" loading="lazy" width="390" height="844">
+        </div>
       </li>
-      <li>
+      <li class="reveal">
         <a href="https://mohamed-ali999.github.io/topdf/">
           <span class="name">pEdf</span>
           <span class="desc">تحويل الملفات من وإلى PDF مع أدوات للمذاكرة.</span>
         </a>
+        <div class="shots">
+          <img src="me-pedf-1.png" alt="شاشة من موقع pEdf" loading="lazy" width="390" height="844">
+          <img src="me-pedf-2.png" alt="" loading="lazy" width="390" height="844">
+        </div>
       </li>
-      <li>
+      <li class="reveal">
         <a href="https://web-to-real-app.pages.dev/">
           <span class="name">Web to Real App</span>
           <span class="desc">تحويل موقعك إلى تطبيق أندرويد أصلي.</span>
         </a>
+        <div class="shots">
+          <img src="me-w2r-1.png" alt="شاشة من موقع Web to Real App" loading="lazy" width="390" height="844">
+          <img src="me-w2r-2.png" alt="" loading="lazy" width="390" height="844">
+          <img src="me-w2r-3.png" alt="" loading="lazy" width="390" height="844">
+        </div>
       </li>
     </ul>
   </section>
@@ -93,11 +114,11 @@
   <section>
     <h2>تطبيقاتي</h2>
     <ul>
-      <li>
-        <a href="https://play.google.com/store/apps/details?id=com.webapp.commohammedgymtracke">
+      <li class="reveal">
+        <div class="plain">
           <span class="name">Gym tracker</span>
           <span class="desc">تطبيق لمتابعة تمارين الجيم.</span>
-        </a>
+        </div>
       </li>
     </ul>
   </section>
