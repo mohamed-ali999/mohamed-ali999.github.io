@@ -47,11 +47,16 @@
     animation:kb 9s ease-out forwards;
   }
   @keyframes kb{from{transform:scale(1.06)}to{transform:scale(1)}}
-  .moon{position:absolute;z-index:2;left:9%;top:7%;width:52px;height:52px;border-radius:50%;
-    background:url(moon.png) center/contain no-repeat;
-    box-shadow:0 0 20px 6px rgba(212,228,255,.20),0 0 62px 22px rgba(212,228,255,.09);
-    opacity:.92;mix-blend-mode:screen;pointer-events:none;
-    animation:moon 75s ease-in-out infinite alternate}
+  .moon{position:absolute;z-index:2;left:30%;top:5%;width:20px;height:20px;border-radius:50%;
+    background:#fff8ec;filter:blur(2.2px);
+    box-shadow:0 0 10px 3px rgba(255,248,236,.30),0 0 26px 10px rgba(255,246,226,.12);
+    opacity:.95;mix-blend-mode:screen;pointer-events:none;
+    animation:moon 90s ease-in-out infinite alternate}
+  .moon::after{content:"";position:absolute;inset:-75%;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,248,236,.28),rgba(255,248,236,.06) 45%,rgba(255,248,236,0) 72%)}
+  .moonref{position:absolute;z-index:2;left:calc(30% + 7px);top:50%;width:5px;height:80px;
+    border-radius:50%;background:linear-gradient(rgba(255,248,236,.08),rgba(255,248,236,0));
+    filter:blur(4px);mix-blend-mode:screen;pointer-events:none}
   @keyframes moon{from{transform:translate(0,0)}to{transform:translate(26px,-12px)}}
   .hero .scrim{
     position:absolute;inset:0;
@@ -135,7 +140,9 @@
     .wrap{max-width:560px}
     section{margin-top:96px}
     .shots img{height:420px}
-    .moon{width:90px;height:90px;left:12%;top:6%}
+    .moon{width:42px;height:42px;left:30%;top:4.5%;filter:blur(3px);
+      box-shadow:0 0 20px 6px rgba(255,248,236,.30),0 0 52px 20px rgba(255,246,226,.12)}
+    .moonref{left:calc(30% + 16px);top:47%;width:8px;height:120px}}
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -157,6 +164,7 @@
 <header class="hero">
   <img src="hero.jpg" alt="محمد علي" width="1085" height="1450" decoding="async">
   <div class="moon" aria-hidden="true"></div>
+  <div class="moonref" aria-hidden="true"></div>
   <div class="scrim"></div>
   <div class="inner">
     <div class="txt">
