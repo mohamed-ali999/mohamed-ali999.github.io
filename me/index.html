@@ -55,12 +55,14 @@
   .hero h1{font-size:34px;font-weight:600;margin:0 0 14px;line-height:1.35}
   .hero h1 .w{display:inline-block}
   .hero .bio{margin:0;color:#d2d7dd;font-size:16px;max-width:36ch}
+  .hero .nick{margin:6px 0 0;color:#98a0a9;font-size:13.5px;line-height:1.6}
   .hero .rule{display:block;width:48px;height:2px;background:var(--accent);opacity:.75;margin:22px 0 0;border-radius:2px}
 
   .js .hero h1 .w{opacity:0;transform:translateY(24px);animation:rise .8s cubic-bezier(.22,.7,.2,1) forwards}
   .js .hero h1 .w1{animation-delay:.18s}
   .js .hero h1 .w2{animation-delay:.30s}
   .js .hero .bio{opacity:0;transform:translateY(24px);animation:rise .8s cubic-bezier(.22,.7,.2,1) .55s forwards}
+  .js .hero .nick{opacity:0;transform:translateY(24px);animation:rise .8s cubic-bezier(.22,.7,.2,1) .72s forwards}
   .js .hero .rule{opacity:0;animation:fadein .8s ease-out .8s forwards}
   @keyframes rise{to{opacity:1;transform:none}}
   @keyframes fadein{to{opacity:.75}}
@@ -128,7 +130,7 @@
   @media (prefers-reduced-motion: reduce){
     .glow{animation:none}
     .hero img{animation:none;transform:none}
-    .js .hero h1 .w,.js .hero .bio{animation:fadein .4s ease-out forwards;transform:none}
+    .js .hero h1 .w,.js .hero .bio,.js .hero .nick{animation:fadein .4s ease-out forwards;transform:none}
     .js .hero .rule{animation:fadein .4s ease-out forwards}
     .js .reveal{transform:none;transition:opacity .3s linear}
     .js .shots.reveal img{transform:none;transition:opacity .3s linear}
@@ -146,6 +148,7 @@
     <div class="txt">
       <h1><span class="w w1">محمد</span> <span class="w w2">علي</span></h1>
       <p class="bio">طالب، وبصمم مواقع وتطبيقات. بحب الأعمال البسيطة اللي تنفع الناس على الموبايل.</p>
+      <p class="nick">(دكتور جراج)</p>
       <span class="rule" aria-hidden="true"></span>
     </div>
   </div>
