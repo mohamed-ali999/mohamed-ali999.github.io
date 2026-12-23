@@ -147,13 +147,50 @@
     .js .shots.reveal img{transform:none;transition:opacity .3s linear}
     a:hover,a:focus-visible{transform:none}
   }
+
+  /* ---- wipe reveal ---- */
+  .wipe{position:absolute;top:-100px;left:-90px;width:calc(100% + 180px);height:calc(100% + 100px);
+    background:linear-gradient(#07090c,#0a0e13 55%,#0c1015);
+    filter:url(#rough);pointer-events:none;z-index:0;will-change:transform}
+  .fx{position:absolute;width:0;height:0;overflow:hidden}
+  @media(min-width:900px){
+    .wipe{filter:url(#roughD);
+      background:linear-gradient(to right,#07090c 0 42%,#0a0e13 52%,#10141a 58%,#15171b 61.5%,#15171b 100%)}
+  }
+  html.wipe-mode .hero h1 .w{animation:sheen 15s linear infinite!important;transition:none!important}
+  html.wipe-mode .hero .bio,
+  html.wipe-mode .hero .nick,
+  html.wipe-mode .hero .rule{animation:none!important;transition:none!important}
+  @media(prefers-reduced-motion:reduce){
+    .wipe{display:none}
+  }
 </style>
 </head>
 <body>
+<svg class="fx" aria-hidden="true" focusable="false">
+  <filter id="rough" x="-30%" y="-10%" width="160%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.013 0.032" numOctaves="2" seed="7" result="n"/>
+    <feOffset class="nf" in="n" dx="0" dy="0" result="n2"/>
+    <feDisplacementMap class="dm" in="SourceGraphic" in2="n2" scale="58" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.05 0.07" numOctaves="2" seed="23" result="f"/>
+    <feDisplacementMap in="d" in2="f" scale="12" xChannelSelector="R" yChannelSelector="G" result="d2"/>
+    <feGaussianBlur in="d2" stdDeviation="1.2"/>
+  </filter>
+  <filter id="roughD" x="-30%" y="-10%" width="160%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.0095 0.024" numOctaves="2" seed="7" result="n"/>
+    <feOffset class="nf" in="n" dx="0" dy="0" result="n2"/>
+    <feDisplacementMap class="dm" in="SourceGraphic" in2="n2" scale="78" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="2" seed="23" result="f"/>
+    <feDisplacementMap in="d" in2="f" scale="18" xChannelSelector="R" yChannelSelector="G" result="d2"/>
+    <feGaussianBlur in="d2" stdDeviation="1.6"/>
+  </filter>
+</svg>
+
 <div class="glow" aria-hidden="true"></div>
 
 <header class="hero">
-  <img src="hero.jpg" alt="محمد علي" width="1085" height="1450" decoding="async">
+  <img src="hero.jpg" alt="محمد علي" width="1085" height="1450">
+  <div class="wipe" aria-hidden="true"></div>
   <div class="stars" aria-hidden="true"></div>
   <div class="scrim"></div>
   <div class="inner">
@@ -268,6 +305,113 @@
     out+='<i class="st" style="left:'+x.toFixed(2)+'%;top:'+y.toFixed(2)+'%;width:'+sz+'px;height:'+sz+'px;opacity:'+op+';animation-duration:'+dur+'s;animation-delay:'+del+'s"></i>';
   }
   box.innerHTML=out;
+})();
+</script>
+
+<script>
+(function(){
+  var wipe = document.querySelector('.wipe'); if(!wipe) return;
+  var offs = document.querySelectorAll('.fx feOffset');
+  var dms = document.querySelectorAll('.fx feDisplacementMap.dm');
+  var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var hero = document.querySelector('.hero');
+  var texts = [
+    {el: document.querySelector('.hero h1 .w1'), at: 0},
+    {el: document.querySelector('.hero h1 .w2'), at: 0},
+    {el: document.querySelector('.hero .bio'),    at: 70},
+    {el: document.querySelector('.hero .nick'),   at: 140},
+    {el: document.querySelector('.hero .rule'),   at: 140}
+  ];
+  var DUR = 2500, GAP = 120, FADE = 420;
+
+  function clamp(v){ return v < 0 ? 0 : (v > 1 ? 1 : v); }
+  function easeOut(p){ return 1 - Math.pow(1 - p, 3); }
+
+  function render(ms){
+    var p = clamp(ms / DUR), e = easeOut(p);
+    wipe.style.transform = 'translateY(' + (e * 100).toFixed(3) + '%)';
+    wipe.style.opacity = (p >= 0.999) ? '0' : '1';
+    var step = Math.round(e * 16) / 16;
+    var dx = Math.round(-110 + 220 * step), dy = Math.round(70 * step);
+    for(var i = 0; i < offs.length; i++){ offs[i].setAttribute('dx', dx); offs[i].setAttribute('dy', dy); }
+    for(var j = 0; j < dms.length; j++){
+      var base = (j === 0) ? 58 : 78, span = (j === 0) ? 14 : 18;
+      dms[j].setAttribute('scale', Math.round(base - span * step));
+    }
+    for(var k = 0; k < texts.length; k++){
+      var t = texts[k]; if(!t.el) continue;
+      var q = clamp((ms - DUR - GAP - t.at) / FADE);
+      t.el.style.opacity = q;
+      t.el.style.transform = 'translateY(' + ((1 - q) * 18).toFixed(2) + 'px)';
+    }
+  }
+
+  var params = new URLSearchParams(location.search);
+
+  if(mq.matches){
+    wipe.style.display = 'none';
+    document.documentElement.classList.remove('wipe-mode');
+    for(var m = 0; m < texts.length; m++){ if(texts[m].el){ texts[m].el.style.opacity=''; texts[m].el.style.transform=''; } }
+    return;
+  }
+
+  document.documentElement.classList.add('wipe-mode');
+
+  if(params.has('t')){
+    var img = document.querySelector('.hero img');
+    if(img) img.style.animation = 'none';
+    render(parseFloat(params.get('t')));
+    window.__wipeReady = 1;
+    return;
+  }
+
+  var t0 = 0, running = true;
+  function tick(now){
+    if(!t0) t0 = now;
+    var ms = now - t0;
+    render(ms);
+    if(ms < DUR + GAP + FADE + 220){ requestAnimationFrame(tick); }
+    else { wipe.style.display = 'none'; running = false; }
+  }
+  render(0);
+  requestAnimationFrame(tick);
+
+  // --- optional very quiet whoosh, only after a real user gesture ---
+  var ac = null;
+  function whoosh(){
+    try{
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if(ac.state === 'suspended') ac.resume();
+      var dur = 1.15, sr = ac.sampleRate, buf = ac.createBuffer(1, Math.floor(sr*dur), sr), d = buf.getChannelData(0);
+      var last = 0;
+      for(var i = 0; i < d.length; i++){
+        var w = Math.random()*2 - 1;
+        last = (last + 0.02*w) / 1.02;
+        d[i] = last * 3.2;
+      }
+      var src = ac.createBufferSource(); src.buffer = buf;
+      var bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.9;
+      var a0 = ac.currentTime;
+      bp.frequency.setValueAtTime(240, a0);
+      bp.frequency.exponentialRampToValueAtTime(1450, a0 + 0.5);
+      bp.frequency.exponentialRampToValueAtTime(320, a0 + 1.1);
+      var g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, a0);
+      g.gain.exponentialRampToValueAtTime(0.05, a0 + 0.3);
+      g.gain.exponentialRampToValueAtTime(0.0001, a0 + 1.1);
+      src.connect(bp); bp.connect(g); g.connect(ac.destination);
+      src.start();
+    }catch(e){}
+  }
+  function onFirst(){
+    if(running) whoosh();
+    ['pointerdown','touchstart','keydown','wheel'].forEach(function(ev){
+      window.removeEventListener(ev, onFirst);
+    });
+  }
+  ['pointerdown','touchstart','keydown','wheel'].forEach(function(ev){
+    window.addEventListener(ev, onFirst, {passive:true});
+  });
 })();
 </script>
 </body>
