@@ -7,6 +7,7 @@
 <title>محمد علي — v1</title>
 <meta name="theme-color" content="#15171b">
 <meta name="color-scheme" content="dark">
+<script>document.documentElement.className += ' js';</script>
 <style>
   :root{--bg:#15171b;--ink:#eceef1;--muted:#a3a9b2;--line:#272b31;--accent:#8ec9a9}
   *{box-sizing:border-box}
@@ -45,13 +46,28 @@
     .hero h1{font-size:40px}
     .hero .bio{font-size:17px}
   }
+  /* motion */
+  @media (prefers-reduced-motion: no-preference){
+    .js .reveal{opacity:0;transform:translateY(12px);transition:opacity .5s ease-out,transform .5s ease-out}
+    .js .reveal.in{opacity:1;transform:none}
+    a{transition:background-color .25s ease-out}
+    a:hover{background:rgba(255,255,255,.035)}
+    a .name,a .desc{transition:transform .25s ease-out,color .25s ease-out,background-size .25s ease-out}
+    a .name{background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:right calc(100% - 2px)}
+    a:hover .name,a:focus-visible .name{background-size:100% 1px;color:var(--accent);transform:translateY(-2px)}
+    a:hover .desc,a:focus-visible .desc{transform:translateY(-2px)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important}
+    .js .reveal{opacity:1!important;transform:none!important}
+  }
 </style>
 </head>
 <body>
 <header class="hero">
-  <img src="hero.jpg" alt="محمد علي" width="1085" height="1450" decoding="async">
+  <img class="reveal" src="hero.jpg" alt="محمد علي" width="1085" height="1450" decoding="async">
   <div class="scrim"></div>
-  <div class="inner">
+  <div class="inner reveal">
     <div class="txt">
       <h1>محمد علي</h1>
       <p class="bio">طالب، وبيبني مواقع وتطبيقات بنفسه. بحب الأعمال البسيطة اللي تنفع الناس على الموبايل.</p>
@@ -61,21 +77,21 @@
 
 <div class="wrap">
   <section>
-    <h2>مواقعي</h2>
+    <h2 class="reveal">مواقعي</h2>
     <ul>
-      <li>
+      <li class="reveal">
         <a href="https://mohamed-ali999.github.io/">
           <span class="name">شات قروب العواطلية</span>
           <span class="desc">شات القروب من المتصفح، من غير تطبيق.</span>
         </a>
       </li>
-      <li>
+      <li class="reveal">
         <a href="https://mohamed-ali999.github.io/topdf/">
           <span class="name">pEdf</span>
           <span class="desc">تحويل الملفات من وإلى PDF مع أدوات للمذاكرة.</span>
         </a>
       </li>
-      <li>
+      <li class="reveal">
         <a href="https://web-to-real-app.pages.dev/">
           <span class="name">Web to Real App</span>
           <span class="desc">تحويل موقعك إلى تطبيق أندرويد أصلي.</span>
@@ -85,9 +101,9 @@
   </section>
 
   <section>
-    <h2>تطبيقاتي</h2>
+    <h2 class="reveal">تطبيقاتي</h2>
     <ul>
-      <li>
+      <li class="reveal">
         <div class="plain">
           <span class="name">Gym tracker</span>
           <span class="desc">تطبيق لمتابعة تمارين الجيم.</span>
@@ -97,12 +113,33 @@
   </section>
 
   <section class="projects">
-    <h2>مشاريع شغال عليها</h2>
+    <h2 class="reveal">مشاريع شغال عليها</h2>
     <p>تطبيق أندرويد حقيقي.</p>
     <p>أدوات ذكاء اصطناعي للمذاكرة وتلخيص الملفات.</p>
   </section>
 
   <footer>© 2026</footer>
 </div>
+<script>
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if (!els.length) return;
+  if (!('IntersectionObserver' in window)) {
+    for (var i=0;i<els.length;i++) els[i].classList.add('in');
+    return;
+  }
+  for (var j=0;j<els.length;j++){
+    var sibs = els[j].parentNode.querySelectorAll('.reveal');
+    var idx = Array.prototype.indexOf.call(sibs, els[j]);
+    if (idx > 0) els[j].style.transitionDelay = Math.min(idx*70, 280) + 'ms';
+  }
+  var io = new IntersectionObserver(function(entries){
+    for (var k=0;k<entries.length;k++){
+      if (entries[k].isIntersecting){ entries[k].target.classList.add('in'); io.unobserve(entries[k].target); }
+    }
+  }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+  for (var m=0;m<els.length;m++) io.observe(els[m]);
+})();
+</script>
 </body>
 </html>
