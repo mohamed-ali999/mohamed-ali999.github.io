@@ -98,15 +98,16 @@
   .plain .name{display:block;font-weight:600;font-size:17px}
   .plain .desc{display:block;color:var(--muted);font-size:14px;line-height:1.75}
 
-  .shots{display:flex;gap:10px;overflow-x:auto;padding:2px 0 18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .shots{display:flex;gap:12px;overflow-x:auto;padding:2px 0 20px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .shots::-webkit-scrollbar{display:none}
   .shots img{
-    flex:0 0 auto;height:220px;width:auto;border-radius:14px;border:1px solid var(--line);
+    flex:0 0 62%;height:360px;width:auto;object-fit:cover;object-position:top center;
+    border-radius:14px;border:1px solid var(--line);
     background:#1c2026;scroll-snap-align:start;
     transition:opacity .55s ease-out,transform .55s ease-out,border-color .3s ease-out;
   }
   .shots img:hover{border-color:rgba(142,201,169,.35)}
-  @media (max-width:380px){.shots img{height:200px}}
+  @media (max-width:380px){.shots img{height:330px}}
 
   .projects p{margin:0;color:var(--muted);font-size:15.5px;padding:4px 0}
   footer{margin-top:64px;color:#6f767e;font-size:13px;text-align:center}
@@ -131,6 +132,7 @@
     .hero .bio{font-size:18px}
     .wrap{max-width:560px}
     section{margin-top:96px}
+    .shots img{height:420px}
   }
 
   @media (prefers-reduced-motion: reduce){
