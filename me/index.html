@@ -4,39 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>محمد علي</title>
-<meta name="description" content="محمد علي — طالب، وبيبني مواقع وتطبيقات بنفسه.">
 <meta name="theme-color" content="#15171b">
 <meta name="color-scheme" content="dark">
+<script>document.documentElement.className += ' js';</script>
 <style>
-  :root{
-    --bg:#15171b;
-    --ink:#eceef1;
-    --muted:#a3a9b2;
-    --line:#272b31;
-    --accent:#8ec9a9;
-  }
+  :root{--bg:#15171b;--ink:#eceef1;--muted:#a3a9b2;--line:#272b31;--accent:#8ec9a9}
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:"Segoe UI","Noto Sans Arabic","Noto Kufi Arabic",Tahoma,"Helvetica Neue",Arial,sans-serif;
-    font-size:16px;
-    line-height:1.85;
-  }
-  .wrap{max-width:520px;margin:0 auto;padding:28px 22px 64px}
-  .hero{
-    display:block;
-    width:100%;
-    aspect-ratio:4/5;
-    object-fit:cover;
-    border-radius:22px;
-    background:#1c2026;
-  }
-  header{text-align:center;margin-top:26px}
-  h1{font-size:26px;font-weight:600;margin:0 0 10px}
-  .bio{margin:0 auto;max-width:36ch;color:var(--muted);font-size:15.5px}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic","Noto Kufi Arabic",Tahoma,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.85}
+  .hero{position:relative;height:84vh;min-height:520px;max-height:780px;display:flex;align-items:flex-end;overflow:hidden}
+  .hero img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center 28%}
+  .hero .scrim{position:absolute;inset:0;background:linear-gradient(to top,#15171b 1%,rgba(21,23,27,.95) 18%,rgba(21,23,27,.70) 40%,rgba(21,23,27,.28) 64%,rgba(21,23,27,.45) 100%)}
+  .hero .inner{position:relative;width:100%;max-width:720px;margin:0 auto;padding:0 22px 34px}
+  .hero .txt{max-width:40ch}
+  .hero h1{font-size:30px;font-weight:600;margin:0 0 8px}
+  .hero .bio{margin:0;color:#d2d7dd;font-size:15.5px}
+  .wrap{max-width:520px;margin:0 auto;padding:8px 22px 64px}
   section{margin-top:52px}
   h2{font-size:14px;font-weight:600;color:var(--muted);margin:0 0 4px}
   ul{list-style:none;margin:0;padding:0}
@@ -53,10 +36,29 @@
   .projects p{margin:0;color:var(--muted);font-size:15.5px}
   .projects p + p{margin-top:10px}
   footer{margin-top:56px;color:#6f767e;font-size:13px;text-align:center}
-  @media (max-width:380px){
-    .wrap{padding:22px 18px 52px}
-    h1{font-size:23px}
-    .hero{border-radius:20px}
+  @media (min-width:760px){
+    .hero{height:80vh;align-items:center}
+    .hero img{width:58%;object-position:center 22%}
+    .hero .scrim{background:linear-gradient(to left,#15171b 0%,rgba(21,23,27,.97) 26%,rgba(21,23,27,.80) 44%,rgba(21,23,27,.30) 70%,rgba(21,23,27,.30) 100%)}
+    .hero .inner{max-width:1180px;padding:0 56px}
+    .hero .txt{margin-inline-end:auto;max-width:430px}
+    .hero h1{font-size:40px}
+    .hero .bio{font-size:17px}
+  }
+  /* motion */
+  @media (prefers-reduced-motion: no-preference){
+    .js .reveal{opacity:0;transform:translateY(12px);transition:opacity .5s ease-out,transform .5s ease-out}
+    .js .reveal.in{opacity:1;transform:none}
+    a{transition:background-color .25s ease-out}
+    a:hover{background:rgba(255,255,255,.035)}
+    a .name,a .desc{transition:transform .25s ease-out,color .25s ease-out,background-size .25s ease-out}
+    a .name{background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:right calc(100% - 2px)}
+    a:hover .name,a:focus-visible .name{background-size:100% 1px;color:var(--accent);transform:translateY(-2px)}
+    a:hover .desc,a:focus-visible .desc{transform:translateY(-2px)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important}
+    .js .reveal{opacity:1!important;transform:none!important}
   }
   .shots{display:flex;gap:10px;overflow-x:auto;padding:2px 0 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .shots::-webkit-scrollbar{display:none}
@@ -65,16 +67,20 @@
 </style>
 </head>
 <body>
+<header class="hero">
+  <img class="reveal" src="hero.jpg" alt="محمد علي" width="1085" height="1450" decoding="async">
+  <div class="scrim"></div>
+  <div class="inner reveal">
+    <div class="txt">
+      <h1>محمد علي</h1>
+      <p class="bio">طالب، وبيبني مواقع وتطبيقات بنفسه. بحب الأعمال البسيطة اللي تنفع الناس على الموبايل.</p>
+    </div>
+  </div>
+</header>
+
 <div class="wrap">
-  <img class="hero" src="avatar.jpg" alt="محمد علي" width="900" height="1125" decoding="async">
-
-  <header>
-    <h1>محمد علي</h1>
-    <p class="bio">طالب، وبيبني مواقع وتطبيقات بنفسه. بحب الأعمال البسيطة اللي تنفع الناس على الموبايل.</p>
-  </header>
-
   <section>
-    <h2>مواقعي</h2>
+    <h2 class="reveal">مواقعي</h2>
     <ul>
       <li class="reveal">
         <a href="https://mohamed-ali999.github.io/">
@@ -112,7 +118,7 @@
   </section>
 
   <section>
-    <h2>تطبيقاتي</h2>
+    <h2 class="reveal">تطبيقاتي</h2>
     <ul>
       <li class="reveal">
         <div class="plain">
@@ -132,12 +138,33 @@
   </section>
 
   <section class="projects">
-    <h2>مشاريع شغال عليها</h2>
+    <h2 class="reveal">مشاريع شغال عليها</h2>
     <p>تطبيق أندرويد حقيقي.</p>
     <p>أدوات ذكاء اصطناعي للمذاكرة وتلخيص الملفات.</p>
   </section>
 
   <footer>© 2026</footer>
 </div>
+<script>
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if (!els.length) return;
+  if (!('IntersectionObserver' in window)) {
+    for (var i=0;i<els.length;i++) els[i].classList.add('in');
+    return;
+  }
+  for (var j=0;j<els.length;j++){
+    var sibs = els[j].parentNode.querySelectorAll('.reveal');
+    var idx = Array.prototype.indexOf.call(sibs, els[j]);
+    if (idx > 0) els[j].style.transitionDelay = Math.min(idx*70, 280) + 'ms';
+  }
+  var io = new IntersectionObserver(function(entries){
+    for (var k=0;k<entries.length;k++){
+      if (entries[k].isIntersecting){ entries[k].target.classList.add('in'); io.unobserve(entries[k].target); }
+    }
+  }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+  for (var m=0;m<els.length;m++) io.observe(els[m]);
+})();
+</script>
 </body>
 </html>
