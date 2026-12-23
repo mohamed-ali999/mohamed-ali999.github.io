@@ -28,6 +28,9 @@
   a .desc{display:block;color:var(--muted);font-size:14px;line-height:1.7}
   a:hover .name{color:var(--accent)}
   a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+  .plain{display:block;padding:15px 0}
+  .plain .name{display:block;font-weight:600;font-size:16px}
+  .plain .desc{display:block;color:var(--muted);font-size:14px;line-height:1.7}
   .projects p{margin:0;color:var(--muted);font-size:15.5px}
   .projects p + p{margin-top:10px}
   footer{margin-top:56px;color:#6f767e;font-size:13px;text-align:center}
@@ -76,10 +79,10 @@
     <h2>تطبيقاتي</h2>
     <ul>
       <li>
-        <a href="https://play.google.com/store/apps/details?id=com.webapp.commohammedgymtracke">
+        <div class="plain">
           <span class="name">Gym tracker</span>
           <span class="desc">تطبيق لمتابعة تمارين الجيم.</span>
-        </a>
+        </div>
       </li>
     </ul>
   </section>
