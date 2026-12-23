@@ -47,11 +47,11 @@
     animation:kb 9s ease-out forwards;
   }
   @keyframes kb{from{transform:scale(1.06)}to{transform:scale(1)}}
-  .moon{position:absolute;z-index:2;left:16%;top:9%;width:30px;height:30px;border-radius:50%;
-    background:radial-gradient(circle at 35% 35%,#fffaf0,#f3e7ca 62%,#d8c8a2);
-    box-shadow:0 0 22px 7px rgba(255,246,220,.30),0 0 64px 26px rgba(255,246,220,.10);
-    opacity:.9;mix-blend-mode:screen;pointer-events:none;
-    animation:moon 80s ease-in-out infinite alternate}
+  .moon{position:absolute;z-index:2;left:9%;top:7%;width:52px;height:52px;border-radius:50%;
+    background:url(moon.png) center/contain no-repeat;
+    box-shadow:0 0 20px 6px rgba(212,228,255,.20),0 0 62px 22px rgba(212,228,255,.09);
+    opacity:.92;mix-blend-mode:screen;pointer-events:none;
+    animation:moon 75s ease-in-out infinite alternate}
   @keyframes moon{from{transform:translate(0,0)}to{transform:translate(26px,-12px)}}
   .hero .scrim{
     position:absolute;inset:0;
@@ -135,7 +135,7 @@
     .wrap{max-width:560px}
     section{margin-top:96px}
     .shots img{height:420px}
-    .moon{width:44px;height:44px;left:13%;top:7%}
+    .moon{width:90px;height:90px;left:12%;top:6%}
   }
 
   @media (prefers-reduced-motion: reduce){
