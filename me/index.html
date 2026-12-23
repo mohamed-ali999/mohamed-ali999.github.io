@@ -47,10 +47,12 @@
     animation:kb 9s ease-out forwards;
   }
   @keyframes kb{from{transform:scale(1.06)}to{transform:scale(1)}}
-  .hero .tint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
-    background:linear-gradient(115deg,rgba(139,92,246,.34),rgba(45,212,191,.22) 42%,rgba(21,23,27,0) 78%);
-    background-size:180% 180%;animation:tint 26s ease-in-out infinite alternate}
-  @keyframes tint{from{background-position:0% 50%}to{background-position:100% 50%}}
+  .moon{position:absolute;z-index:2;left:16%;top:9%;width:30px;height:30px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#fffaf0,#f3e7ca 62%,#d8c8a2);
+    box-shadow:0 0 22px 7px rgba(255,246,220,.30),0 0 64px 26px rgba(255,246,220,.10);
+    opacity:.9;mix-blend-mode:screen;pointer-events:none;
+    animation:moon 80s ease-in-out infinite alternate}
+  @keyframes moon{from{transform:translate(0,0)}to{transform:translate(26px,-12px)}}
   .hero .scrim{
     position:absolute;inset:0;
     background:linear-gradient(to top,#15171b 1%,rgba(21,23,27,.95) 18%,rgba(21,23,27,.70) 40%,rgba(21,23,27,.28) 64%,rgba(21,23,27,.45) 100%);
@@ -133,11 +135,12 @@
     .wrap{max-width:560px}
     section{margin-top:96px}
     .shots img{height:420px}
+    .moon{width:44px;height:44px;left:13%;top:7%}
   }
 
   @media (prefers-reduced-motion: reduce){
     .glow{animation:none}
-    .hero .tint{animation:none}
+    .moon{animation:none}
     .hero h1 .w{animation:none;background-position:50% 0}
     .hero img{animation:none;transform:none}
     .js .hero h1 .w,.js .hero .bio,.js .hero .nick{animation:fadein .4s ease-out forwards;transform:none}
@@ -153,7 +156,7 @@
 
 <header class="hero">
   <img src="hero.jpg" alt="محمد علي" width="1085" height="1450" decoding="async">
-  <div class="tint"></div>
+  <div class="moon" aria-hidden="true"></div>
   <div class="scrim"></div>
   <div class="inner">
     <div class="txt">
