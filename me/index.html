@@ -107,6 +107,17 @@
     transition:opacity .55s ease-out,transform .55s ease-out,border-color .3s ease-out;
   }
   .shots img:hover{border-color:rgba(142,201,169,.35)}
+  .shots img{cursor:zoom-in}
+  .dl{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:11px 20px;border-radius:12px;
+      background:var(--c,#f0a868);color:#141014;font-weight:700;font-size:14px;text-decoration:none;
+      border:1px solid transparent;transition:opacity .2s ease}
+  .dl:hover{opacity:.86}
+  .note{display:block;margin-top:9px;color:var(--muted);font-size:12px;line-height:1.7}
+  .lb{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;
+      background:rgba(6,8,11,.94);padding:14px;cursor:zoom-out}
+  .lb.on{display:flex}
+  .lb img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:16px;
+      border:1px solid rgba(255,255,255,.16);background:#0d1014}
   @media (max-width:380px){.shots img{height:330px}}
 
   .projects p{margin:0;color:var(--muted);font-size:15.5px;padding:4px 0}
@@ -244,6 +255,20 @@
   <section style="--sec:#f0a868">
     <h2 class="reveal"><span class="num">02</span> تطبيقاتي <span class="bar"></span></h2>
     <ul>
+      <li class="reveal">
+        <div class="plain" style="--c:#a78bfa">
+          <span class="name">شات قروب العواطلية — أندرويد</span>
+          <span class="desc">تطبيق الأندرويد لموقع الشات: غرف صوتية ومايكات، رسايل، متجر هدايا وألعاب.</span>
+          <a class="dl" href="https://github.com/mohamed-ali999/MafiaChatApp/releases/download/v1.6.30/mafiachat-universal.apk" target="_blank" rel="noopener">نزّل التطبيق (اندرويد)</a>
+          <span class="note">التطبيق لسه بمراحل تطويره الاولي</span>
+        </div>
+        <div class="shots reveal">
+          <img src="me-app-1.png" alt="غرفة صوتية في تطبيق شات قروب العواطلية" loading="lazy" width="1080" height="2340">
+          <img src="me-app-2.png" alt="المتجر والإطارات" loading="lazy" width="1080" height="2340">
+          <img src="me-app-3.png" alt="الملف الشخصي" loading="lazy" width="1080" height="2340">
+          <img src="me-app-4.png" alt="الألعاب" loading="lazy" width="1080" height="2340">
+        </div>
+      </li>
       <li class="reveal">
         <div class="plain" style="--c:#f0a868">
           <span class="name">Gym tracker</span>
@@ -412,6 +437,18 @@
   ['pointerdown','touchstart','keydown','wheel'].forEach(function(ev){
     window.addEventListener(ev, onFirst, {passive:true});
   });
+})();
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="صورة كبيرة"><img alt=""></div>
+<script>
+(function(){
+  var lb=document.getElementById("lb"), im=lb.querySelector("img");
+  document.addEventListener("click",function(e){
+    var t=e.target.closest?e.target.closest(".shots img"):null;
+    if(t){ im.src=t.currentSrc||t.src; im.alt=t.alt||""; lb.classList.add("on"); }
+  });
+  lb.addEventListener("click",function(){ lb.classList.remove("on"); im.removeAttribute("src"); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") lb.classList.remove("on"); });
 })();
 </script>
 </body>
